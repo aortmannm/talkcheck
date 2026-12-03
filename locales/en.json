@@ -1,0 +1,268 @@
+{
+	"meta": {
+		"name": "English"
+	},
+	"nav": {
+		"history": "History",
+		"newTalk": "+ New talk",
+		"earlierTalks": "Earlier talks"
+	},
+	"theme": {
+		"system": "System",
+		"light": "Light",
+		"dark": "Dark",
+		"label": "Colour scheme"
+	},
+	"ui": {
+		"label": "Language of the app",
+		"cancel": "Cancel"
+	},
+	"status": {
+		"not_addressed": "not covered",
+		"announced_for_later": "announced for later",
+		"mentioned": "only mentioned",
+		"explained": "covered"
+	},
+	"legend": {
+		"not_addressed": "not yet",
+		"announced_for_later": "announced",
+		"mentioned": "mentioned",
+		"explained": "covered"
+	},
+	"setup": {
+		"points": "Talking points",
+		"addPoint": "+ Add a point",
+		"hint": "Write <b>claims, not keywords</b>: “Cost: about 5 days, pays off in 3 months” instead of “Cost”. Paste several lines at once to add them all.",
+		"dragToReorder": "Drag to reorder (or Alt+↑/↓ in the text)",
+		"point": "Point {n}",
+		"removePoint": "Remove point {n}",
+		"saveList": "☆ Save as list",
+		"loadList": {
+			"one": "Load this point",
+			"other": "Load these {count} points"
+		},
+		"deleteList": "Delete list {name}",
+		"confirmReplace": "Replace the current points with “{name}”?",
+		"confirmDeleteList": "Delete the list “{name}”?",
+		"listName": "Name for this list",
+		"saveListTitle": "Save as list",
+		"saveListText": "Saves the current points and the planned length on the server, so every device can load them.",
+		"save": "Save",
+		"replace": "Replace",
+		"nameTaken": "“{name}” exists already: saving replaces it.",
+		"renameList": "Rename list {name}",
+		"renameTitle": "Rename list",
+		"rename": "Rename",
+		"load": "Load",
+		"delete": "Delete",
+		"saved": "Saved as “{name}”.",
+		"listsFailed": "Saved lists could not be loaded: {why}",
+		"retry": "Try again",
+		"exportLists": "⤓ Export lists",
+		"importLists": "⤒ Import",
+		"imported": {
+			"one": "1 list imported.",
+			"other": "{count} lists imported."
+		},
+		"importFailed": "Could not import: {why}",
+		"target": "Planned length",
+		"noTarget": "none",
+		"minutes": "min",
+		"addSomeFirst": "Add some points first.",
+		"addOne": "Add at least one talking point.",
+		"langAndMic": "Language and microphone",
+		"languages": {
+			"de": "Deutsch",
+			"en": "English",
+			"auto": "Auto"
+		},
+		"defaultMic": "Default microphone",
+		"builtInMic": "Built-in microphone",
+		"micN": "Microphone {id}",
+		"speak": "Speak to see the level.",
+		"testMic": "Test microphone",
+		"allowMic": "Allow microphone",
+		"micAsk": "The browser has not been allowed to use the microphone yet.",
+		"micBlocked": "The microphone is blocked for this page. Allow it in the site settings (the icon left of the address), then reload.",
+		"needsHttps": "The microphone needs HTTPS – open this page via https://",
+		"micUnavailable": "Microphone not available: {why}",
+		"rehearse": "Rehearse with a recording",
+		"speeds": {
+			"1": "Live 1×",
+			"4": "4×",
+			"20": "Fast"
+		},
+		"play": "Play recording",
+		"chooseFile": "Choose a recording first.",
+		"cannotDecode": "Could not decode that file.",
+		"keptNote": "The recording is kept until you decide after the talk whether to store it.",
+		"privacyNote": "talkcheck records your microphone. If other people can be heard, let them know first. Everything stays on this server.",
+		"unfinished": "Unfinished recording from {at} ({len}), it never reached the server completely.",
+		"evaluateNow": "Evaluate it now",
+		"downloadWav": "Download WAV",
+		"discard": "Discard",
+		"confirmDiscardLocal": "Delete this recording from the browser?"
+	},
+	"bar": {
+		"checking": "checking server…",
+		"ready": "Ready",
+		"readyCold": "Ready · judge loads on start",
+		"gpuBusy": "GPU busy – you can start, checks begin when it frees up",
+		"loadingStt": "Loading speech recognition…",
+		"pullingJudge": "Downloading the judge model {model} (first start)… {progress}",
+		"judgeUnreachable": "Judge model (Ollama) not reachable",
+		"serverUnreachable": "Server not reachable",
+		"connecting": "connecting…",
+		"recording": "recording",
+		"evaluating": "evaluating",
+		"offline": "offline – recording continues",
+		"finishing": "finishing…",
+		"done": "done",
+		"lost": "server lost the session",
+		"start": "Start",
+		"stop": "Stop",
+		"again": "New talk"
+	},
+	"live": {
+		"line": {
+			"sending": "sending recording…",
+			"listening": "listening…",
+			"evaluating": "evaluating recording…",
+			"catching_up": "catching up… {behind} behind",
+			"playing": "playing recording {at} / {of} at {speed}×",
+			"finishing": "finishing…",
+			"finishing_offline": "finishing… waiting for the connection to send the rest",
+			"finishing_progress": "finishing… server has {server} of {total}",
+			"error": "⚠ {message}",
+			"stopped": "stopped",
+			"done": "done · {audio} of audio",
+			"nothing_recorded": "done · nothing was recorded"
+		},
+		"offline": "Offline – {buffered} buffered. {retry}",
+		"offlineRecording": "Offline – recording continues, {buffered} buffered. {retry}",
+		"retryNow": "Connecting to the server now.",
+		"retryIn": "Next try in {s} s.",
+		"unreachable": "⚠ Cannot reach the server.",
+		"back": "Back",
+		"lost": "⚠ The server lost this session (e.g. it restarted). Your recording ({len}) is safe in this browser.",
+		"evaluateLost": "Evaluate the recording now",
+		"sttBusy": "⏳ {message} Your talk is being recorded; the checklist catches up as soon as it is free{waiting}.",
+		"waiting": " ({len} waiting)",
+		"missed": {
+			"one": "1 point not fully covered",
+			"other": "{count} points not fully covered"
+		},
+		"allCovered": "All points covered",
+		"openInHistory": "Open in history",
+		"transcriptAndTimings": "Transcript and timings",
+		"timing": "speech-to-text: {stt}s for {chunk}s of audio · backlog {backlog}s",
+		"timingJudge": "speech-to-text: {stt}s for {chunk}s of audio · backlog {backlog}s · judge: {judge}s",
+		"keepTitle": "Keep this talk?",
+		"keepText": "The recording ({len}) and its transcript are stored on the server for now.",
+		"keepAll": "Keep audio and text",
+		"keepText_": "Text only",
+		"keepNone": "Discard",
+		"storedWithAudio": " · stored with audio",
+		"storedWithoutAudio": " · stored without audio",
+		"discarded": "done · discarded, nothing stored",
+		"keepFailed": "Could not save the choice: {why}",
+		"tapHint": "Tap a point to tick it yourself, hold for more.",
+		"byHand": "set by hand",
+		"byHandAt": "set by hand at {at}",
+		"automatic": "automatic",
+		"editPoints": "✎ Edit points",
+		"editDone": "Apply",
+		"editCancel": "Cancel",
+		"timer": "Elapsed time",
+		"timerOf": " / {target}",
+		"overBy": "+{by} over"
+	},
+	"points": {
+		"point": "Point",
+		"result": "Result",
+		"at": " at {time}",
+		"lag": " (tick {s}s after the sentence)",
+		"byHand": " · set by hand"
+	},
+	"summary": {
+		"title": "Summary",
+		"chars": {
+			"one": " · 1 character",
+			"other": " · {count} characters"
+		},
+		"cancel": "Cancel",
+		"again": "Write again",
+		"cancelled": "Summary cancelled.",
+		"write": "Write summary",
+		"failed": "⚠ Summary failed: {why}",
+		"retry": "Try again",
+		"none": "No summary (nothing was said).",
+		"step": {
+			"waiting": "waiting for the model",
+			"paused": "paused while a talk is running",
+			"notes": "notes on part {part} of {parts}",
+			"writing": "writing the summary"
+		}
+	},
+	"stt": {
+		"connecting": "Connecting to speech recognition.",
+		"loading": "Speech recognition is loading.",
+		"unloaded": "Speech recognition is unloaded and loads again now.",
+		"gpu_full": "The GPU memory is full, another program is using it. Trying again regularly.",
+		"unreachable": "Speech recognition is not reachable.",
+		"error": "Speech recognition does not work.",
+		"errorDetail": "Speech recognition does not work ({detail})."
+	},
+	"errors": {
+		"ws": {
+			"unknown_session": "The server no longer has this session.",
+			"invalid_message": "The server did not understand a message from this page. Reload it.",
+			"no_points": "A talk needs at least one point.",
+			"judge_unreachable": "The judge model (Ollama) is not reachable.",
+			"stt_failed": "Speech recognition failed, trying again.",
+			"judge_failed": "Checking this part of the talk failed."
+		},
+		"api": {
+			"not_found": "This session does not exist (any more).",
+			"no_audio": "No audio stored.",
+			"nothing_said": "Nothing was said.",
+			"list_not_found": "This list does not exist (any more).",
+			"list_exists": "A list with this name exists already.",
+			"too_many_lists": "There are too many saved lists; delete some first."
+		},
+		"server": "The server answered with an error ({status}).",
+		"network": "The server is not reachable.",
+		"mic": {
+			"NotAllowedError": "access was denied – allow the microphone for this page",
+			"NotFoundError": "no microphone found",
+			"NotReadableError": "the microphone is in use by another app",
+			"OverconstrainedError": "this microphone is not available",
+			"AbortError": "the microphone could not be started",
+			"SecurityError": "the browser blocks the microphone here"
+		},
+		"lists": {
+			"invalid_json": "not valid JSON",
+			"no_lists": "no lists in this file",
+			"no_points": "no points in this file"
+		}
+	},
+	"history": {
+		"title": "History",
+		"search": "Search transcripts, points and summaries",
+		"noSearch": "Search is not available (SQLite without FTS5)",
+		"nothingFound": "Nothing found.",
+		"empty": "No sessions yet.",
+		"audio": "🎙 audio",
+		"withSummary": "summary",
+		"pick": "Choose a session on the left.",
+		"all": "← all sessions",
+		"noAudio": "No audio stored.",
+		"deleteAudio": "Delete audio, keep text",
+		"confirmDeleteAudio": "Delete the recording? The transcript and summary stay.",
+		"transcript": "Transcript",
+		"nothingTranscribed": "Nothing was transcribed.",
+		"downloadJson": "Download JSON",
+		"delete": "Delete session",
+		"confirmDelete": "Delete this session with its recording, transcript and summary?"
+	}
+}

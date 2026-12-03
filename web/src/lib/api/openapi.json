@@ -1,0 +1,1881 @@
+{
+  "components": {
+    "schemas": {
+      "ApiErrorBody": {
+        "description": "What a REST route answers when it fails on purpose; the browser shows its own text for `code`.",
+        "properties": {
+          "code": {
+            "enum": [
+              "not_found",
+              "no_audio",
+              "nothing_said",
+              "list_not_found",
+              "list_exists",
+              "too_many_lists"
+            ],
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "description": "English, from locales/en.json",
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail",
+          "code"
+        ],
+        "title": "ApiErrorBody",
+        "type": "object"
+      },
+      "Done": {
+        "description": "The talk is saved. `report` is null if no audio ever arrived.",
+        "properties": {
+          "report": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Report"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": {
+            "const": "done",
+            "default": "done",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "report"
+        ],
+        "title": "Done",
+        "type": "object"
+      },
+      "ErrorMsg": {
+        "description": "`message` is English for logs and other clients; the browser shows its own text for `code`.",
+        "properties": {
+          "code": {
+            "anyOf": [
+              {
+                "enum": [
+                  "unknown_session",
+                  "invalid_message",
+                  "no_points",
+                  "judge_unreachable",
+                  "stt_failed",
+                  "judge_failed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Code"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "error",
+            "default": "error",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "message",
+          "code"
+        ],
+        "title": "ErrorMsg",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "JudgeRun": {
+        "properties": {
+          "at": {
+            "title": "At",
+            "type": "number"
+          },
+          "judge_s": {
+            "title": "Judge S",
+            "type": "number"
+          },
+          "open": {
+            "title": "Open",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "at",
+          "judge_s",
+          "open"
+        ],
+        "title": "JudgeRun",
+        "type": "object"
+      },
+      "KeepRequest": {
+        "properties": {
+          "audio": {
+            "default": true,
+            "title": "Audio",
+            "type": "boolean"
+          }
+        },
+        "title": "KeepRequest",
+        "type": "object"
+      },
+      "KeepResult": {
+        "properties": {
+          "has_audio": {
+            "title": "Has Audio",
+            "type": "boolean"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "has_audio"
+        ],
+        "title": "KeepResult",
+        "type": "object"
+      },
+      "ListsImport": {
+        "description": "Several lists at once: a file import, or the lists an older version kept in the browser.\n\nThe imported lists go first. A list that is already there with the same name and points is\nskipped. Another one with the same name is replaced (`replace`) or kept under a new name like\n\"Name (2)\" (`rename`, for moving browser lists to the server without losing either).",
+        "properties": {
+          "lists": {
+            "items": {
+              "$ref": "#/components/schemas/SavedListIn"
+            },
+            "maxItems": 100,
+            "title": "Lists",
+            "type": "array"
+          },
+          "on_conflict": {
+            "default": "replace",
+            "enum": [
+              "replace",
+              "rename"
+            ],
+            "title": "On Conflict",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lists"
+        ],
+        "title": "ListsImport",
+        "type": "object"
+      },
+      "ListsImported": {
+        "properties": {
+          "added": {
+            "description": "lists that were new or changed",
+            "title": "Added",
+            "type": "integer"
+          },
+          "lists": {
+            "items": {
+              "$ref": "#/components/schemas/SavedList"
+            },
+            "title": "Lists",
+            "type": "array"
+          }
+        },
+        "required": [
+          "lists",
+          "added"
+        ],
+        "title": "ListsImported",
+        "type": "object"
+      },
+      "Ok": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "Ok",
+        "type": "object"
+      },
+      "Override": {
+        "description": "The speaker sets a point's status by hand. It sticks: the judge never changes it.\n`status: null` gives the point back to the judge (it keeps its current status).\n`not_addressed` (an untick) also gives it back, starting over: the judge ticks it again\nonly from what is said after the untick.",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "enum": [
+                  "not_addressed",
+                  "announced_for_later",
+                  "mentioned",
+                  "explained"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "type": {
+            "const": "override",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "key",
+          "status"
+        ],
+        "title": "Override",
+        "type": "object"
+      },
+      "Point": {
+        "description": "A talking point during a talk. `key` stays the same when points are added, edited or\nremoved, so its status does not move to another point.",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "text"
+        ],
+        "title": "Point",
+        "type": "object"
+      },
+      "PointEdit": {
+        "properties": {
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "an existing point's key; null for a new point",
+            "title": "Key"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "PointEdit",
+        "type": "object"
+      },
+      "PointStatus": {
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "audio time (s) when the status was reached",
+            "title": "At"
+          },
+          "lag": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "seconds between the matching sentence and the tick",
+            "title": "Lag"
+          },
+          "manual": {
+            "default": false,
+            "description": "set by the speaker; the judge leaves it alone",
+            "title": "Manual",
+            "type": "boolean"
+          },
+          "quote": {
+            "default": "",
+            "title": "Quote",
+            "type": "string"
+          },
+          "status": {
+            "default": "not_addressed",
+            "enum": [
+              "not_addressed",
+              "announced_for_later",
+              "mentioned",
+              "explained"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "quote",
+          "at",
+          "lag",
+          "manual"
+        ],
+        "title": "PointStatus",
+        "type": "object"
+      },
+      "Ready": {
+        "description": "Audio is welcome. Sent at once, even while Whisper is not ready (`stt`).",
+        "properties": {
+          "bullets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "stt": {
+            "title": "Stt",
+            "type": "string"
+          },
+          "stt_message": {
+            "title": "Stt Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "ready",
+            "default": "ready",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "bullets",
+          "points",
+          "session_id",
+          "stt",
+          "stt_message"
+        ],
+        "title": "Ready",
+        "type": "object"
+      },
+      "Report": {
+        "description": "A finished session: data/sessions/<id>.json, plus `has_audio`.",
+        "properties": {
+          "audio_s": {
+            "default": 0,
+            "title": "Audio S",
+            "type": "number"
+          },
+          "bullets": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "has_audio": {
+            "default": false,
+            "title": "Has Audio",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "judge_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Judge Model"
+          },
+          "judge_runs": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/JudgeRun"
+            },
+            "title": "Judge Runs",
+            "type": "array"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Language"
+          },
+          "mode": {
+            "default": "mic",
+            "title": "Mode",
+            "type": "string"
+          },
+          "reconnects": {
+            "default": [],
+            "items": {
+              "type": "number"
+            },
+            "title": "Reconnects",
+            "type": "array"
+          },
+          "segments": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "started": {
+            "title": "Started",
+            "type": "string"
+          },
+          "status": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PointStatus"
+            },
+            "default": {},
+            "title": "Status",
+            "type": "object"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Summary"
+          },
+          "summary_state": {
+            "default": "none",
+            "enum": [
+              "none",
+              "pending",
+              "running",
+              "done",
+              "cancelled",
+              "error"
+            ],
+            "title": "Summary State",
+            "type": "string"
+          },
+          "whisper_model": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Whisper Model"
+          }
+        },
+        "required": [
+          "id",
+          "started",
+          "mode",
+          "bullets",
+          "language",
+          "audio_s",
+          "status",
+          "segments",
+          "judge_runs",
+          "reconnects",
+          "whisper_model",
+          "judge_model",
+          "summary",
+          "summary_state",
+          "has_audio"
+        ],
+        "title": "Report",
+        "type": "object"
+      },
+      "Resume": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "resume",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "session_id"
+        ],
+        "title": "Resume",
+        "type": "object"
+      },
+      "Resumed": {
+        "properties": {
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "received": {
+            "description": "samples the server has; the browser resends from here",
+            "title": "Received",
+            "type": "integer"
+          },
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "resumed",
+            "default": "resumed",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "session_id",
+          "received",
+          "ready"
+        ],
+        "title": "Resumed",
+        "type": "object"
+      },
+      "SavedList": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "description": "trimmed and cut to 60 characters",
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Points",
+            "type": "array"
+          },
+          "target_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "planned length of the talk in minutes",
+            "title": "Target Min"
+          },
+          "updated": {
+            "description": "ISO time of the last change, UTC",
+            "title": "Updated",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "points",
+          "target_min",
+          "id",
+          "updated"
+        ],
+        "title": "SavedList",
+        "type": "object"
+      },
+      "SavedListIn": {
+        "description": "A point list as the browser sends it. Cleaned like an imported file: names and points\ntrimmed (whitespace collapsed), empty points dropped, the target a positive number of minutes.",
+        "properties": {
+          "name": {
+            "description": "trimmed and cut to 60 characters",
+            "maxLength": 200,
+            "title": "Name",
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 200,
+            "title": "Points",
+            "type": "array"
+          },
+          "target_min": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "planned length of the talk in minutes",
+            "title": "Target Min"
+          }
+        },
+        "required": [
+          "name",
+          "points"
+        ],
+        "title": "SavedListIn",
+        "type": "object"
+      },
+      "SavedLists": {
+        "description": "Every saved list on this server, newest first.",
+        "properties": {
+          "lists": {
+            "items": {
+              "$ref": "#/components/schemas/SavedList"
+            },
+            "title": "Lists",
+            "type": "array"
+          }
+        },
+        "required": [
+          "lists"
+        ],
+        "title": "SavedLists",
+        "type": "object"
+      },
+      "Segment": {
+        "properties": {
+          "end": {
+            "title": "End",
+            "type": "number"
+          },
+          "start": {
+            "title": "Start",
+            "type": "number"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start",
+          "end",
+          "text"
+        ],
+        "title": "Segment",
+        "type": "object"
+      },
+      "ServerMessage": {
+        "description": "Everything the server sends on /ws.",
+        "discriminator": {
+          "mapping": {
+            "done": "#/components/schemas/Done",
+            "error": "#/components/schemas/ErrorMsg",
+            "ready": "#/components/schemas/Ready",
+            "resumed": "#/components/schemas/Resumed",
+            "session": "#/components/schemas/SessionMsg",
+            "status": "#/components/schemas/StatusMsg",
+            "tick": "#/components/schemas/Tick",
+            "transcript": "#/components/schemas/Transcript"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionMsg"
+          },
+          {
+            "$ref": "#/components/schemas/Ready"
+          },
+          {
+            "$ref": "#/components/schemas/Resumed"
+          },
+          {
+            "$ref": "#/components/schemas/Transcript"
+          },
+          {
+            "$ref": "#/components/schemas/StatusMsg"
+          },
+          {
+            "$ref": "#/components/schemas/Tick"
+          },
+          {
+            "$ref": "#/components/schemas/ErrorMsg"
+          },
+          {
+            "$ref": "#/components/schemas/Done"
+          }
+        ]
+      },
+      "ServerStatus": {
+        "properties": {
+          "judge": {
+            "enum": [
+              "ready",
+              "cold",
+              "pulling",
+              "unreachable"
+            ],
+            "title": "Judge",
+            "type": "string"
+          },
+          "judge_message": {
+            "default": "",
+            "description": "e.g. download progress while pulling",
+            "title": "Judge Message",
+            "type": "string"
+          },
+          "judge_model": {
+            "title": "Judge Model",
+            "type": "string"
+          },
+          "stt": {
+            "description": "connecting, ready, loading, gpu_full, error, unreachable",
+            "title": "Stt",
+            "type": "string"
+          },
+          "stt_message": {
+            "title": "Stt Message",
+            "type": "string"
+          },
+          "talks_running": {
+            "title": "Talks Running",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "stt",
+          "stt_message",
+          "judge",
+          "judge_message",
+          "judge_model",
+          "talks_running"
+        ],
+        "title": "ServerStatus",
+        "type": "object"
+      },
+      "SessionList": {
+        "properties": {
+          "search": {
+            "description": "false if SQLite has no FTS5",
+            "title": "Search",
+            "type": "boolean"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/SessionRow"
+            },
+            "title": "Sessions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "sessions",
+          "search"
+        ],
+        "title": "SessionList",
+        "type": "object"
+      },
+      "SessionMsg": {
+        "properties": {
+          "session_id": {
+            "title": "Session Id",
+            "type": "string"
+          },
+          "type": {
+            "const": "session",
+            "default": "session",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "session_id"
+        ],
+        "title": "SessionMsg",
+        "type": "object"
+      },
+      "SessionRow": {
+        "properties": {
+          "audio_s": {
+            "title": "Audio S",
+            "type": "number"
+          },
+          "has_audio": {
+            "title": "Has Audio",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Language"
+          },
+          "mode": {
+            "title": "Mode",
+            "type": "string"
+          },
+          "n_explained": {
+            "title": "N Explained",
+            "type": "integer"
+          },
+          "n_points": {
+            "title": "N Points",
+            "type": "integer"
+          },
+          "snippet": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "search hit with matches in [brackets]",
+            "title": "Snippet"
+          },
+          "started": {
+            "title": "Started",
+            "type": "string"
+          },
+          "summary_state": {
+            "title": "Summary State",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "started",
+          "mode",
+          "language",
+          "audio_s",
+          "n_points",
+          "n_explained",
+          "has_audio",
+          "summary_state",
+          "snippet"
+        ],
+        "title": "SessionRow",
+        "type": "object"
+      },
+      "SetPoints": {
+        "description": "The whole list of points, in order, while a talk runs. Points left out are removed;\na point whose text changed starts over, also one set by hand, and is judged only on\nspeech after the edit.",
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/PointEdit"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "type": {
+            "const": "points",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "points"
+        ],
+        "title": "SetPoints",
+        "type": "object"
+      },
+      "StartConfig": {
+        "description": "First message of a new talk. Has no `type` field.",
+        "properties": {
+          "bullets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Bullets",
+            "type": "array"
+          },
+          "keep_audio": {
+            "default": true,
+            "title": "Keep Audio",
+            "type": "boolean"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "de, en, … ; auto or empty = detect",
+            "title": "Language"
+          },
+          "mode": {
+            "default": "mic",
+            "description": "mic, file, upload (re-sent from the browser's copy), replay",
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bullets"
+        ],
+        "title": "StartConfig",
+        "type": "object"
+      },
+      "StatusMsg": {
+        "properties": {
+          "judge_s": {
+            "title": "Judge S",
+            "type": "number"
+          },
+          "points": {
+            "description": "the current points, in order",
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "status": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PointStatus"
+            },
+            "description": "by point key",
+            "title": "Status",
+            "type": "object"
+          },
+          "type": {
+            "const": "status",
+            "default": "status",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "points",
+          "status",
+          "judge_s"
+        ],
+        "title": "StatusMsg",
+        "type": "object"
+      },
+      "Stop": {
+        "properties": {
+          "type": {
+            "const": "stop",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "Stop",
+        "type": "object"
+      },
+      "SummaryStatus": {
+        "properties": {
+          "part": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Part"
+          },
+          "partial": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Partial"
+          },
+          "parts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Parts"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "what the summary is doing, in English (see `step`)",
+            "title": "Stage"
+          },
+          "state": {
+            "enum": [
+              "none",
+              "pending",
+              "running",
+              "done",
+              "cancelled",
+              "error"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "enum": [
+                  "waiting",
+                  "paused",
+                  "notes",
+                  "writing"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`stage` as a code the browser translates; `notes` comes with `part` of `parts`",
+            "title": "Step"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "required": [
+          "state",
+          "stage",
+          "step",
+          "part",
+          "parts",
+          "partial",
+          "summary"
+        ],
+        "title": "SummaryStatus",
+        "type": "object"
+      },
+      "Tick": {
+        "description": "Every 2 s: keepalive, acknowledgement and speech-recognition state.",
+        "properties": {
+          "backlog_s": {
+            "title": "Backlog S",
+            "type": "number"
+          },
+          "received": {
+            "title": "Received",
+            "type": "integer"
+          },
+          "stt": {
+            "title": "Stt",
+            "type": "string"
+          },
+          "stt_message": {
+            "title": "Stt Message",
+            "type": "string"
+          },
+          "type": {
+            "const": "tick",
+            "default": "tick",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "received",
+          "stt",
+          "stt_message",
+          "backlog_s"
+        ],
+        "title": "Tick",
+        "type": "object"
+      },
+      "Transcript": {
+        "properties": {
+          "backlog_s": {
+            "title": "Backlog S",
+            "type": "number"
+          },
+          "chunk_s": {
+            "title": "Chunk S",
+            "type": "number"
+          },
+          "segments": {
+            "description": "the newest segments (up to 6)",
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "title": "Segments",
+            "type": "array"
+          },
+          "stt_s": {
+            "title": "Stt S",
+            "type": "number"
+          },
+          "type": {
+            "const": "transcript",
+            "default": "transcript",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "segments",
+          "stt_s",
+          "chunk_s",
+          "backlog_s"
+        ],
+        "title": "Transcript",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Generated by tools/export_schema.py from app/talkcheck/protocol.py. Do not edit.",
+    "title": "talkcheck",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "description": "Liveness only: the server answers. A busy GPU is not a reason to restart it.",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "status"
+        ]
+      }
+    },
+    "/api/lists": {
+      "get": {
+        "operationId": "list_lists_api_lists_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedLists"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "List Lists",
+        "tags": [
+          "lists"
+        ]
+      },
+      "post": {
+        "description": "A new list, first in the order. A name that is taken (ignoring case) is `list_exists`.",
+        "operationId": "create_list_api_lists_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedListIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Create List",
+        "tags": [
+          "lists"
+        ]
+      }
+    },
+    "/api/lists/import": {
+      "post": {
+        "operationId": "import_lists_api_lists_import_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ListsImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListsImported"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Import Lists",
+        "tags": [
+          "lists"
+        ]
+      }
+    },
+    "/api/lists/{lid}": {
+      "delete": {
+        "operationId": "delete_list_api_lists__lid__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lid",
+            "required": true,
+            "schema": {
+              "title": "Lid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete List",
+        "tags": [
+          "lists"
+        ]
+      },
+      "put": {
+        "description": "Replace a list's name, points and target: saving over it, or renaming it.",
+        "operationId": "update_list_api_lists__lid__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lid",
+            "required": true,
+            "schema": {
+              "title": "Lid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavedListIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Update List",
+        "tags": [
+          "lists"
+        ]
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "operationId": "list_sessions_api_sessions_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Q",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Sessions",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}": {
+      "delete": {
+        "operationId": "delete_session_api_sessions__sid__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Delete Session",
+        "tags": [
+          "sessions"
+        ]
+      },
+      "get": {
+        "operationId": "get_session_api_sessions__sid__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Session",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/audio": {
+      "get": {
+        "operationId": "get_audio_api_sessions__sid__audio_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/wav": {}
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Audio",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/keep": {
+      "post": {
+        "description": "After a talk the user decides: keep audio and text, or text only.",
+        "operationId": "keep_session_api_sessions__sid__keep_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KeepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeepResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Keep Session",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/summary": {
+      "get": {
+        "operationId": "summary_status_api_sessions__sid__summary_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary Status",
+        "tags": [
+          "sessions"
+        ]
+      },
+      "post": {
+        "operationId": "summary_start_api_sessions__sid__summary_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary Start",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/summary/cancel": {
+      "post": {
+        "operationId": "summary_cancel_api_sessions__sid__summary_cancel_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ok"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Summary Cancel",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/status": {
+      "get": {
+        "description": "For the start page's status light: can a talk be checked right now?",
+        "operationId": "server_status_api_status_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServerStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Server Status",
+        "tags": [
+          "status"
+        ]
+      }
+    }
+  }
+}

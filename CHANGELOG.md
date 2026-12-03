@@ -1,0 +1,44 @@
+# Changelog
+
+## 0.2.0 – 2026-12-03, first public release
+
+talkcheck is a live checklist for talks: write down your points, talk, and each point
+ticks itself once you have actually covered it. Everything runs on your own hardware.
+
+**What it does**
+
+- Live checklist with four states: not covered, announced for later, mentioned,
+  covered. A point never moves backwards; quotes the judge cannot find in the
+  transcript are discarded.
+- Tick or untick points by hand (tap, or hold for every state), add and edit points
+  while you talk, a timer against a planned length.
+- Saved point lists on the server, the same on every device; import and export as
+  JSON or plain text.
+- Connection drops: the browser keeps recording, reconnects and sends what the server
+  missed. A lost session can still be evaluated from the browser's copy.
+- History with transcript, checklist result, a summary by the same local model,
+  full-text search and the recording; after each talk you choose to keep audio and
+  text, text only, or nothing.
+- Rehearse from a recording instead of the microphone.
+- English and German interface; phone, tablet and desktop layouts; light and dark.
+
+**How it runs**
+
+- Three containers or fewer: the app (no GPU), a Whisper service (faster-whisper,
+  OpenAI transcription API; `small` on the CPU by default, `large-v3-turbo` on an NVIDIA
+  GPU) and Ollama (`qwen3:8b` by default, pulled on first start).
+- Mac and Windows: the Ollama app on the computer, Whisper and talkcheck in Rancher
+  Desktop or Docker Desktop. Linux: everything in Docker, with or without an NVIDIA GPU.
+- Models can run on another machine in the network (`WHISPER_URL`, `OLLAMA_URL`).
+- No telemetry, no outside calls besides the model downloads; the web app loads
+  nothing from other hosts.
+
+**Known limits**
+
+- No login: for your own computer or a trusted home network only (see SECURITY.md).
+- A point ticks about 5–10 s after you finish it with a few points; with 5 or more
+  open points it can take 15–30 s.
+- The Mac and Windows setups have been checked on Linux with the same steps, not yet
+  on many real machines. Reports are welcome.
+- Self-signed certificate by default: browsers warn once; phones cannot install the
+  page as an app without a trusted certificate.

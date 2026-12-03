@@ -1,0 +1,12 @@
+[
+  {"name": "example talk",
+   "wav": "data/test/talk.wav", "bullets": "examples/bullets.txt", "lang": "de",
+   "expect": {"0": ["explained"], "1": ["explained"], "2": ["explained"],
+              "3": ["mentioned", "announced_for_later"], "4": ["mentioned", "announced_for_later"]},
+   "max_lag_s": 40},
+  {"name": "example talk, 10 s dropout",
+   "wav": "data/test/talk.wav", "bullets": "examples/bullets.txt", "lang": "de",
+   "drop": [25, 10],
+   "expect": {"0": ["explained"], "1": ["explained"], "2": ["explained"]},
+   "max_lag_s": 40}
+]

@@ -1,0 +1,878 @@
+[
+ {
+  "name": "Schulung trap",
+  "kind": "trap",
+  "transcript": "Wir haben zwei neue Kolleginnen im Team, die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu Ihnen. Was die Projekte angeht, läuft das meiste nach... Plan. Beim Auftrag für die Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten... ...2 Wochen wieder auf. Ich wurde gefragt, ob wir wieder ein fahrer Tag machen. Ich finde die Idee gut, wenn sich genug Leute finden, organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Wer fand das wenig überzeugend und ... ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team. Das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotz. Dem lief am Montag früh alles wieder. In der Kantine gibt es ab... Nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Über die... Schulung für das neue Zugangssystem müssen wir noch reden. Da gibt es noch keinen Termin, den ich euch nennen kann.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b6": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Schulung trap (+15 s)",
+  "kind": "trap",
+  "transcript": "Plan. Beim Auftrag für die Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten... ...2 Wochen wieder auf. Ich wurde gefragt, ob wir wieder ein fahrer Tag machen. Ich finde die Idee gut, wenn sich genug Leute finden, organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Wer fand das wenig überzeugend und ... ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team. Das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotz. Dem lief am Montag früh alles wieder. In der Kantine gibt es ab... Nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Über die... Schulung für das neue Zugangssystem müssen wir noch reden. Da gibt es noch keinen Termin, den ich euch nennen kann. Ich möchte auch kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b6": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Schulung trap (+30 s)",
+  "kind": "trap",
+  "transcript": "Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Wer fand das wenig überzeugend und ... ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team. Das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotz. Dem lief am Montag früh alles wieder. In der Kantine gibt es ab... Nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Über die... Schulung für das neue Zugangssystem müssen wir noch reden. Da gibt es noch keinen Termin, den ich euch nennen kann. Ich möchte auch kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden. Das zeigt, dass die Planung besser geworden ist. Bei der letzten Messe hatten wir viele gute Gespräche.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b6": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Schulung trap (+60 s)",
+  "kind": "trap",
+  "transcript": "Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team. Das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotz. Dem lief am Montag früh alles wieder. In der Kantine gibt es ab... Nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Über die... Schulung für das neue Zugangssystem müssen wir noch reden. Da gibt es noch keinen Termin, den ich euch nennen kann. Ich möchte auch kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden. Das zeigt, dass die Planung besser geworden ist. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat. Wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt. Auf die wir selbst keine schnelle Antwort hatten. Das Wetter war ja in den letzten... Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling. Wenn man morgens wieder im Helm losfahren kann.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b6": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Möbel trap",
+  "kind": "trap",
+  "transcript": "Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob... alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt. Was ich eigentlich den ganzen Tag mache? Ich habe gesagt, ich rede viel. Er fand das wenig überzeh... Zeugend und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf Links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! Findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch! Es wird aber wohl Ende Juni werden. Ein Dank an das... Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant... Und trotzdem lief am Montag früh alles wieder. In der Kantine gibt es... Ab nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Ich möchte auch... kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt... in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten Jahr. Das zeigt, dass die Planung besser geworden ist. Und über die Möbel müssen wir natürlich auch noch entscheiden. Das ist bisher völlig offen.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b9": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Möbel trap (+15 s)",
+  "kind": "trap",
+  "transcript": "Ich habe gesagt, ich rede viel. Er fand das wenig überzeh... Zeugend und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf Links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! Findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch! Es wird aber wohl Ende Juni werden. Ein Dank an das... Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant... Und trotzdem lief am Montag früh alles wieder. In der Kantine gibt es... Ab nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Ich möchte auch... kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt... in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten Jahr. Das zeigt, dass die Planung besser geworden ist. Und über die Möbel müssen wir natürlich auch noch entscheiden. Das ist bisher völlig offen. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b9": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Möbel trap (+30 s)",
+  "kind": "trap",
+  "transcript": "Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! Findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch! Es wird aber wohl Ende Juni werden. Ein Dank an das... Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant... Und trotzdem lief am Montag früh alles wieder. In der Kantine gibt es... Ab nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Ich möchte auch... kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt... in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten Jahr. Das zeigt, dass die Planung besser geworden ist. Und über die Möbel müssen wir natürlich auch noch entscheiden. Das ist bisher völlig offen. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt, auf die wir setzten. Das Wetter war ja in den letzten ... ... Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling. Wenn man morgens wieder im Helm losfahren kann.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b9": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Möbel trap (+60 s)",
+  "kind": "trap",
+  "transcript": "kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt... in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten Jahr. Das zeigt, dass die Planung besser geworden ist. Und über die Möbel müssen wir natürlich auch noch entscheiden. Das ist bisher völlig offen. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt, auf die wir setzten. Das Wetter war ja in den letzten ... ... Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling. Wenn man morgens wieder im Helm losfahren kann. Unser Kollege aus dem Vertrieb ... ... hat übrigens am Wochenende ein Halbmarathon geschafft in unter zwei Stunden. Herzlichen Glückwunsch noch einmal von dieser Stelle. Das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservice eine neue Art ausprobiert ... Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze ... Runde von zehn Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstanträge für den Sommerrecht.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b9": [
+    "not_addressed",
+    "announced_for_later",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "zwei Tage pro Monat is not home office",
+  "kind": "trap",
+  "transcript": "Ein Kunde aus den Norden hat uns letzte Woche ein sehr nettes Dankeschön geschickt. Mit einer Kiste Äpfel aus dem eigenen Garten. Die stehen in der Küche, bedient euch gern. Guten Morgen zusammen, danke, dass ihr euch die Zeit nehmt. Ich fange mit dem an, was uns gerade wehtut. Jeden Monat ist jetzt... Ein Kollegen bei uns fasst zwei komplette Arbeitstage daran, zahlen aus drei verschiedenen Systemen. Das ist ein System zusammen zu kopieren und in eine Tabelle zu bauen. Das ist fehleranfällig. Und ehrlich gesagt auch ziemlich frustrierend. Was mögliche Risiken angeht, dazu sage ich später noch etwas. Was wir stattdessen gebaut haben, ist eine Strecke. Die jede Nacht von setzt läuft. Sie holt die Datenapp, prüft sie und legt ihn. Der Fertigen bricht morgens um sechs in den Teams Kanalen. Ich zeige euch das jetzt einmal kurz lebe. So, hier seht ihr den Bericht von heute Nacht. Alles? Was früher von Hand gemacht wurde, steht hier schon drin. Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt. Also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen? Hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? Wir haben zwei neue Kolleginnen im Team. Die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs die andere direkt von der Hochschule. Seid bitte nett zu ihnen.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "not_addressed",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "zwei Tage pro Monat is not home office (+15 s)",
+  "kind": "trap",
+  "transcript": "Ich fange mit dem an, was uns gerade wehtut. Jeden Monat ist jetzt... Ein Kollegen bei uns fasst zwei komplette Arbeitstage daran, zahlen aus drei verschiedenen Systemen. Das ist ein System zusammen zu kopieren und in eine Tabelle zu bauen. Das ist fehleranfällig. Und ehrlich gesagt auch ziemlich frustrierend. Was mögliche Risiken angeht, dazu sage ich später noch etwas. Was wir stattdessen gebaut haben, ist eine Strecke. Die jede Nacht von setzt läuft. Sie holt die Datenapp, prüft sie und legt ihn. Der Fertigen bricht morgens um sechs in den Teams Kanalen. Ich zeige euch das jetzt einmal kurz lebe. So, hier seht ihr den Bericht von heute Nacht. Alles? Was früher von Hand gemacht wurde, steht hier schon drin. Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt. Also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen? Hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? Wir haben zwei neue Kolleginnen im Team. Die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht, läuft das meiste nach Plan. ... beim Auftrag... ... die Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt... ... ob wir wieder ein Fahrradtag machen. Ich finde die Idee gut, wenn sich genug Leute finden.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "not_addressed",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "zwei Tage pro Monat is not home office (+30 s)",
+  "kind": "trap",
+  "transcript": "Das ist ein Was mögliche Risiken angeht, dazu sage ich später noch etwas. Was wir stattdessen gebaut haben, ist eine Strecke. Die jede Nacht von setzt läuft. Sie holt die Datenapp, prüft sie und legt ihn. Der Fertigen bricht morgens um sechs in den Teams Kanalen. Ich zeige euch das jetzt einmal kurz lebe. So, hier seht ihr den Bericht von heute Nacht. Alles? Was früher von Hand gemacht wurde, steht hier schon drin. Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt. Also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen? Hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? Wir haben zwei neue Kolleginnen im Team. Die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht, läuft das meiste nach Plan. ... beim Auftrag... ... die Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt... ... ob wir wieder ein Fahrradtag machen. Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert. Fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "not_addressed",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "zwei Tage pro Monat is not home office (+60 s)",
+  "kind": "trap",
+  "transcript": "Also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen? Hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? Wir haben zwei neue Kolleginnen im Team. Die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht, läuft das meiste nach Plan. ... beim Auftrag... ... die Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt... ... ob wir wieder ein Fahrradtag machen. Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert. Fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt. Ich rede viel. Er fand das wenig überzeugend und ehrlich gesagt hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamem E-Mails. Auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr nachfragen. Das Sommerfest findet dieses Jahr wieder am See statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team, das am Wochenende die Störung beim Versand behoben hat.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "not_addressed",
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "Schulklasse is not the Schulung",
+  "kind": "noise",
+  "transcript": "... fahren kann. Unser Kollege aus dem Vertrieb hat übrigens... ... am Wochenende ein Halbmarathon geschafft in unter zwei Stunden. Herzlichen Glückwunsch! Noch einmal von dieser Stelle, das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservice eine neue Art ausprobiert. Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde von 10 Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstanträge für die Sommerrechtzeitigkeit. Einzureichen. Je früher wir planen können, desto leichter wird es für alle. Zu den Parkplätzen sage ich später noch etwas. Das kommt ganz am Ende. Ich habe neulich ein Buch über Teamarbeit gelesen. Ein Gedanke ist... ...sie ist hängen geblieben. Gute Teams streiten sich nicht weniger, sie streiten sich besser. Offen und mit Respekt. Die Weihnachtsfeier war übrigens... ein voller Erfolg. Danke noch einmal an alle, die bei der Organisation geholfen haben. Besonders an die Kolleginnen, die das Case vorbereitet haben. Von der Geschäftsleitung soll ich ausrichten, dass die Zahlen für das letzte Jahr ordentlich aussehen. Genaueres kommt in der Betriebsversammlung im Frühjahr. Ein Kunde aus den Norden hat uns letzte Woche ein sehr nettes Dankeschön geschickt. Mit einer Kiste Äpfel aus dem eigenen Garten. Die stehen in der Küche, bedient euch gern. Wir haben zwei neue Kolleginnen in Team, die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht? Läuft das meiste nach Plan.",
+  "points": {
+   "b0": "Budget: 120.000 Euro für das neue Büro",
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b6": [
+    "not_addressed"
+   ]
+  }
+ },
+ {
+  "name": "Fahrradtag is not home office",
+  "kind": "noise",
+  "transcript": "Besonders an die Kolleginnen, die das Case vorbereitet haben. Von der Geschäftsleitung soll ich ausrichten, dass die Zahlen für das letzte Jahr ordentlich aussehen. Genaueres kommt in der Betriebsversammlung im Frühjahr. Ein Kunde aus den Norden hat uns letzte Woche ein sehr nettes Dankeschön geschickt. Mit einer Kiste Äpfel aus dem eigenen Garten. Die stehen in der Küche, bedient euch gern. Wir haben zwei neue Kolleginnen in Team, die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht? Läuft das meiste nach Plan. Bei einem Auftrag für die Stadtwerk hängen wir ein bisschen hinterher. Aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt. Ob wir wieder ein fahrer Tag machen? Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert. Fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn habe ich gestern gef- fragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Er fand das wenig überzeugend und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails. Auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden.",
+  "points": {
+   "b0": "Budget: 120.000 Euro für das neue Büro",
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "not_addressed"
+   ]
+  }
+ },
+ {
+  "name": "Kantine is not the coffee machine",
+  "kind": "noise",
+  "transcript": "Aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt, ob wir wieder einen Fahrradtag machen. Ich finde die Idee gut, wenn sich genug Leute finden, organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Wer fand das wenig überzeugend? Und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf Links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! findet dieses Jahr wieder an Sie statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team, das am Wochenende die Schuhe... ... und die Störung beim Versand behoben hat. Das war nicht geplant und trotzdem lief am Montag. Früher alles wieder. In der Kantine gibt es ab nächster Woche jeden Donnerstag. Ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten Runde... und er wurde tatsächlich umgesetzt. Ich möchte auch kurz erzählen... wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten... jemanden an die Seite, der bei Fragen hilft. Die Statistik zu Kunden... Zufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir Euch. Was mich persönlich freut... Wir haben dieses Jahr deutlich weniger Überstunden als im letzten. Das zeigt...",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b4": [
+    "not_addressed"
+   ]
+  }
+ },
+ {
+  "name": "Störung am Wochenende is not the server migration",
+  "kind": "noise",
+  "transcript": "Er fand das wenig überzeh... Zeugend und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf Links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! Findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch! Es wird aber wohl Ende Juni werden. Ein Dank an das... Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant... Und trotzdem lief am Montag früh alles wieder. In der Kantine gibt es... Ab nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Ich möchte auch... kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person bekommt... in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten Jahr. Das zeigt, dass die Planung besser geworden ist. Und über die Möbel müssen wir natürlich auch noch entscheiden. Das ist bisher völlig offen. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b5": [
+    "not_addressed"
+   ]
+  }
+ },
+ {
+  "name": "Urlaubsanträge are not the feedback survey",
+  "kind": "noise",
+  "transcript": "Das Wetter war ja in den letzten Tagen wirklich grau. Ich weiß nicht. Wie es euch geht, aber ich freue mich schon sehr auf den Frühling, wenn man morgens wieder im Helm losfahren kann. Unser Kollege aus dem Vertrieb hat übrigens am Wochenende ein Halbmarathon geschafft. In unter zwei Stunden. Herzlichen Glückwunsch noch einmal von dieser Stelle. Das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservice eine neue Art ausprobiert Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde von zehn Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstanträge für den Sommerrecht. Die Früher wir planen können, desto leichter wird es für alle. Ich habe neulich ein Buch über Teamarbeit gelesen. Ein Gedanke ist hängen geblieben. Gute Teams streiten sich nicht weniger, sie streiten sich besser, offen und mit Respekt. Die Weihnachtsfeier war übrigens ein voller Erfolg. Danke noch einmal an alle, die bei der Organisation geholfen haben, besonders an die Kolleginnen, die das kreisen. Das war alles vorbereitet haben. Von der Geschäftsleitung soll ich ausrichten. Das die Zahlen für das letzte Jahr ordentlich aussehen. Genaures kommt in der Betriebs- Versammlung im Frühjahr. Ein Kunde aus den Norden hat ... ... uns letzte Woche ein sehr nettes Dankeschön geschickt ... ... mit einer Kiste Äpfel aus dem eigenen Garten. Die Stehen in der Küche bedient Euch gern. Wir haben ... ... zwei neue Kolleginnen im Team die nächste Woche anfangen. Eine kommt aus der Buch ... ... Haltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu Ihnen.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b8": [
+    "not_addressed"
+   ]
+  }
+ },
+ {
+  "name": "parking announced",
+  "kind": "hit",
+  "transcript": "Guten Morgen zusammen und danke, dass ihr alle da seid. Heute geht es... um unseren Standortwechsel und alles, was damit zusammenhängt. Ich habe mir ein paar Punkte nutz... ... aber zwischendurch erzähle ich auch, was sonst zu los ist. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch... ... für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt, auf die wir setzten. Sie hatten keine schnelle Antwort. Das Wetter war ja in den letzten Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling, wenn man morgens wieder im Helm los... ... fahren kann. Unser Kollege aus dem Vertrieb hat übrigens... ... am Wochenende ein Halbmarathon geschafft in unter zwei Stunden. Herzlichen Glückwunsch! Noch einmal von dieser Stelle, das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservice eine neue Art ausprobiert. Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde von 10 Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstanträge für die Sommerrechtzeitigkeit. Einzureichen. Je früher wir planen können, desto leichter wird es für alle. Zu den Parkplätzen sage ich später noch etwas. Das kommt ganz am Ende. Ich habe neulich ein Buch über Teamarbeit gelesen. Ein Gedanke ist...",
+  "points": {
+   "b0": "Budget: 120.000 Euro für das neue Büro",
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "not_addressed",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b2": [
+    "announced_for_later"
+   ]
+  }
+ },
+ {
+  "name": "budget explained",
+  "kind": "hit",
+  "transcript": "Mit einer Kiste Äpfel aus dem eigenen Garten. Die stehen in der Küche, bedient euch gern. Wir haben zwei neue Kolleginnen in Team, die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht? Läuft das meiste nach Plan. Bei einem Auftrag für die Stadtwerk hängen wir ein bisschen hinterher. Aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt. Ob wir wieder ein fahrer Tag machen? Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert. Fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn habe ich gestern gef- fragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Er fand das wenig überzeugend und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails. Auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotzdem lief am Montag früh alles wieder. Für das neue Büro haben wir ein Budget von 100.000 Euro. Damit sind die Renovierung und die Einrichtung abgedeckt. Und es bleibt sogar noch ein kleiner Puffer. In der Kantine gibt es abnächst...",
+  "points": {
+   "b0": "Budget: 120.000 Euro für das neue Büro",
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b0": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "home office explained",
+  "kind": "hit",
+  "transcript": "Noch ein Wort zu den Besprechungen. Wir versuchen sie kürzer zu halten. Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Wer fand das wenig überzeugend? Und ehrlich gesagt, hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf Links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! findet dieses Jahr wieder an Sie statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team, das am Wochenende die Schuhe... ... und die Störung beim Versand behoben hat. Das war nicht geplant und trotzdem lief am Montag. Früher alles wieder. In der Kantine gibt es ab nächster Woche jeden Donnerstag. Ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten Runde... und er wurde tatsächlich umgesetzt. Ich möchte auch kurz erzählen... wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten... jemanden an die Seite, der bei Fragen hilft. Die Statistik zu Kunden... Zufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir Euch. Was mich persönlich freut... Wir haben dieses Jahr deutlich weniger Überstunden als im letzten. Das zeigt... dass die Planung besser geworden ist. Beim Homeoffice bleibt alles, wie es ist. Zwei Tage pro Woche könnt ihr weiterhin von zu Hause arbeiten. Daran endet der neue Standort nichts.",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b3": "Homeoffice bleibt bei zwei Tagen pro Woche",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b3": "not_addressed",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b3": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "moving date explained",
+  "kind": "hit",
+  "transcript": "Jede neue Person bekommt in den ersten drei Monaten jemanden an die Seite. Der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht. Das ist nicht viel, aber es geht in die richtige Richtung und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten. Das zeigt, dass die Planung besser geworden ist. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon? Könnten im Laufe des Jahres zu echten Aufträgen werden? Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat, wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt, auf die wir setzten. Keine schnelle Antwort hatten. Das Wetter war ja in den letzten... Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling. Wenn man morgens wieder im Helm losfahren kann. Unser Kollege aus dem Vertrag... ... hat übrigens am Wochenende ein Halbmarathon geschafft in unter zwei Stunden. Herzlichen Glückwunsch noch einmal von dieser Stelle, das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservis eine neue Art ausgebildet. Wir haben versucht Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde von ... ... 10 Minuten und das funktioniert bisher richtig gut. Zum Umzugstermin. Wir ziehen am Samstag, dem 15. März, um. Die Umzugs ... ... kommt um 7 Uhr morgens und bis zum Nachmittag soll alles drüben sein. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaub ...",
+  "points": {
+   "b1": "Umzugstermin: Samstag, 15. März",
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b1": "mentioned",
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b1": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "coffee machine mentioned",
+  "kind": "hit",
+  "transcript": "... ausprobiert Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde ... ... von zehn Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstätige für den Sommer rechtzeitig einzureichen. Je früher wir planen können, desto leichter wird es für alle. Ich habe neulich ein Buch über Teamarbeit gelesen. Ein Gedanke ist... ... die Zähne geblieben. Gute Teams streiten sich nicht weniger, sie streiten sich besser. Offen? Und mit Respekt. Die Weihnachtsfeier war übrigens ein voller Erfolg. Danke noch einmal an alle, die bei der Organisation geholfen haben, besonders an die Kolleginnen, die das ... ... Kies vorbereitet haben. Von der Geschäftsleitung soll ich ausrichten ... ... dass die Zahlen für das letzte Jahr ordentlich aussehen. Genaures kommt in der Betriebsversammlung im ... ... Frühjahr. Ein Kunde aus den Norden hat uns letzte Woche ein sehr nettes Dankeschw- ... geschickt mit einer Keste-Epfel aus dem eigenen Garten. Die stehen in der Küche ... ... bedient euch gern. Wir haben zwei neue ... ... Kolleginnen im Team. Die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs ... ... die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht, läuft das meiste nach Plan. Stadtwerk hängen wir ein bisschen hinterher, aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt... ob wir wieder ein fahrer Tag machen. Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai? Ach ja, und die Kaffeemaschine? Da hat sich auch schon jemand Gedanken gemacht. Noch ein Wort zu den Besprechungen.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "not_addressed",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b4": [
+    "mentioned"
+   ]
+  }
+ },
+ {
+  "name": "server migration explained",
+  "kind": "hit",
+  "transcript": "einzureichen. Je früher wir planen können, desto leichter wird es für alle. Ich habe neulich ein Buch über Teamarbeit gelesen. Ein Gedanke ist hängen geblieben. Gute Teams streiten sich nicht weniger, sie streiten sich besser. Offen und mit Respekt. Die Weihnachtsfeier war übrigens ein voller Erfolg. Danke noch einmal an alle, die bei der Organisation geholfen haben, besonders an die Kolleginnen, die das Quiz vorbereitet haben. Von der Geschäfts- leitung soll ich ausrichten, dass die Zahlen für das letzte ja ordentlich aussehen. Genaueres kommt in der Betriebsversammlung im Frühjahr. Ein Kunde aus den Norden hat uns letzte Woche ein sehr nettes Dankeschön geschickt. Mit einer Kiste Äpfel aus dem eigenen Garten. Die stehen in der Küche, bedient euch gern. Wir haben zwei neue Kolleginnen in Team, die nächste Woche anfangen. Eine kommt aus der Buchhaltung eines Handwerksbetriebs, die andere direkt von der Hochschule. Seid bitte nett zu ihnen. Was die Projekte angeht? Läuft das meiste nach Plan. Bei einem Auftrag für die Stadtwerk hängen wir ein bisschen hinterher. Aber das holen wir in den nächsten zwei Wochen wieder auf. Ich wurde gefragt. Ob wir wieder ein facher Tag machen? Ich finde die Idee gut, wenn sich genug Leute finden. Organisieren wir das im Mai. Noch ein Wort zu den Besprechungen. Wir versuchen, sie kürzer zu halten, wenn eine Runde länger als eine halbe Stunde dauert. Fragt euch bitte, ob alle wirklich dabei sein müssen. Die IT zieht vor uns um. Die Sawe werden am Wochenende vor dem Umzug migriert, also am 8. und 9. März. Am Montag danach läuft dann alles wie gewohnt.",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b5": "IT: Server werden am Wochenende vorher migriert",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b5": "not_addressed",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b5": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "parking explained",
+  "kind": "hit",
+  "transcript": "Wenn eine Runde länger als eine halbe Stunde dauert, fragt euch bitte, ob alle wirklich dabei sein müssen. Mein Sohn hat mich gestern gefragt, was ich eigentlich den ganzen Tag mache. Ich habe gesagt, ich rede viel. Er fand das wenig überzeugend und ehrlich gesagt. Das hat er nicht ganz unrecht. Zur Sicherheit noch einmal. Bitte klickt nicht auf links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr Nachfragen. Das Sommer fest! Findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das... Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotz... dem lief am Montag früh alles wieder. In der Kantine gibt es... ab nächster Woche jeden Donnerstag ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten... Runde und er wurde tatsächlich umgesetzt. Ich möchte auch kurz erzählen, wie es mit dem Mentoring weitergeht. Jede neue Person... ...bekommt in den ersten drei Monaten jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich... ... wenige Überstunden als im letzten. Das zeigt, dass die Planung besser geworden ist. Jetzt noch zu den Parkplätzen, wie versprochen. Am neuen Standort... ... gibt es nur 20 Stellplätze. Bitte bildet Fahrgemeinschaften oder nehmt die Bahn die Haltestelle...",
+  "points": {
+   "b2": "Parkplätze: nur 20 Stellplätze, Fahrgemeinschaften bilden",
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b2": "announced_for_later",
+   "b4": "mentioned",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b2": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "acoustic walls explained",
+  "kind": "hit",
+  "transcript": "an die Seite, der bei Fragen hilft. Die Statistik zur Kunden zu… die Aufredenheit ist leicht gestiegen. Das ist nicht viel, aber es geht in die richtige Richtung. Und das verdanken wir Euch. Was mich persönlich freut, wir haben dieses Jahr deutlich… wenige Überstunden als im letzten. Das zeigt, dass die Planung besser geworden ist. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres zu echten Aufträgen werden. Wir bleiben dran. Bevor ich weitermache, kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat. Wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neu direkt und haben Fragen gestellt. Auf die wir selbst keine schnelle Antwort hatten. Das Wetter war ja in den letzten... Tagen wirklich grau. Ich weiß nicht, wie es euch geht, aber ich freu mich schon sehr auf den Frühling. Wenn man morgens wieder im Helm losfahren kann. Unser Kollege aus dem Vertrieb... hat übrigens am Wochenende ein Halbmarathon geschafft in unter zwei Stunden. Herzlichen Glückwunsch noch einmal von dieser Stelle, das war eine starke Leistung. Im letzten Quartal haben wir mit dem Kundenservis eine neue Art ausprobiert. Rückfragen zu sammeln. Statt langer Listen gibt es jetzt jeden Morgen eine kurze Runde von 10 Minuten und das funktioniert bisher richtig gut. Eine Kleinigkeit am Rande, bitte denkt daran, eure Urlaubstanträge für den Sommerrecht. Wie früher wir planen können, desto leichter wird es für alle. Zum Lernen im Großraumbüro. Dort werden Akkustikwände aufgestellt. Damit man auch telefonieren kann, ohne die Nachbarn zu stören.",
+  "points": {
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b7": "Lärmschutz: Akustikwände im Großraumbüro",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b4": "mentioned",
+   "b6": "not_addressed",
+   "b7": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b7": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "furniture decision explained",
+  "kind": "hit",
+  "transcript": "auf links in seltsamen E-Mails, auch wenn sie angeblich von der Bank kommen. Im Zweifel lieber einmal mehr nach ... fragen. Das Sommerfest findet dieses Jahr wieder an sich statt. Den genauen Termin bekommt ihr noch. Es wird aber wohl Ende Juni werden. Ein Dank an das Team, das am Wochenende die Störung beim Versand behoben hat. Das war nicht geplant und trotzdem lief am Montag früh alles wieder. In der Kantine gibt es ab nächster Woche jeden Donnerstag. Ein vegetarisches Gericht mehr. Das war ein Wunsch aus der letzten Runde. Und er wurde tatsächlich umgesetzt. Ich möchte auch kurz erzählen... Wie es mit dem Mentoring weitergeht. Jede neue Person bekommt in den ersten drei Monaten... jemanden an die Seite, der bei Fragen hilft. Die Statistik zur Kundenzufriedenheit ist leicht gestiegen. Das ist nicht viel. Aber es geht in die richtige Richtung und das verdanken wir euch. Was mich persönlich freut, wir haben dieses Jahr deutlich weniger Überstunden als im letzten. Das zeigt, dass die Planung besser geworden ist. Bei der letzten Messe hatten wir viele gute Gespräche. Drei davon könnten im Laufe des Jahres. Wir bleiben dran, bevor ich weitermache. Kurz zu etwas ganz anderem. Letzte Woche hatten wir Besuch für eine Schulklasse, die sich angeschaut hat... ...wie bei uns gearbeitet wird. Die Kinder waren erstaunlich neugierig und haben Fragen gestellt. Auf die wir selbst keine schnelle Antwort hatten. Der nächste Schritt sind die Möbel. Die Entscheidung fällt bis Freitag. Ich schicke euch morgen drei Varianten. Und jeder stimmt bis Donnerstag ab. Das Wetter war ja in den letzten ...",
+  "points": {
+   "b4": "Kaffeemaschine wird geleast statt gekauft",
+   "b6": "Schulung für das neue Zugangssystem am 1. März",
+   "b8": "Feedback-Umfrage bis Ende Januar ausfüllen",
+   "b9": "Nächster Schritt: Entscheidung über die Möbel bis Freitag"
+  },
+  "status": {
+   "b4": "mentioned",
+   "b6": "not_addressed",
+   "b8": "not_addressed",
+   "b9": "not_addressed"
+  },
+  "expect": {
+   "b9": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "example talk: risk and next step announced",
+  "kind": "hit",
+  "transcript": "Guten Morgen zusammen, danke, dass ihr euch die Zeit nehmt. Ich fange mit dem an, was uns gerade weh tut. Jeden Monat sitzt eine Kollegin bei uns fast zwei komplette Arbeitstage daran, Zahlen aus drei verschiedenen Systemen zusammenzukopieren und in eine Tabelle zu bauen. Das ist fehleranfällig und ehrlich gesagt auch ziemlich frustrierend. Was mögliche Risiken angeht, dazu sage ich später noch etwas. Was wir stattdessen gebaut haben, ist eine Strecke, die jede Nacht von selbst läuft. Sie holt die Daten ab, prüft sie und legt den fertigen Bericht morgens um sechs in den Teams Kanal. Ich zeige euch das jetzt einmal kurz live. So, hier seht ihr den Bericht von heute Nacht. Alles, was früher von Hand gemacht wurde, steht hier schon drin. Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt, also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen, hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? ",
+  "points": {
+   "b0": "Problem: manual monthly reporting costs about 2 working days",
+   "b1": "Solution: an automated nightly pipeline replaces it, show the demo",
+   "b2": "Cost: one-time effort of about 5 days, pays for itself in 3 months",
+   "b3": "Risk: what happens if a data source changes its format",
+   "b4": "Next step: decision on rollout by end of month"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "not_addressed",
+   "b3": "not_addressed",
+   "b4": "not_addressed"
+  },
+  "expect": {
+   "b4": [
+    "announced_for_later"
+   ],
+   "b3": [
+    "announced_for_later"
+   ]
+  }
+ },
+ {
+  "name": "example talk: problem, solution, cost",
+  "kind": "hit",
+  "transcript": "Guten Morgen zusammen, danke, dass ihr euch die Zeit nehmt. Ich fange mit dem an, was uns gerade weh tut. Jeden Monat sitzt eine Kollegin bei uns fast zwei komplette Arbeitstage daran, Zahlen aus drei verschiedenen Systemen zusammenzukopieren und in eine Tabelle zu bauen. Das ist fehleranfällig und ehrlich gesagt auch ziemlich frustrierend. Was mögliche Risiken angeht, dazu sage ich später noch etwas. Was wir stattdessen gebaut haben, ist eine Strecke, die jede Nacht von selbst läuft. Sie holt die Daten ab, prüft sie und legt den fertigen Bericht morgens um sechs in den Teams Kanal. Ich zeige euch das jetzt einmal kurz live. So, hier seht ihr den Bericht von heute Nacht. Alles, was früher von Hand gemacht wurde, steht hier schon drin. Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt, also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen, hat sich das nach rund einem Quartal bezahlt gemacht. Und dann müssen wir natürlich noch über das weitere Vorgehen reden. Gut, das war es von meiner Seite. Habt ihr Fragen? ",
+  "points": {
+   "b0": "Problem: manual monthly reporting costs about 2 working days",
+   "b1": "Solution: an automated nightly pipeline replaces it, show the demo",
+   "b2": "Cost: one-time effort of about 5 days, pays for itself in 3 months",
+   "b3": "Risk: what happens if a data source changes its format",
+   "b4": "Next step: decision on rollout by end of month"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "not_addressed",
+   "b3": "not_addressed",
+   "b4": "not_addressed"
+  },
+  "expect": {
+   "b0": [
+    "explained"
+   ],
+   "b1": [
+    "explained"
+   ],
+   "b2": [
+    "explained"
+   ]
+  }
+ },
+ {
+  "name": "next steps announced (en)",
+  "kind": "hit",
+  "transcript": "Thanks everyone for joining. Our support team answered a record number of tickets last month, mostly about the new login page. We fixed the two biggest problems on Tuesday, and since then the number of tickets has dropped by half. I will come back to the budget later, that needs a few more numbers first. The new colleague in sales started on Monday, please say hello if you see her. And then we still need to talk about the next steps for the mobile app. Any questions so far?",
+  "points": {
+   "b0": "Support: tickets halved since the login fix on Tuesday",
+   "b1": "Budget: 40,000 euros approved for next year",
+   "b2": "Next step: mobile app beta in March"
+  },
+  "status": {
+   "b0": "not_addressed",
+   "b1": "not_addressed",
+   "b2": "not_addressed"
+  },
+  "expect": {
+   "b0": [
+    "explained"
+   ],
+   "b1": [
+    "not_addressed",
+    "announced_for_later"
+   ],
+   "b2": [
+    "announced_for_later"
+   ]
+  }
+ }
+]

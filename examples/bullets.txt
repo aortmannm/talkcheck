@@ -1,0 +1,5 @@
+Problem: manual monthly reporting costs about 2 working days
+Solution: an automated nightly pipeline replaces it, show the demo
+Cost: one-time effort of about 5 days, pays for itself in 3 months
+Risk: what happens if a data source changes its format
+Next step: decision on rollout by end of month

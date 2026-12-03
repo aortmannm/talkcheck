@@ -1,0 +1,8 @@
+Guten Morgen zusammen, danke, dass ihr euch die Zeit nehmt.
+Ich fange mit dem an, was uns gerade weh tut. Jeden Monat sitzt eine Kollegin bei uns fast zwei komplette Arbeitstage daran, Zahlen aus drei verschiedenen Systemen zusammenzukopieren und in eine Tabelle zu bauen. Das ist fehleranfällig und ehrlich gesagt auch ziemlich frustrierend.
+Was mögliche Risiken angeht, dazu sage ich später noch etwas.
+Was wir stattdessen gebaut haben, ist eine Strecke, die jede Nacht von selbst läuft. Sie holt die Daten ab, prüft sie und legt den fertigen Bericht morgens um sechs in den Teams Kanal. Ich zeige euch das jetzt einmal kurz live.
+So, hier seht ihr den Bericht von heute Nacht. Alles, was früher von Hand gemacht wurde, steht hier schon drin.
+Zum Geld. Wir haben einmalig ungefähr eine Woche Arbeit reingesteckt, also etwa fünf Personentage. Weil die zwei Tage pro Monat wegfallen, hat sich das nach rund einem Quartal bezahlt gemacht.
+Und dann müssen wir natürlich noch über das weitere Vorgehen reden.
+Gut, das war es von meiner Seite. Habt ihr Fragen?

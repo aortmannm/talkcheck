@@ -1,0 +1,24 @@
+# Sessions and recordings - private, never commit
+data/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.webm
+*.pcm
+*.part
+*.db
+# Secrets and certificates
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Machine-specific notes and scripts
+*.local.*
+CLAUDE.local.md
+__pycache__/
+node_modules/
+.venv/

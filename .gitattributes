@@ -1,0 +1,4 @@
+# LF everywhere, also in a checkout on Windows: entrypoint.sh, the Dockerfiles and the
+# git hooks run inside Linux containers or sh, where a CRLF breaks them.
+* text=auto eol=lf
+*.png binary

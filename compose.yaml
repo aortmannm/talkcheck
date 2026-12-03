@@ -1,0 +1,126 @@
+name: talkcheck
+
+# talkcheck is the app only; speech recognition (Whisper) and the judge (Ollama) are
+# services it reaches over HTTP. Pick them with profiles (set once in .env as
+# COMPOSE_PROFILES, or pass --profile):
+#
+#   Mac, Windows (Ollama app on the host):  COMPOSE_PROFILES=whisper
+#                                           OLLAMA_URL=http://host.docker.internal:11434
+#   Linux, Ollama installed on the host:    COMPOSE_PROFILES=whisper
+#                                           OLLAMA_URL=http://talkcheck-host:11434
+#   Linux with an NVIDIA GPU:               COMPOSE_PROFILES=whisper,ollama-gpu
+#   Linux without a GPU:                    COMPOSE_PROFILES=whisper,ollama
+#   only the app (models elsewhere):        COMPOSE_PROFILES=   plus WHISPER_URL and OLLAMA_URL
+#
+# Whisper: `whisper` runs `small` on the CPU (small image, amd64 and arm64). With one
+# GPU this is the faster choice: the judge then has the GPU to itself (measured: ticks
+# about twice as fast on an 8 GB card). `whisper-gpu` runs `large-v3-turbo` on an NVIDIA
+# GPU (~1.5 GB of GPU memory). Use one of the two.
+# Ollama: `ollama` runs on the CPU (works everywhere, slower), `ollama-gpu` on an NVIDIA
+# GPU. Use one of the two, or none if Ollama already runs elsewhere.
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: 1
+            capabilities: [gpu]
+
+x-whisper: &whisper
+  container_name: talkcheck-whisper
+  ports:
+    # Only this machine by default. For an app on another machine: WHISPER_BIND=0.0.0.0
+    # (and a WHISPER_API_KEY); the local app uses the compose network either way.
+    - "${WHISPER_BIND:-127.0.0.1}:${WHISPER_PORT:-8001}:8000"
+  volumes:
+    - ./data/models:/models
+  restart: unless-stopped
+
+x-ollama: &ollama
+  container_name: talkcheck-ollama
+  image: ollama/ollama:0.40.19@sha256:7e8c7ba387b11b09dcce1eff1118b1ab433564ed263434a7730c209f2ee346f4
+  volumes:
+    - ollama_data:/root/.ollama
+  environment:
+    # Ollama's llama-server keeps a prompt cache in normal RAM (default up to 8 GiB, ~145 MB
+    # per judge prompt). In a 1-hour talk it filled a 10 GB machine every ~16 min and the
+    # runner died (HTTP 500, model reload). The judge does not need it: its slot still reuses
+    # the start of the previous prompt.
+    - LLAMA_ARG_CACHE_RAM=${OLLAMA_CACHE_RAM_MIB:-0}
+  restart: unless-stopped
+
+services:
+  talkcheck:
+    container_name: talkcheck
+    build: .
+    image: talkcheck:local
+    ports:
+      - "${PORT:-8443}:8443"
+    volumes:
+      - ./data:/data
+    # Linux: OLLAMA_URL=http://talkcheck-host:11434 reaches an Ollama on this machine.
+    # Mac and Windows use host.docker.internal, which Docker Desktop and Rancher Desktop
+    # provide; it is not overridden here, because host-gateway points into Rancher
+    # Desktop's VM instead of the Mac.
+    extra_hosts:
+      - "talkcheck-host:host-gateway"
+    environment:
+      - WHISPER_URL=${WHISPER_URL:-http://whisper:8000}
+      - WHISPER_API_KEY=${WHISPER_API_KEY:-}
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
+      - OLLAMA_URL=${OLLAMA_URL:-http://ollama:11434}
+      - JUDGE_MODEL=${JUDGE_MODEL:-qwen3:8b}
+      - JUDGE_AUTO_PULL=${JUDGE_AUTO_PULL:-1}
+      - HOST_IP=${HOST_IP:-}
+      - JUDGE_WINDOW_S=${JUDGE_WINDOW_S:-90}
+      - VERIFY=${VERIFY:-0}
+      - RESUME_GRACE_S=${RESUME_GRACE_S:-600}
+      - SUMMARY_CHUNK_CHARS=${SUMMARY_CHUNK_CHARS:-6000}
+    restart: unless-stopped
+
+  whisper:
+    <<: *whisper
+    profiles: [whisper]
+    build:
+      context: .
+      dockerfile: stt/Dockerfile
+    image: talkcheck-stt:local
+    environment:
+      - WHISPER_DEVICE=cpu
+      - WHISPER_MODEL=${WHISPER_MODEL:-small}
+      - WHISPER_CPU_THREADS=${WHISPER_CPU_THREADS:-4}
+      - WHISPER_IDLE_UNLOAD_S=${WHISPER_IDLE_UNLOAD_S:-0}
+      - STT_API_KEY=${WHISPER_API_KEY:-}
+
+  whisper-gpu:
+    <<: [*whisper, *gpu]
+    profiles: [whisper-gpu]
+    build:
+      context: .
+      dockerfile: stt/Dockerfile.cuda
+    image: talkcheck-stt-cuda:local
+    networks:
+      default:
+        aliases: [whisper]   # the app's default WHISPER_URL works for both
+    environment:
+      - WHISPER_DEVICE=cuda
+      - WHISPER_MODEL=${WHISPER_MODEL:-large-v3-turbo}
+      - WHISPER_IDLE_UNLOAD_S=${WHISPER_IDLE_UNLOAD_S:-0}
+      - WHISPER_RETRY_S=${WHISPER_RETRY_S:-10}
+      - STT_API_KEY=${WHISPER_API_KEY:-}
+
+  ollama:
+    <<: *ollama
+    profiles: [ollama]
+
+  ollama-gpu:
+    <<: [*ollama, *gpu]
+    profiles: [ollama-gpu]
+    networks:
+      default:
+        aliases: [ollama]   # the app's default OLLAMA_URL works for both
+
+volumes:
+  ollama_data:

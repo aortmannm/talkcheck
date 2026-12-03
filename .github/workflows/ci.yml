@@ -1,0 +1,97 @@
+# Everything that runs without a GPU. The GPU replay regression runs on the GPU host
+# as part of the deploy (tools/regress.py).
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: web
+      - run: uv sync --frozen
+      - name: API contract and generated types are up to date
+        run: |
+          uv run --frozen python tools/export_schema.py --check
+          npm --prefix web run gen:api -- --check
+          npm --prefix web run gen:i18n -- --check
+      - run: uv run --frozen ruff check app stt tools tests
+      - run: uv run --frozen ruff format --check app stt tools tests
+      - name: web app - lint, types, unit tests, build (fails on external URLs)
+        working-directory: web
+        run: |
+          npm run lint
+          npm run check
+          npm test
+          npm run build
+
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - run: uv sync --frozen
+      - name: unit and server tests (fake Whisper and Ollama)
+        run: uv run --frozen pytest -m "not browser"
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: build the web app
+        working-directory: web
+        run: npm ci --no-audit --no-fund && npm run build
+      - run: uv sync --frozen
+      - run: uv run --frozen playwright install --with-deps chromium-headless-shell webkit firefox
+      - name: browser tests (Chromium with a fake microphone on phone, tablet and desktop sizes; WebKit; Firefox)
+        run: uv run --frozen pytest -m browser
+
+  # Both images must still build after dependency updates (no GPU needed to build).
+  images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: app image (no AI models)
+        run: docker build -t talkcheck:ci .
+      - name: app dependencies import, and no Whisper inside
+        run: >
+          docker run --rm --entrypoint /venv/bin/python talkcheck:ci -c
+          "import fastapi, uvicorn, httpx, numpy, importlib.util as u; assert not u.find_spec('faster_whisper'); print('ok')"
+      - name: the web app is in the image, without Node
+        run: |
+          docker run --rm --entrypoint sh talkcheck:ci -c "test -f /app/web/200.html && ! command -v node && echo ok"
+      - name: compose file valid for every profile combination
+        run: |
+          for p in "" whisper whisper,ollama whisper,ollama-gpu whisper-gpu,ollama-gpu; do
+            COMPOSE_PROFILES="$p" docker compose --env-file /dev/null config -q
+          done
+      - name: Whisper service image (CPU, no CUDA)
+        run: docker build -f stt/Dockerfile -t talkcheck-stt:ci .
+      - name: Whisper service dependencies import
+        run: docker run --rm --entrypoint /venv/bin/python talkcheck-stt:ci -c "import faster_whisper, ctranslate2, multipart, fastapi; print('ok')"
+      - name: Whisper service image (CUDA)
+        run: docker build -f stt/Dockerfile.cuda -t talkcheck-stt-cuda:ci .

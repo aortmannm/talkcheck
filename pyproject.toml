@@ -1,0 +1,56 @@
+[project]
+name = "talkcheck"
+version = "0.2.0"
+description = "Live checklist for talks: local speech-to-text and a local LLM tick your talking points"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13,<3.14"
+# The app: no AI models, runs anywhere.
+dependencies = [
+    "fastapi>=0.163.1",
+    "httpx>=0.28.1",
+    "numpy>=2.5.4",
+    "pydantic-settings>=2.12",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.optional-dependencies]
+# The Whisper service (stt/), for the GPU machine.
+stt = [
+    "faster-whisper>=1.2.1",
+    "python-multipart>=0.0.20",
+]
+
+[dependency-groups]
+dev = [
+    "playwright>=1.56",
+    "pytest>=9",
+    "pytest-timeout>=2.4",
+    "python-multipart>=0.0.20",
+    "ruff>=0.14",
+    "websockets>=17.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
+markers = [
+    "browser: needs Chromium via Playwright (slower)",
+    "webkit: needs Playwright WebKit and its system libraries (CI installs them)",
+    "firefox: needs Playwright Firefox and its system libraries (CI installs them)",
+]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "I", "SIM", "ASYNC"]
+ignore = ["SIM105", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_browser.py" = ["E501"]   # JavaScript snippets in strings

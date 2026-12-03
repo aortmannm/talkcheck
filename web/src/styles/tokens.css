@@ -1,0 +1,103 @@
+/* Design tokens: the only place colours, spacing, type sizes, radii and the page width
+   are defined.
+   Theme: dark by default, light from the system setting, or forced with
+   <html data-theme="light|dark"> (the theme switch in the header).
+   Breakpoints (media queries cannot use variables, so they are written out):
+     phone          < 640px   one column, action bar at the bottom
+     tablet/desktop >= 640px  two columns (Start: points | settings, Live: checklist |
+                              transcript, History: list | detail); more room from 1024px */
+
+:root {
+	--bg: #0f1216;
+	--fg: #e8eaed;
+	--mut: #8f96a0;
+	--card: #191e25;
+	--card2: #212832;
+	--line: #2b333e;
+	--none: #3a414b;
+	--later: #4a7fd0;
+	--ment: #d9a521;
+	--done: #2e9e5b;
+	--bad: #c94444;
+	--accent: #2e9e5b;
+	--accent-fg: #fff;
+	--done-bg: #16281e;
+	--shadow: 0 1px 2px #0006;
+	--font: system-ui, -apple-system, "Segoe UI", sans-serif;
+	color-scheme: dark;
+
+	/* spacing scale */
+	--sp-1: 4px;
+	--sp-2: 8px;
+	--sp-3: 12px;
+	--sp-4: 16px;
+	--sp-5: 24px;
+	--sp-6: 32px;
+	/* type scale */
+	--fs-xs: 13px;
+	--fs-sm: 14px;
+	--fs-md: 16px;
+	--fs-lg: 20px;
+	/* corners: cards and dialogs, controls (buttons, inputs), small things inside controls */
+	--radius: 14px;
+	--radius-ctl: 12px;
+	--radius-in: 9px;
+	--tap: 44px;
+	--card-pad: var(--sp-4);
+	/* one page frame for header, content and action bar: centred, the same width and
+	   side gutters everywhere (safe-area insets for phones in landscape / the PWA) */
+	--page-max: 1200px;
+	--gutter: var(--sp-4);
+	--gutter-l: max(var(--gutter), env(safe-area-inset-left));
+	--gutter-r: max(var(--gutter), env(safe-area-inset-right));
+	--col-gap: var(--sp-5);
+}
+
+@media (min-width: 640px) {
+	:root {
+		--gutter: var(--sp-5);
+	}
+}
+@media (min-width: 1024px) {
+	:root {
+		--col-gap: var(--sp-6);
+	}
+}
+
+@media (prefers-color-scheme: light) {
+	:root:not([data-theme="dark"]) {
+		--bg: #f4f5f7;
+		--fg: #1b1f24;
+		--mut: #5f6773;
+		--card: #fff;
+		--card2: #eef0f3;
+		--line: #dde1e6;
+		--none: #c3c9d1;
+		--later: #2f6bc4;
+		--ment: #c08a0c;
+		--done: #23874c;
+		--bad: #c23b3b;
+		--accent: #23874c;
+		--done-bg: #e6f4ec;
+		--shadow: 0 1px 3px #0001;
+		color-scheme: light;
+	}
+}
+
+:root[data-theme="light"] {
+	--bg: #f4f5f7;
+	--fg: #1b1f24;
+	--mut: #5f6773;
+	--card: #fff;
+	--card2: #eef0f3;
+	--line: #dde1e6;
+	--none: #c3c9d1;
+	--later: #2f6bc4;
+	--ment: #c08a0c;
+	--done: #23874c;
+	--bad: #c23b3b;
+	--accent: #23874c;
+	--done-bg: #e6f4ec;
+	--shadow: 0 1px 3px #0001;
+	color-scheme: light;
+}

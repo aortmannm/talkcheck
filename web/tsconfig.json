@@ -1,0 +1,14 @@
+{
+	"extends": "$app/tsconfig",
+	"include": ["src", "scripts", "*"],
+	"exclude": ["src/service-worker"],
+	"compilerOptions": {
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitOverride": true,
+		"allowJs": true,
+		"checkJs": true,
+		"skipLibCheck": true,
+		"types": ["$app/types", "node"]
+	}
+}

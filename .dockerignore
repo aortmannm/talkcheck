@@ -1,0 +1,10 @@
+data/
+.git/
+node_modules/
+.venv/
+**/__pycache__/
+*.local.*
+tests/
+web/node_modules/
+web/build/
+web/.svelte-kit/

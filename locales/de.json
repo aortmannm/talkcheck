@@ -1,0 +1,279 @@
+{
+	"meta": {
+		"name": "Deutsch",
+		"sameAsEnglish": [
+			"theme.system",
+			"setup.languages.de",
+			"setup.languages.en",
+			"setup.languages.auto",
+			"setup.speeds.1",
+			"setup.speeds.4",
+			"bar.start",
+			"live.line.error",
+			"live.timerOf"
+		]
+	},
+	"nav": {
+		"history": "Verlauf",
+		"newTalk": "+ Neuer Vortrag",
+		"earlierTalks": "Frühere Vorträge"
+	},
+	"theme": {
+		"system": "System",
+		"light": "Hell",
+		"dark": "Dunkel",
+		"label": "Farbschema"
+	},
+	"ui": {
+		"label": "Sprache der App",
+		"cancel": "Abbrechen"
+	},
+	"status": {
+		"not_addressed": "nicht behandelt",
+		"announced_for_later": "für später angekündigt",
+		"mentioned": "nur erwähnt",
+		"explained": "behandelt"
+	},
+	"legend": {
+		"not_addressed": "noch nicht",
+		"announced_for_later": "angekündigt",
+		"mentioned": "erwähnt",
+		"explained": "behandelt"
+	},
+	"setup": {
+		"points": "Kernpunkte",
+		"addPoint": "+ Punkt hinzufügen",
+		"hint": "Schreib <b>Aussagen statt Stichworte</b>: „Kosten: etwa 5 Tage, rechnet sich in 3 Monaten“ statt „Kosten“. Mehrere Zeilen auf einmal einfügen legt alle an.",
+		"dragToReorder": "Ziehen zum Umsortieren (oder Alt+↑/↓ im Text)",
+		"point": "Punkt {n}",
+		"removePoint": "Punkt {n} entfernen",
+		"saveList": "☆ Als Liste speichern",
+		"loadList": {
+			"one": "Diesen Punkt laden",
+			"other": "Diese {count} Punkte laden"
+		},
+		"deleteList": "Liste {name} löschen",
+		"confirmReplace": "Die aktuellen Punkte durch „{name}“ ersetzen?",
+		"confirmDeleteList": "Die Liste „{name}“ löschen?",
+		"listName": "Name für diese Liste",
+		"saveListTitle": "Als Liste speichern",
+		"saveListText": "Speichert die aktuellen Punkte und die geplante Dauer auf dem Server, damit jedes Gerät sie laden kann.",
+		"save": "Speichern",
+		"replace": "Ersetzen",
+		"nameTaken": "„{name}“ gibt es schon: Speichern ersetzt sie.",
+		"renameList": "Liste {name} umbenennen",
+		"renameTitle": "Liste umbenennen",
+		"rename": "Umbenennen",
+		"load": "Laden",
+		"delete": "Löschen",
+		"saved": "Als „{name}“ gespeichert.",
+		"listsFailed": "Die gespeicherten Listen konnten nicht geladen werden: {why}",
+		"retry": "Nochmal versuchen",
+		"exportLists": "⤓ Listen exportieren",
+		"importLists": "⤒ Importieren",
+		"imported": {
+			"one": "1 Liste importiert.",
+			"other": "{count} Listen importiert."
+		},
+		"importFailed": "Import fehlgeschlagen: {why}",
+		"target": "Geplante Länge",
+		"noTarget": "keine",
+		"minutes": "Min.",
+		"addSomeFirst": "Erst ein paar Punkte anlegen.",
+		"addOne": "Mindestens einen Kernpunkt anlegen.",
+		"langAndMic": "Sprache und Mikrofon",
+		"languages": {
+			"de": "Deutsch",
+			"en": "English",
+			"auto": "Auto"
+		},
+		"defaultMic": "Standard-Mikrofon",
+		"builtInMic": "Eingebautes Mikrofon",
+		"micN": "Mikrofon {id}",
+		"speak": "Sprich, um den Pegel zu sehen.",
+		"testMic": "Mikrofon testen",
+		"allowMic": "Mikrofon erlauben",
+		"micAsk": "Der Browser darf das Mikrofon noch nicht benutzen.",
+		"micBlocked": "Das Mikrofon ist für diese Seite blockiert. Erlaube es in den Website-Einstellungen (Symbol links neben der Adresse) und lade die Seite neu.",
+		"needsHttps": "Das Mikrofon braucht HTTPS – öffne die Seite über https://",
+		"micUnavailable": "Mikrofon nicht verfügbar: {why}",
+		"rehearse": "Mit einer Aufnahme üben",
+		"speeds": {
+			"1": "Live 1×",
+			"4": "4×",
+			"20": "Schnell"
+		},
+		"play": "Aufnahme abspielen",
+		"chooseFile": "Erst eine Aufnahme wählen.",
+		"cannotDecode": "Die Datei lässt sich nicht lesen.",
+		"keptNote": "Die Aufnahme bleibt erhalten, bis du nach dem Vortrag entscheidest, ob sie gespeichert wird.",
+		"privacyNote": "talkcheck nimmt dein Mikrofon auf. Wenn andere mitzuhören sind, sag ihnen vorher Bescheid. Alles bleibt auf diesem Server.",
+		"unfinished": "Unvollständige Aufnahme vom {at} ({len}), sie kam nie ganz beim Server an.",
+		"evaluateNow": "Jetzt auswerten",
+		"downloadWav": "WAV herunterladen",
+		"discard": "Verwerfen",
+		"confirmDiscardLocal": "Diese Aufnahme aus dem Browser löschen?"
+	},
+	"bar": {
+		"checking": "prüfe Server…",
+		"ready": "Bereit",
+		"readyCold": "Bereit · Prüfmodell lädt beim Start",
+		"gpuBusy": "GPU belegt – du kannst starten, die Prüfung beginnt, sobald sie frei ist",
+		"loadingStt": "Spracherkennung lädt…",
+		"pullingJudge": "Lade das Prüfmodell {model} herunter (erster Start)… {progress}",
+		"judgeUnreachable": "Prüfmodell (Ollama) nicht erreichbar",
+		"serverUnreachable": "Server nicht erreichbar",
+		"connecting": "verbinde…",
+		"recording": "Aufnahme läuft",
+		"evaluating": "werte aus",
+		"offline": "offline – Aufnahme läuft weiter",
+		"finishing": "schließe ab…",
+		"done": "fertig",
+		"lost": "Server hat die Sitzung verloren",
+		"start": "Start",
+		"stop": "Stopp",
+		"again": "Neuer Vortrag"
+	},
+	"live": {
+		"line": {
+			"sending": "sende Aufnahme…",
+			"listening": "höre zu…",
+			"evaluating": "werte Aufnahme aus…",
+			"catching_up": "hole auf… {behind} im Rückstand",
+			"playing": "spiele Aufnahme {at} / {of} mit {speed}×",
+			"finishing": "schließe ab…",
+			"finishing_offline": "schließe ab… warte auf die Verbindung, um den Rest zu senden",
+			"finishing_progress": "schließe ab… Server hat {server} von {total}",
+			"error": "⚠ {message}",
+			"stopped": "gestoppt",
+			"done": "fertig · {audio} Audio",
+			"nothing_recorded": "fertig · nichts aufgenommen"
+		},
+		"offline": "Offline – {buffered} zwischengespeichert. {retry}",
+		"offlineRecording": "Offline – die Aufnahme läuft weiter, {buffered} zwischengespeichert. {retry}",
+		"retryNow": "Verbinde gerade mit dem Server.",
+		"retryIn": "Neuer Versuch in {s} s.",
+		"unreachable": "⚠ Der Server ist nicht erreichbar.",
+		"back": "Zurück",
+		"lost": "⚠ Der Server hat diese Sitzung verloren (z. B. Neustart). Deine Aufnahme ({len}) ist in diesem Browser sicher.",
+		"evaluateLost": "Aufnahme jetzt auswerten",
+		"sttBusy": "⏳ {message} Dein Vortrag wird aufgenommen; die Liste holt auf, sobald sie frei ist{waiting}.",
+		"waiting": " ({len} warten)",
+		"missed": {
+			"one": "1 Punkt nicht vollständig behandelt",
+			"other": "{count} Punkte nicht vollständig behandelt"
+		},
+		"allCovered": "Alle Punkte behandelt",
+		"openInHistory": "Im Verlauf öffnen",
+		"transcriptAndTimings": "Transkript und Zeiten",
+		"timing": "Spracherkennung: {stt} s für {chunk} s Audio · Rückstand {backlog} s",
+		"timingJudge": "Spracherkennung: {stt} s für {chunk} s Audio · Rückstand {backlog} s · Prüfung: {judge} s",
+		"keepTitle": "Diesen Vortrag behalten?",
+		"keepText": "Die Aufnahme ({len}) und ihr Transkript liegen vorerst auf dem Server.",
+		"keepAll": "Audio und Text behalten",
+		"keepText_": "Nur Text",
+		"keepNone": "Verwerfen",
+		"storedWithAudio": " · mit Audio gespeichert",
+		"storedWithoutAudio": " · ohne Audio gespeichert",
+		"discarded": "fertig · verworfen, nichts gespeichert",
+		"keepFailed": "Die Auswahl ließ sich nicht speichern: {why}",
+		"tapHint": "Tippe auf einen Punkt, um ihn selbst abzuhaken; lange drücken für mehr.",
+		"byHand": "von Hand gesetzt",
+		"byHandAt": "von Hand gesetzt um {at}",
+		"automatic": "automatisch",
+		"editPoints": "✎ Punkte bearbeiten",
+		"editDone": "Übernehmen",
+		"editCancel": "Abbrechen",
+		"timer": "Verstrichene Zeit",
+		"timerOf": " / {target}",
+		"overBy": "+{by} drüber"
+	},
+	"points": {
+		"point": "Punkt",
+		"result": "Ergebnis",
+		"at": " bei {time}",
+		"lag": " (Haken {s} s nach dem Satz)",
+		"byHand": " · von Hand gesetzt"
+	},
+	"summary": {
+		"title": "Zusammenfassung",
+		"chars": {
+			"one": " · 1 Zeichen",
+			"other": " · {count} Zeichen"
+		},
+		"cancel": "Abbrechen",
+		"again": "Neu schreiben",
+		"cancelled": "Zusammenfassung abgebrochen.",
+		"write": "Zusammenfassung schreiben",
+		"failed": "⚠ Zusammenfassung fehlgeschlagen: {why}",
+		"retry": "Nochmal versuchen",
+		"none": "Keine Zusammenfassung (es wurde nichts gesagt).",
+		"step": {
+			"waiting": "warte auf das Modell",
+			"paused": "pausiert, solange ein Vortrag läuft",
+			"notes": "Notizen zu Teil {part} von {parts}",
+			"writing": "schreibe die Zusammenfassung"
+		}
+	},
+	"stt": {
+		"connecting": "Verbinde mit der Spracherkennung.",
+		"loading": "Die Spracherkennung lädt.",
+		"unloaded": "Die Spracherkennung war entladen und lädt jetzt neu.",
+		"gpu_full": "Der GPU-Speicher ist voll, ein anderes Programm nutzt ihn. Neuer Versuch in Kürze.",
+		"unreachable": "Die Spracherkennung ist nicht erreichbar.",
+		"error": "Die Spracherkennung funktioniert nicht.",
+		"errorDetail": "Die Spracherkennung funktioniert nicht ({detail})."
+	},
+	"errors": {
+		"ws": {
+			"unknown_session": "Der Server hat diese Sitzung nicht mehr.",
+			"invalid_message": "Der Server hat eine Nachricht dieser Seite nicht verstanden. Lade sie neu.",
+			"no_points": "Ein Vortrag braucht mindestens einen Punkt.",
+			"judge_unreachable": "Das Prüfmodell (Ollama) ist nicht erreichbar.",
+			"stt_failed": "Spracherkennung fehlgeschlagen, neuer Versuch.",
+			"judge_failed": "Die Prüfung dieses Abschnitts ist fehlgeschlagen."
+		},
+		"api": {
+			"not_found": "Diese Sitzung gibt es nicht (mehr).",
+			"no_audio": "Kein Audio gespeichert.",
+			"nothing_said": "Es wurde nichts gesagt.",
+			"list_not_found": "Diese Liste gibt es nicht (mehr).",
+			"list_exists": "Eine Liste mit diesem Namen gibt es schon.",
+			"too_many_lists": "Es sind zu viele Listen gespeichert; lösche erst ein paar."
+		},
+		"server": "Der Server hat mit einem Fehler geantwortet ({status}).",
+		"network": "Der Server ist nicht erreichbar.",
+		"mic": {
+			"NotAllowedError": "Zugriff verweigert – erlaube das Mikrofon für diese Seite",
+			"NotFoundError": "kein Mikrofon gefunden",
+			"NotReadableError": "das Mikrofon wird von einer anderen App benutzt",
+			"OverconstrainedError": "dieses Mikrofon ist nicht verfügbar",
+			"AbortError": "das Mikrofon ließ sich nicht starten",
+			"SecurityError": "der Browser blockiert hier das Mikrofon"
+		},
+		"lists": {
+			"invalid_json": "kein gültiges JSON",
+			"no_lists": "keine Listen in dieser Datei",
+			"no_points": "keine Punkte in dieser Datei"
+		}
+	},
+	"history": {
+		"title": "Verlauf",
+		"search": "Transkripte, Punkte und Zusammenfassungen durchsuchen",
+		"noSearch": "Suche nicht verfügbar (SQLite ohne FTS5)",
+		"nothingFound": "Nichts gefunden.",
+		"empty": "Noch keine Sitzungen.",
+		"audio": "🎙 Audio",
+		"withSummary": "Zusammenfassung",
+		"pick": "Wähle links eine Sitzung.",
+		"all": "← alle Sitzungen",
+		"noAudio": "Kein Audio gespeichert.",
+		"deleteAudio": "Audio löschen, Text behalten",
+		"confirmDeleteAudio": "Die Aufnahme löschen? Transkript und Zusammenfassung bleiben.",
+		"transcript": "Transkript",
+		"nothingTranscribed": "Es wurde nichts transkribiert.",
+		"downloadJson": "JSON herunterladen",
+		"delete": "Sitzung löschen",
+		"confirmDelete": "Diese Sitzung mit Aufnahme, Transkript und Zusammenfassung löschen?"
+	}
+}
