@@ -44,9 +44,14 @@ export function md(text: string): string {
 	return out.join("").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 }
 
-/** "2026-11-16_20-28-22" as "2026-11-16 20:28:22". */
+/** A session's start, "2026-11-16_20-28-22" in UTC, as local time "2026-11-16 21:28:22". */
 export function when(started: string | null | undefined): string {
-	return started ? started.replace("_", " ").replace(/-(\d\d)-(\d\d)$/, ":$1:$2") : "";
+	const m = started?.match(/^(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)-(\d\d)$/);
+	if (!m) return started ?? "";
+	const [y, mo, day, h, mi, sec] = m.slice(1).map(Number) as [number, number, number, number, number, number];
+	const d = new Date(Date.UTC(y, mo - 1, day, h, mi, sec));
+	const p = (n: number) => String(n).padStart(2, "0");
+	return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }
 
 /** One point per line; list markers like "-", "•", "2." are dropped. */

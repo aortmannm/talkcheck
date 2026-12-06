@@ -48,6 +48,9 @@ export interface Report {
 	mode: string;
 	reconnects: number[];
 	segments: Segment[];
+	/**
+	 * UTC, YYYY-MM-DD_HH-MM-SS
+	 */
 	started: string;
 	status: {
 		[k: string]: PointStatus | undefined;
@@ -403,6 +406,9 @@ export interface SessionRow {
 	 * search hit with matches in [brackets]
 	 */
 	snippet: string | null;
+	/**
+	 * UTC, YYYY-MM-DD_HH-MM-SS
+	 */
 	started: string;
 	summary_state: string;
 }

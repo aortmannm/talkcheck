@@ -13,8 +13,13 @@ describe("format", () => {
 			"<h3>Summary</h3><ul><li><b>a</b> &lt;script&gt;</li><li>b</li></ul><p>text</p>",
 		);
 	});
-	it("when", () => {
-		expect(when("2026-11-16_20-28-22")).toBe("2026-11-16 20:28:22");
+	it("when shows the UTC start in local time", () => {
+		const d = new Date(Date.UTC(2026, 10, 16, 20, 28, 22));
+		const p = (n: number) => String(n).padStart(2, "0");
+		expect(when("2026-11-16_20-28-22")).toBe(
+			`${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:22`,
+		);
+		expect(when("odd")).toBe("odd");
 	});
 	it("splitPoints drops list markers and empty lines", () => {
 		expect(splitPoints("- Three: third\n2. Four: fourth\n\n• Five")).toEqual(["Three: third", "Four: fourth", "Five"]);

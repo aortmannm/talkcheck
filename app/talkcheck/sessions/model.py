@@ -36,7 +36,7 @@ class SessionState:
         self.since: dict[str, float] = {}
         self.judge_runs: list[dict] = []
         self.reconnects: list[float] = []  # audio time of each resume
-        self.started = time.strftime("%Y-%m-%d_%H-%M-%S")
+        self.started = time.strftime("%Y-%m-%d_%H-%M-%S", time.gmtime())  # UTC; the browser shows local time
         self.id = f"{self.started}_{self.mode}_{secrets.token_hex(2)}"
 
     @property

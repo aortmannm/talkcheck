@@ -59,7 +59,7 @@ class Report(Model):
     """A finished session: data/sessions/<id>.json, plus `has_audio`."""
 
     id: str
-    started: str
+    started: str = Field(description="UTC, YYYY-MM-DD_HH-MM-SS")
     mode: str = "mic"
     bullets: list[str] = []
     language: str | None = None
@@ -229,7 +229,7 @@ class ServerStatus(Model):
 
 class SessionRow(Model):
     id: str
-    started: str
+    started: str = Field(description="UTC, YYYY-MM-DD_HH-MM-SS")
     mode: str
     language: str | None
     audio_s: float

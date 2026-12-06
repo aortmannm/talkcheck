@@ -509,6 +509,7 @@
             "type": "array"
           },
           "started": {
+            "description": "UTC, YYYY-MM-DD_HH-MM-SS",
             "title": "Started",
             "type": "string"
           },
@@ -934,6 +935,7 @@
             "title": "Snippet"
           },
           "started": {
+            "description": "UTC, YYYY-MM-DD_HH-MM-SS",
             "title": "Started",
             "type": "string"
           },
