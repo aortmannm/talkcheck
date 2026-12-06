@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 – 2026-12-06
 
 **Fixed**
 
 - The history showed a talk's start time in the server's time zone (UTC in the
   container), one or two hours off. Start times are now stored in UTC and shown in
   the browser's local time.
+
+**Changed**
+
+- Base images updated to newer digests (Python, Node and Docker images, via
+  Dependabot).
 
 ## 0.2.0 – 2026-12-03, first public release
 

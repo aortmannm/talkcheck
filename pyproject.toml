@@ -1,6 +1,6 @@
 [project]
 name = "talkcheck"
-version = "0.2.0"
+version = "0.2.1"
 description = "Live checklist for talks: local speech-to-text and a local LLM tick your talking points"
 readme = "README.md"
 license = "MIT"
