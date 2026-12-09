@@ -42,6 +42,15 @@ No open bugs.
 - [ ] **Hosted language models** for the judge (an API key for Ollama's own cloud,
       or an OpenAI-compatible chat API with JSON-schema output).
 
+## Save as list
+
+- [ ] **Update existing list** – when a list was loaded or previously saved, the user
+      must be able to save over that same list (update it in place) instead of always
+      creating a new one.
+- [ ] **Prefill the loaded list name** – the "Save as list" dialog must prefill the
+      name of the currently loaded or last-saved list, not the beginning of the first
+      point.
+
 ## Housekeeping
 
 - [ ] Dependabot pull requests: merge only with green CI and a GPU replay
