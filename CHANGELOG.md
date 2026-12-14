@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+
+- "New list" on the start screen removes every talking point at once (after asking),
+  instead of one at a time. Saved lists and the planned length stay.
+
 ## 0.2.1 – 2026-12-06
 
 **Fixed**

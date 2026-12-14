@@ -47,6 +47,13 @@
 		"dragToReorder": "Ziehen zum Umsortieren (oder Alt+↑/↓ im Text)",
 		"point": "Punkt {n}",
 		"removePoint": "Punkt {n} entfernen",
+		"newList": "✕ Neue Liste",
+		"confirmNewList": {
+			"one": "Den Punkt entfernen und mit einer leeren Liste beginnen?",
+			"other": "Alle {count} Punkte entfernen und mit einer leeren Liste beginnen?"
+		},
+		"newListText": "Gespeicherte Listen und die geplante Länge bleiben, wie sie sind.",
+		"removeAll": "Alle entfernen",
 		"saveList": "☆ Als Liste speichern",
 		"loadList": {
 			"one": "Diesen Punkt laden",

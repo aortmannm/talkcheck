@@ -268,6 +268,38 @@ def test_point_editor(browser, base):
     assert not page.errors
 
 
+def test_new_list_empties_the_points_in_one_go(browser, base):
+    """'New list' asks once, removes every point, survives a reload, keeps the saved lists;
+    a talk started afterwards knows only the new points."""
+    page = open_page(browser, base + "/", phone=False)
+    page.on("dialog", lambda d: pytest.fail(f"browser dialog: {d.message}"))
+    assert page.is_disabled("#newList")  # nothing to remove
+    add_points(page, ["Alt: eins", "Alt: zwei", "Alt: drei"])
+    save_list(page, "Alt")
+    page.click("#newList")
+    page.wait_for_selector("dialog.app-dialog[open]")
+    assert "all 3 points" in page.inner_text("dialog.app-dialog")
+    answer(page, "#appDialogCancel")  # cancelled: still there
+    assert points_in_editor(page) == ["Alt: eins", "Alt: zwei", "Alt: drei"]
+    page.click("#newList")
+    answer(page, "#appDialogOk")
+    assert points_in_editor(page) == []
+    assert page.locator("#plist li").count() == 0
+    assert page.is_disabled("#newList")
+    reload(page)  # the empty list is kept
+    assert points_in_editor(page) == []
+    page.wait_for_selector("#lists .chip")
+    assert [x["name"] for x in services.lists.all()] == ["Alt"]  # the saved list stays
+    start_talk(page, POINTS[:2])
+    page.wait_for_function("document.querySelectorAll('#points li').length === 2")
+    time.sleep(2)
+    stop_and_get_dialog(page)
+    r = services.reports.load(page.evaluate("talkcheck.rec.id"))
+    assert r["bullets"] == POINTS[:2]
+    assert set(r["status"]) == {"b0", "b1"}
+    assert not page.errors
+
+
 def test_lists_import_export_and_target_length(browser, base, tmp_path):
     page = open_page(browser, base + "/", phone=False)
     page.set_input_files(

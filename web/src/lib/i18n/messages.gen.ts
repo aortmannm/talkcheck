@@ -36,6 +36,10 @@ export interface Messages {
 		dragToReorder: string;
 		point: (p: { n: string | number }) => string;
 		removePoint: (p: { n: string | number }) => string;
+		newList: string;
+		confirmNewList: (p: { count: number }) => string;
+		newListText: string;
+		removeAll: string;
 		saveList: string;
 		loadList: (p: { count: number }) => string;
 		deleteList: (p: { name: string | number }) => string;

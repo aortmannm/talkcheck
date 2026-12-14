@@ -31,6 +31,25 @@
 		dialog.open({ title: t.setup.confirmReplace({ name: l.name }), ok: t.setup.load, run: () => apply(l) });
 	}
 
+	/** A new, empty list: every point goes at once. The points live in this browser
+	 * (settings.svelte.ts); the server only gets them when a talk starts, so there is no judge
+	 * state to reset. Asks first when there are points; saved lists and the planned length stay.
+	 * Only on the start screen: during a talk the points change in the live view. */
+	function newList() {
+		const count = settings.bullets.length;
+		if (!count) return settings.setPoints([]);
+		dialog.open({
+			title: t.setup.confirmNewList({ count }),
+			text: t.setup.newListText,
+			ok: t.setup.removeAll,
+			danger: true,
+			run: () => {
+				settings.setPoints([]);
+				note = null;
+			},
+		});
+	}
+
 	function remove(l: SavedList) {
 		dialog.open({ title: t.setup.confirmDeleteList({ name: l.name }), ok: t.setup.delete, danger: true, run: () => lists.remove(l.id) });
 	}
@@ -103,6 +122,9 @@
 			>
 		</span>
 	{/each}
+	<button type="button" class="ghost" id="newList" disabled={!settings.points.length} onclick={newList}
+		>{t.setup.newList}</button
+	>
 	<button type="button" class="ghost" id="saveList" onclick={saveCurrent}>{t.setup.saveList}</button>
 	{#if lists.items.length}
 		<button type="button" class="ghost" id="exportLists" onclick={exportAll}>{t.setup.exportLists}</button>

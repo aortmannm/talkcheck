@@ -36,6 +36,13 @@
 		"dragToReorder": "Drag to reorder (or Alt+↑/↓ in the text)",
 		"point": "Point {n}",
 		"removePoint": "Remove point {n}",
+		"newList": "✕ New list",
+		"confirmNewList": {
+			"one": "Remove the point and start an empty list?",
+			"other": "Remove all {count} points and start an empty list?"
+		},
+		"newListText": "Saved lists and the planned length stay as they are.",
+		"removeAll": "Remove all",
 		"saveList": "☆ Save as list",
 		"loadList": {
 			"one": "Load this point",
