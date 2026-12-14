@@ -24,6 +24,9 @@ class Settings {
 	theme = $state<Theme>((storage.raw("theme") as Theme | null) || "system");
 	/** Planned length of the talk in minutes; null = no target, the timer only counts. */
 	targetMin = $state<number | null>(cleanTarget(storage.get<unknown>("target_min", null)));
+	/** The saved list these points were loaded from or last saved as (its server id), so
+	 * "Update" can save back to it and "Save as list" can offer its name; null = none. */
+	listId = $state<string | null>(storage.raw("list_id") || null);
 
 	/** The points as sent to the server: trimmed, no empty ones. */
 	get bullets(): string[] {
@@ -33,6 +36,12 @@ class Settings {
 	setPoints(points: string[]) {
 		this.points = points;
 		storage.set("points", points);
+		if (!points.some((p) => p.trim())) this.setListId(null); // all points gone: a new, unsaved list
+	}
+	setListId(id: string | null) {
+		this.listId = id;
+		if (id) storage.setRaw("list_id", id);
+		else storage.remove("list_id");
 	}
 	savePoints() {
 		storage.set("points", this.points);

@@ -362,6 +362,51 @@ def test_saved_lists_are_on_the_server_for_every_browser(browser, base):
     assert not page.errors and not other.errors
 
 
+def test_update_saves_back_to_the_loaded_or_last_saved_list(browser, base):
+    """A loaded list is updated in place (no copy); "Save as list" offers its name; a list saved
+    under a new name becomes the one "Update" writes to; a fresh list has no "Update"."""
+    services.lists.create({"name": "Quartal", "points": ["Kosten: 5 Tage"], "target_min": None})
+    page = open_page(browser, base + "/", phone=False)
+    page.wait_for_selector("#lists .chip")
+    assert page.locator("#updateList").count() == 0  # nothing loaded or saved yet
+    page.click("#lists .name")
+    assert page.inner_text("#updateList") == "⟳ Update “Quartal”"
+    assert page.is_disabled("#updateList")  # nothing changed yet
+    add_points(page, ["Risiko"])
+    page.click("#updateList")
+    page.wait_for_function("document.querySelector('#listNote')?.textContent.includes('updated')")
+    assert [(x["name"], x["points"]) for x in services.lists.all()] == [("Quartal", ["Kosten: 5 Tage", "Risiko"])]
+    assert page.is_disabled("#updateList")
+    reload(page)  # still knows which list it is after a reload
+    page.wait_for_selector("#updateList")
+    # "Save as list" offers the loaded list's name, not the first point
+    page.click("#saveList")
+    page.wait_for_selector("dialog.app-dialog[open] #appDialogInput")
+    assert page.input_value("#appDialogInput") == "Quartal"
+    page.fill("#appDialogInput", "Kopie")
+    page.press("#appDialogInput", "Enter")
+    page.wait_for_selector("dialog.app-dialog[open]", state="detached")
+    page.wait_for_function("document.querySelector('#updateList')?.textContent.includes('Kopie')")
+    add_points(page, ["Nächster Schritt"])
+    page.click("#updateList")
+    page.wait_for_function("document.querySelector('#listNote')?.textContent.includes('“Kopie” updated')")
+    saved = {x["name"]: x["points"] for x in services.lists.all()}
+    assert saved == {"Quartal": ["Kosten: 5 Tage", "Risiko"], "Kopie": ["Kosten: 5 Tage", "Risiko", "Nächster Schritt"]}
+    # all points removed: a new, unsaved list without "Update"; "Save as list" still works
+    while page.locator("[aria-label^='Remove point']").count():
+        page.locator("[aria-label^='Remove point']").first.click()
+    page.wait_for_selector("#updateList", state="detached")
+    add_points(page, ["Budget: 10k"])
+    page.click("#saveList")
+    page.wait_for_selector("dialog.app-dialog[open] #appDialogInput")
+    assert page.input_value("#appDialogInput") == "Budget"
+    page.press("#appDialogInput", "Enter")
+    page.wait_for_selector("dialog.app-dialog[open]", state="detached")
+    page.wait_for_function("document.querySelector('#updateList')?.textContent.includes('Budget')")
+    assert len(services.lists.all()) == 3
+    assert not page.errors
+
+
 def test_lists_from_an_older_version_move_to_the_server_once(browser, base):
     services.lists.create({"name": "Demo", "points": ["x"], "target_min": None})
     old = [

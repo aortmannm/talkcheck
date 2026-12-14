@@ -1,9 +1,11 @@
 <script lang="ts">
 	// Saved point lists ("favorites"), kept on the server for every device: load, save, rename,
 	// delete, export to and import from a file. Questions go through an in-app dialog.
+	// The list the points were loaded from or last saved as is "active": "Update" saves the
+	// points back to it, and "Save as list" offers its name.
 	import { onMount } from "svelte";
 	import AppDialog from "#lib/components/AppDialog.svelte";
-	import { exportLists, parseLists } from "#lib/core/lists.ts";
+	import { defaultListName, exportLists, parseLists, sameAsSaved } from "#lib/core/lists.ts";
 	import { download } from "#lib/core/wav.ts";
 	import { errorText, t } from "#lib/i18n/index.ts";
 	import { lists, type SavedList } from "#lib/state/lists.svelte.ts";
@@ -21,9 +23,14 @@
 		return () => document.removeEventListener("visibilitychange", again);
 	});
 
+	/** The saved list the current points came from or were last saved as, while it exists. */
+	const active = $derived(settings.listId ? lists.items.find((l) => l.id === settings.listId) : undefined);
+	const unchanged = $derived(!!active && sameAsSaved(active, settings.bullets, settings.targetMin));
+
 	function apply(l: SavedList) {
 		settings.setPoints([...l.points]);
 		settings.setTarget(l.target_min ?? null);
+		settings.setListId(l.id);
 	}
 
 	function load(l: SavedList) {
@@ -51,7 +58,31 @@
 	}
 
 	function remove(l: SavedList) {
-		dialog.open({ title: t.setup.confirmDeleteList({ name: l.name }), ok: t.setup.delete, danger: true, run: () => lists.remove(l.id) });
+		dialog.open({
+			title: t.setup.confirmDeleteList({ name: l.name }),
+			ok: t.setup.delete,
+			danger: true,
+			run: async () => {
+				await lists.remove(l.id);
+				if (settings.listId === l.id) settings.setListId(null);
+			},
+		});
+	}
+
+	async function updateActive() {
+		const l = active;
+		if (!l) return;
+		const points = settings.bullets;
+		if (!points.length) {
+			note = () => t.setup.addSomeFirst;
+			return;
+		}
+		try {
+			const saved = await lists.update(l.id, { name: l.name, points, target_min: settings.targetMin });
+			note = () => t.setup.updated({ name: saved.name });
+		} catch (err) {
+			note = () => t.setup.updateFailed({ name: l.name, why: errorText(err) });
+		}
 	}
 
 	function rename(l: SavedList) {
@@ -77,13 +108,14 @@
 		dialog.open({
 			title: t.setup.saveListTitle,
 			text: t.setup.saveListText,
-			input: { label: t.setup.listName, value: (points[0] ?? "").split(/[:,.]/)[0]?.trim().slice(0, 30) ?? "" },
+			input: { label: t.setup.listName, value: defaultListName(active, points) },
 			hint: (v) => (lists.named(v) ? t.setup.nameTaken({ name: v.trim() }) : null),
 			ok: (v) => (lists.named(v) ? t.setup.replace : t.setup.save),
 			run: async (name) => {
 				const l = { name, points, target_min: settings.targetMin };
 				const old = lists.named(name);
 				const saved = old ? await lists.update(old.id, l) : await lists.create(l);
+				settings.setListId(saved.id);
 				note = () => t.setup.saved({ name: saved.name });
 			},
 		});
@@ -125,6 +157,16 @@
 	<button type="button" class="ghost" id="newList" disabled={!settings.points.length} onclick={newList}
 		>{t.setup.newList}</button
 	>
+	{#if active}
+		<button
+			type="button"
+			class="ghost"
+			id="updateList"
+			disabled={unchanged}
+			title={unchanged ? t.setup.noChanges : undefined}
+			onclick={updateActive}>{t.setup.updateList({ name: active.name })}</button
+		>
+	{/if}
 	<button type="button" class="ghost" id="saveList" onclick={saveCurrent}>{t.setup.saveList}</button>
 	{#if lists.items.length}
 		<button type="button" class="ghost" id="exportLists" onclick={exportAll}>{t.setup.exportLists}</button>
@@ -160,6 +202,11 @@
 		flex-wrap: wrap;
 		gap: 8px;
 		margin-top: 12px;
+	}
+	#updateList {
+		max-width: 100%;
+		text-align: left;
+		overflow-wrap: anywhere;
 	}
 	.chip {
 		display: inline-flex;

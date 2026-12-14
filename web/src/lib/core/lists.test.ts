@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cleanLists, cleanTarget, exportLists, parseLists, timerLevel } from "./lists";
+import { cleanLists, cleanTarget, defaultListName, exportLists, parseLists, sameAsSaved, timerLevel } from "./lists";
 
 describe("point lists as files", () => {
 	it("round-trips an export", () => {
@@ -59,5 +59,22 @@ describe("timer", () => {
 		expect(cleanTarget("")).toBeNull();
 		expect(cleanTarget(-3)).toBeNull();
 		expect(cleanTarget(9999)).toBe(600);
+	});
+});
+
+describe("the active saved list", () => {
+	it("offers the loaded or last saved list's name, else the start of the first point", () => {
+		expect(defaultListName({ name: "Quartal" }, ["Kosten: 5 Tage", "Risiko"])).toBe("Quartal");
+		expect(defaultListName(undefined, ["Kosten: 5 Tage", "Risiko"])).toBe("Kosten");
+		expect(defaultListName(null, [`${"a".repeat(40)}, b`])).toBe("a".repeat(30));
+		expect(defaultListName(null, [])).toBe("");
+	});
+
+	it("knows when there is nothing to update", () => {
+		const saved = { name: "Q", points: ["a b", "c"], target_min: 10 };
+		expect(sameAsSaved(saved, ["a  b ", "", "c"], 10)).toBe(true); // compared as the server keeps them
+		expect(sameAsSaved(saved, ["a b", "c"], null)).toBe(false);
+		expect(sameAsSaved(saved, ["c", "a b"], 10)).toBe(false);
+		expect(sameAsSaved({ ...saved, target_min: null }, ["a b", "c"], undefined)).toBe(true);
 	});
 });

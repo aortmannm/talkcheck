@@ -6,6 +6,15 @@
 
 - "New list" on the start screen removes every talking point at once (after asking),
   instead of one at a time. Saved lists and the planned length stay.
+- "⟳ Update “Name”" next to "Save as list": after loading a saved list, or saving
+  one, it writes the edited points and planned length back to that same list
+  instead of creating a new one. It is greyed out while nothing changed, and gone
+  for a new, unsaved list (all points removed).
+
+**Fixed**
+
+- "Save as list" now offers the name of the list that was loaded or last saved,
+  not the start of the first point.
 
 ## 0.2.1 – 2026-12-06
 

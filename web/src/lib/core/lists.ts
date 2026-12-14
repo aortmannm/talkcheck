@@ -80,6 +80,24 @@ export function parseLists(text: string, fileName = "list"): SavedList[] {
 	return [{ name, points, target_min: null }];
 }
 
+/** The name "Save as list" offers: the list these points came from or were last saved as, else
+ * the start of the first point (up to a colon, comma or full stop), else nothing. */
+export function defaultListName(active: { name: string } | null | undefined, points: string[]): string {
+	if (active?.name) return active.name;
+	return (points[0] ?? "").split(/[:,.]/)[0]?.trim().slice(0, 30) ?? "";
+}
+
+/** Whether a saved list holds exactly these points and this target: "Update" has nothing to do.
+ * Points are compared the way the server keeps them (whitespace collapsed, empty ones dropped). */
+export function sameAsSaved(saved: SavedList, points: string[], target_min: number | null | undefined): boolean {
+	const pts = points.map((p) => p.replace(/\s+/g, " ").trim()).filter(Boolean);
+	return (
+		saved.points.length === pts.length &&
+		saved.points.every((p, i) => p === pts[i]) &&
+		(saved.target_min ?? null) === (target_min ?? null)
+	);
+}
+
 export type TimerLevel = "none" | "ok" | "warn" | "over";
 
 /** How the timer looks: amber from 80 % of the target, red over it. */

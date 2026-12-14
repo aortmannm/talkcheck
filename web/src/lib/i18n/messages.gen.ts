@@ -57,6 +57,10 @@ export interface Messages {
 		load: string;
 		delete: string;
 		saved: (p: { name: string | number }) => string;
+		updateList: (p: { name: string | number }) => string;
+		noChanges: string;
+		updated: (p: { name: string | number }) => string;
+		updateFailed: (p: { name: string | number; why: string | number }) => string;
 		listsFailed: (p: { why: string | number }) => string;
 		retry: string;
 		exportLists: string;

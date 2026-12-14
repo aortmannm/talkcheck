@@ -488,6 +488,16 @@ def test_saved_lists_api(base):
     # rename and update in place
     r = httpx.put(f"{url}/{a['id']}", json={"name": "Q4", "points": ["neu"], "target_min": None})
     assert r.json()["name"] == "Q4" and r.json()["points"] == ["neu"] and r.json()["target_min"] is None
+    # "Update": same id and name, new points, a new time stamp, and still only one list
+    a["updated"] = "2000-01-01T00:00:00+00:00"
+    settings.lists_path.write_text(json.dumps({"version": 1, "lists": [{**a, "name": "Q4", "points": ["neu"]}]}))
+    r = httpx.put(f"{url}/{a['id']}", json={"name": "Q4", "points": ["neu", "dazu"], "target_min": 30})
+    u = r.json()
+    assert r.status_code == 200 and u["id"] == a["id"] and u["name"] == "Q4"
+    assert (u["points"], u["target_min"]) == (["neu", "dazu"], 30) and u["updated"] > a["updated"]
+    assert get(base, "/api/lists").json()["lists"] == [u]
+    # back, for the import below
+    httpx.put(f"{url}/{a['id']}", json={"name": "Q4", "points": ["neu"], "target_min": None})
     # import: a copy is skipped, a new list goes first; rename keeps both of two different lists
     r = httpx.post(f"{url}/import", json={"lists": [{"name": "Q4", "points": ["neu"]}, {"name": "B", "points": ["b"]}]})
     assert r.json()["added"] == 1 and [x["name"] for x in r.json()["lists"]] == ["B", "Q4"]
