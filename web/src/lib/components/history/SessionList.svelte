@@ -48,11 +48,11 @@
 		{#each rows as s (s.id)}
 			<a class="item" class:on={s.id === current} href="/history/{encodeURIComponent(s.id)}">
 				<div class="top">
-					<span>{when(s.started)} · {fmt(s.audio_s)}</span>
+					<span class="name">{s.name || `${when(s.started)} · ${fmt(s.audio_s)}`}</span>
 					<span class="score">{s.n_explained}/{s.n_points} ✅</span>
 				</div>
 				<div class="meta">
-					{s.mode}{s.language ? ` · ${s.language}` : ""}{s.has_audio ? ` · ${t.history.audio}` : ""}{s.summary_state ===
+					{s.name ? `${when(s.started)} · ${fmt(s.audio_s)} · ` : ""}{s.mode}{s.language ? ` · ${s.language}` : ""}{s.has_audio ? ` · ${t.history.audio}` : ""}{s.summary_state ===
 					"done"
 						? ` · ${t.history.withSummary}`
 						: ""}
@@ -92,6 +92,10 @@
 		justify-content: space-between;
 		gap: 10px;
 		font-weight: 600;
+	}
+	.name {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.score {
 		color: var(--done);

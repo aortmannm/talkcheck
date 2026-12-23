@@ -75,6 +75,10 @@ export interface Report {
 	judge_runs: JudgeRun[];
 	language: string | null;
 	mode: string;
+	/**
+	 * given by the user after the talk; empty: none
+	 */
+	name: string;
 	reconnects: number[];
 	segments: Segment[];
 	/**
@@ -249,6 +253,16 @@ export interface SavedList {
 	 * ISO time of the last change, UTC
 	 */
 	updated: string;
+}
+/**
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "NameRequest".
+ */
+export interface NameRequest {
+	/**
+	 * empty removes it
+	 */
+	name: string;
 }
 /**
  * This interface was referenced by `Api`'s JSON-Schema
@@ -431,6 +445,7 @@ export interface SessionRow {
 	mode: string;
 	n_explained: number;
 	n_points: number;
+	name: string;
 	/**
 	 * search hit with matches in [brackets]
 	 */

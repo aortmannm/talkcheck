@@ -20,6 +20,7 @@ from .i18n import text
 PointStatusName = Literal["not_addressed", "announced_for_later", "mentioned", "explained"]
 SummaryState = Literal["none", "pending", "running", "done", "cancelled", "error"]
 MAX_ANSWER_CHARS = 5000
+MAX_NAME_CHARS = 100
 AnswerText = Annotated[str, Field(max_length=MAX_ANSWER_CHARS)]
 
 
@@ -62,6 +63,7 @@ class Report(Model):
 
     id: str
     started: str = Field(description="UTC, YYYY-MM-DD_HH-MM-SS")
+    name: str = Field("", description="given by the user after the talk; empty: none")
     mode: str = "mic"
     bullets: list[str] = []
     language: str | None = None
@@ -246,6 +248,7 @@ class ServerStatus(Model):
 class SessionRow(Model):
     id: str
     started: str = Field(description="UTC, YYYY-MM-DD_HH-MM-SS")
+    name: str
     mode: str
     language: str | None
     audio_s: float
@@ -263,6 +266,10 @@ class SessionList(Model):
 
 class KeepRequest(Model):
     audio: bool = True
+
+
+class NameRequest(Model):
+    name: str = Field(max_length=MAX_NAME_CHARS, description="empty removes it")
 
 
 class AnswerRequest(Model):

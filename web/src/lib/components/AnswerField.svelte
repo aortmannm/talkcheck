@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The answer to a point: plain small text until you click into it, then a field that grows.
+	// The answer to a point: a field that grows, and plain text once something is in it.
 	import { autoGrow } from "#lib/core/grow.ts";
 	import { t } from "#lib/i18n/index.ts";
 
@@ -52,11 +52,12 @@
 		overflow-wrap: anywhere;
 		border-radius: var(--radius-in);
 	}
-	.answer:not(:focus) {
+	/* an empty one looks like a field to type in, a filled one like text */
+	.answer:not(:focus):not(:placeholder-shown) {
 		background: transparent;
 		border-color: transparent;
 	}
-	.answer:not(:focus):hover {
+	.answer:not(:focus):not(:placeholder-shown):hover {
 		border-color: var(--line);
 	}
 </style>

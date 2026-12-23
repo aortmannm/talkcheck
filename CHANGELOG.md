@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+
+- Sessions can have a name: in the dialog after a talk or on the session's page in the
+  history. The list shows it, the search finds it.
+
+**Changed**
+
+- History: the answer to a point has a visible field across the whole table, so it is
+  plain that answers can be typed there afterwards.
+
 ## 0.4.0 – 2026-12-23
 
 **Added**

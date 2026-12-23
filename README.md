@@ -283,7 +283,7 @@ Points and speech may be in different languages.
 talkcheck has no telemetry and makes no outside calls, except downloading the
 models, and the services you point it to.
 
-Sessions are stored in `data/sessions/` (JSON with transcript, points, typed answers and summary,
+Sessions are stored in `data/sessions/` (JSON with name, transcript, points, typed answers and summary,
 plus a WAV of the recording if kept) and indexed in `data/talkcheck.db`. After each
 talk you choose: keep audio and text, text only, or delete everything. Each session
 can be deleted later on the history page. While recording, the browser keeps a copy

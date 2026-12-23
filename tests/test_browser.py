@@ -667,6 +667,33 @@ def test_answers_are_typed_during_and_after_a_talk(browser, base, name):
     assert not page.errors
 
 
+@pytest.mark.parametrize("name", ["small_phone", "desktop"])
+def test_a_session_is_named_after_the_talk_and_in_the_history(browser, base, name):
+    page = open_page(browser, base + "/", device_name=name)
+    start_talk(page, POINTS[:1])
+    time.sleep(3)
+    stop_and_get_dialog(page)
+    sid = page.evaluate("talkcheck.rec.id")
+    page.fill("#keepName", "Gespräch Muster AG")
+    page.click('button[data-keep="text"]')
+    wait_for(lambda: services.reports.load(sid)["name"] == "Gespräch Muster AG")
+    page.goto(f"{base}/history/{sid}")
+    wait_ready(page)
+    page.wait_for_selector("#name")
+    assert page.input_value("#name") == "Gespräch Muster AG" and "Gespräch Muster AG" in page.title()
+    # an unanswered point shows a field one can see, across the table
+    field = page.locator("[data-testid=points-table] textarea").first
+    assert field.evaluate("e => getComputedStyle(e).borderTopColor !== 'rgba(0, 0, 0, 0)'")
+    assert field.evaluate("e => e.offsetWidth > 0.9 * e.closest('table').offsetWidth")
+    page.fill("#name", "Zweites Gespräch")
+    page.keyboard.press("Enter")
+    wait_for(lambda: services.reports.load(sid)["name"] == "Zweites Gespräch")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(base + "/history")
+    page.wait_for_selector(f".item[href$='{sid}'] >> text=Zweites Gespräch")
+    assert not page.errors
+
+
 def forget(sid):
     """Like a server restart: the server no longer knows the talk. Its loops keep running
     until the test ends (the `app` fixture stops them), so they cannot take the fake
