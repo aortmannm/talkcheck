@@ -17,7 +17,7 @@
 			{#if v}
 				<tr class={v.status}>
 					<td>{MARK[v.status]}</td>
-					<td>
+					<td data-find="point">
 						{bullet}
 						{#if onanswer}
 							<div class="field"><AnswerField point={bullet} value={answer} onchange={(text) => onanswer(`b${i}`, text)} /></div>

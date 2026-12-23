@@ -248,8 +248,19 @@ export interface Messages {
 	history: {
 		title: string;
 		search: string;
-		noSearch: string;
 		nothingFound: string;
+		found: (p: { count: number }) => string;
+		moreMatches: (p: { count: number }) => string;
+		where: {
+			point: string;
+			answer: string;
+			summary: string;
+		};
+		matches: (p: { count: number }) => string;
+		matchOf: (p: { n: string | number; total: string | number }) => string;
+		prevMatch: string;
+		nextMatch: string;
+		clearSearch: string;
 		empty: string;
 		audio: string;
 		withSummary: string;

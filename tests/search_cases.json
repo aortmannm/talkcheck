@@ -1,0 +1,115 @@
+{
+ "terms": [
+  [
+   "",
+   []
+  ],
+  [
+   "  ",
+   []
+  ],
+  [
+   "\"",
+   []
+  ],
+  [
+   "k",
+   []
+  ],
+  [
+   "5 Euro",
+   [
+    "5",
+    "euro"
+   ]
+  ],
+  [
+   "Kosten kosten",
+   [
+    "kosten"
+   ]
+  ],
+  [
+   "Größe MÜLLER café",
+   [
+    "grosse",
+    "muller",
+    "cafe"
+   ]
+  ],
+  [
+   "\"zwei  Tage\" Woche",
+   [
+    "zwei tage",
+    "woche"
+   ]
+  ],
+  [
+   "„zwei Tage“",
+   [
+    "zwei tage"
+   ]
+  ],
+  [
+   "\"zwei Tage",
+   [
+    "zwei",
+    "tage"
+   ]
+  ],
+  [
+   "AND OR* NEAR(",
+   [
+    "and",
+    "or*",
+    "near("
+   ]
+  ]
+ ],
+ "marks": [
+  [
+   "Die Personalkosten steigen",
+   "kosten",
+   [
+    "kosten"
+   ]
+  ],
+  [
+   "Straße und STRASSE",
+   "strasse",
+   [
+    "Straße",
+    "STRASSE"
+   ]
+  ],
+  [
+   "Über Müller",
+   "muller uber",
+   [
+    "Über",
+    "Müller"
+   ]
+  ],
+  [
+   "am zwei Tage,  zwei  Tage",
+   "\"zwei tage\"",
+   [
+    "zwei Tage",
+    "zwei  Tage"
+   ]
+  ],
+  [
+   "😀 Kosten [x] <b>",
+   "kosten [x]",
+   [
+    "Kosten",
+    "[x]"
+   ]
+  ],
+  [
+   "nichts",
+   "kosten",
+   []
+  ]
+ ]
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+
+- Better search in the history. It finds parts of words ("kosten" finds
+  "Personalkosten"), "exact phrases" in quotes, and ignores case, accents and umlaut
+  dots. Each session shows up to three excerpts with the time in the talk, or whether it
+  is a point, an answer or the summary. Click one to open the session right there: all
+  matches are highlighted, ↑ ↓ go through them, and the recording waits at that place.
+  The search stays in the address, so a reload and the back button keep it.
+
+**Changed**
+
+- `GET /api/sessions?q=` returns `hits` and `more_hits` per session instead of `snippet`,
+  and no `search` flag: the search no longer needs SQLite's FTS5.
+
 ## 0.4.0 – 2026-12-23
 
 **Added**

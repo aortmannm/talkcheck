@@ -338,6 +338,20 @@ export interface SavedLists {
 	lists: SavedList[];
 }
 /**
+ * An excerpt around a match; the browser marks the words itself.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "SearchHit".
+ */
+export interface SearchHit {
+	/**
+	 * transcript: start of the segment, in seconds
+	 */
+	at: number | null;
+	text: string;
+	where: "point" | "answer" | "transcript" | "summary";
+}
+/**
  * This interface was referenced by `Api`'s JSON-Schema
  * via the `definition` "SessionMsg".
  */
@@ -413,10 +427,6 @@ export interface ServerStatus {
  * via the `definition` "SessionList".
  */
 export interface SessionList {
-	/**
-	 * false if SQLite has no FTS5
-	 */
-	search: boolean;
 	sessions: SessionRow[];
 }
 /**
@@ -426,15 +436,19 @@ export interface SessionList {
 export interface SessionRow {
 	audio_s: number;
 	has_audio: boolean;
+	/**
+	 * with a query: the best excerpts
+	 */
+	hits: SearchHit[];
 	id: string;
 	language: string | null;
 	mode: string;
+	/**
+	 * matches beyond the excerpts
+	 */
+	more_hits: number;
 	n_explained: number;
 	n_points: number;
-	/**
-	 * search hit with matches in [brackets]
-	 */
-	snippet: string | null;
 	/**
 	 * UTC, YYYY-MM-DD_HH-MM-SS
 	 */

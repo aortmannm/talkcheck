@@ -782,6 +782,44 @@
         "title": "SavedLists",
         "type": "object"
       },
+      "SearchHit": {
+        "description": "An excerpt around a match; the browser marks the words itself.",
+        "properties": {
+          "at": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "transcript: start of the segment, in seconds",
+            "title": "At"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          },
+          "where": {
+            "enum": [
+              "point",
+              "answer",
+              "transcript",
+              "summary"
+            ],
+            "title": "Where",
+            "type": "string"
+          }
+        },
+        "required": [
+          "where",
+          "text",
+          "at"
+        ],
+        "title": "SearchHit",
+        "type": "object"
+      },
       "Segment": {
         "properties": {
           "end": {
@@ -896,11 +934,6 @@
       },
       "SessionList": {
         "properties": {
-          "search": {
-            "description": "false if SQLite has no FTS5",
-            "title": "Search",
-            "type": "boolean"
-          },
           "sessions": {
             "items": {
               "$ref": "#/components/schemas/SessionRow"
@@ -910,8 +943,7 @@
           }
         },
         "required": [
-          "sessions",
-          "search"
+          "sessions"
         ],
         "title": "SessionList",
         "type": "object"
@@ -946,6 +978,15 @@
             "title": "Has Audio",
             "type": "boolean"
           },
+          "hits": {
+            "default": [],
+            "description": "with a query: the best excerpts",
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            },
+            "title": "Hits",
+            "type": "array"
+          },
           "id": {
             "title": "Id",
             "type": "string"
@@ -965,6 +1006,12 @@
             "title": "Mode",
             "type": "string"
           },
+          "more_hits": {
+            "default": 0,
+            "description": "matches beyond the excerpts",
+            "title": "More Hits",
+            "type": "integer"
+          },
           "n_explained": {
             "title": "N Explained",
             "type": "integer"
@@ -972,18 +1019,6 @@
           "n_points": {
             "title": "N Points",
             "type": "integer"
-          },
-          "snippet": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "search hit with matches in [brackets]",
-            "title": "Snippet"
           },
           "started": {
             "description": "UTC, YYYY-MM-DD_HH-MM-SS",
@@ -1005,7 +1040,8 @@
           "n_explained",
           "has_audio",
           "summary_state",
-          "snippet"
+          "hits",
+          "more_hits"
         ],
         "title": "SessionRow",
         "type": "object"
@@ -1588,6 +1624,7 @@
             "required": false,
             "schema": {
               "default": "",
+              "maxLength": 200,
               "title": "Q",
               "type": "string"
             }

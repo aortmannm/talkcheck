@@ -720,10 +720,29 @@ def test_history_list_search_detail_delete(browser, base):
     page.click('button[data-keep="all"]')
     page.goto(base + "/history")
     page.wait_for_selector(".item")
-    page.fill("#q", "Kollegin")
-    page.wait_for_selector(f".item[href$='{sid}']")
-    page.click(f".item[href$='{sid}']")
+    page.fill("#q", "usammen")  # part of a word is enough
+    page.wait_for_selector(f".item .hit[href*='{sid}'] mark")
+    page.wait_for_url("**/history?q=usammen")
+    reload(page)  # the search survives
+    page.click(f".item .hit[href*='{sid}'][href*='hit=transcript']")
     page.wait_for_selector("#transcript p")
+    # the match is highlighted, on screen, and the audio waits there
+    page.wait_for_function("CSS.highlights.get('find-current')?.size === 1")
+    assert page.evaluate("[...CSS.highlights.get('find-current')][0].toString()") == "usammen"
+    page.wait_for_selector("#summary")  # arrives later, above the transcript
+    time.sleep(0.5)
+    assert page.evaluate(
+        "(() => { const r = [...CSS.highlights.get('find-current')][0].getBoundingClientRect();"
+        " return r.top >= 0 && r.bottom <= innerHeight; })()"
+    )
+    at = float(page.url.split("at=")[1])
+    assert page.evaluate("document.querySelector('#player').currentTime") == pytest.approx(at, abs=0.1)
+    assert page.locator("[data-testid=find] .count").inner_text().startswith("1 of ")
+    page.click("#findNext")
+    page.click("#findClear")
+    page.wait_for_selector("[data-testid=find]", state="detached")
+    assert page.evaluate("CSS.highlights.get('find').size + CSS.highlights.get('find-current').size") == 0
+    page.wait_for_url(f"{base}/history/{sid}")  # the search is gone from the address, too
     assert page.is_visible("#player")
     page.click("#transcript a[data-t]")  # jump into the audio
     page.once("dialog", lambda d: d.accept())

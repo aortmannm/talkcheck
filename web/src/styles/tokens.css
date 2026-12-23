@@ -21,7 +21,10 @@
 	--bad: #c94444;
 	--accent: #2e9e5b;
 	--accent-fg: #fff;
+	--hit-on: #ffb300; /* the current match */
+	--hit-on-fg: #1b1f24;
 	--done-bg: #16281e;
+	--hit: #d9a52159; /* search matches */
 	--shadow: 0 1px 2px #0006;
 	--font: system-ui, -apple-system, "Segoe UI", sans-serif;
 	color-scheme: dark;
@@ -79,6 +82,7 @@
 		--bad: #c23b3b;
 		--accent: #23874c;
 		--done-bg: #e6f4ec;
+		--hit: #ffd95a99;
 		--shadow: 0 1px 3px #0001;
 		color-scheme: light;
 	}
@@ -98,6 +102,7 @@
 	--bad: #c23b3b;
 	--accent: #23874c;
 	--done-bg: #e6f4ec;
+	--hit: #ffd95a99;
 	--shadow: 0 1px 3px #0001;
 	color-scheme: light;
 }

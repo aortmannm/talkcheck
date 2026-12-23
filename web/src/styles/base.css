@@ -148,6 +148,26 @@ a:focus-visible {
 	outline-offset: 1px;
 }
 
+/* search matches: in the list's excerpts, and in an open session (core/find.ts) */
+mark {
+	background: var(--hit);
+	color: inherit;
+	border-radius: 3px;
+}
+::highlight(find) {
+	background-color: var(--hit);
+}
+::highlight(find-current) {
+	background-color: var(--hit-on);
+	color: var(--hit-on-fg);
+}
+textarea[data-hit] {
+	box-shadow: 0 0 0 2px var(--hit);
+}
+textarea[data-hit="current"] {
+	box-shadow: 0 0 0 2px var(--hit-on);
+}
+
 .seg {
 	display: inline-flex;
 	background: var(--card2);

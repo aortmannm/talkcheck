@@ -1,9 +1,10 @@
 """Finished sessions on disk.
 
-The JSON file per session (+ optional WAV) is the source of truth. SQLite (with FTS5 if
-available) is only an index for listing and search, rebuilt from the files on every start.
+The JSON file per session (+ optional WAV) is the source of truth. SQLite is only an index
+for listing and search, rebuilt from the files on every start.
 """
 
+import contextlib
 import json
 import os
 import re
@@ -15,6 +16,7 @@ import wave
 from datetime import UTC, datetime
 from pathlib import Path
 
+from . import search
 from .config import SR
 
 ID_RE = re.compile(r"^[\w-]{1,80}$")
@@ -36,17 +38,14 @@ class SearchIndex:
         self.db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.lock = threading.Lock()
+        with contextlib.suppress(sqlite3.OperationalError):  # up to 0.4.0; needs FTS5 even to drop it
+            self.db.execute("DROP TABLE IF EXISTS sessions_fts")
         self.db.executescript("""
             DROP TABLE IF EXISTS sessions;
+            DROP TABLE IF EXISTS texts;
             CREATE TABLE sessions(id TEXT PRIMARY KEY, started TEXT, mode TEXT, language TEXT,
-                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT);""")
-        try:
-            self.db.executescript("""
-                DROP TABLE IF EXISTS sessions_fts;
-                CREATE VIRTUAL TABLE sessions_fts USING fts5(id UNINDEXED, bullets, answers, transcript, summary);""")
-            self.fts = True
-        except sqlite3.OperationalError:
-            self.fts = False
+                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT);
+            CREATE TABLE texts(id TEXT PRIMARY KEY, folded TEXT, fields TEXT);""")
 
     def upsert(self, r):
         st = r.get("status", {}).values()
@@ -61,40 +60,36 @@ class SearchIndex:
             int(r.get("has_audio", False)),
             r.get("summary_state", "none"),
         )
+        fields = search.fields(r)
+        texts = (r["id"], "\n".join(f["folded"] for f in fields), json.dumps(fields, ensure_ascii=False))
         with self.lock:
             self.db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?,?,?,?,?)", row)
-            if self.fts:
-                self.db.execute("DELETE FROM sessions_fts WHERE id=?", (r["id"],))
-                self.db.execute(
-                    "INSERT INTO sessions_fts VALUES (?,?,?,?,?)",
-                    (
-                        r["id"],
-                        "\n".join(r.get("bullets", [])),
-                        "\n".join(r.get("answers", {}).values()),
-                        transcript_text(r),
-                        r.get("summary") or "",
-                    ),
-                )
+            self.db.execute("INSERT OR REPLACE INTO texts VALUES (?,?,?)", texts)
 
     def delete(self, sid):
         with self.lock:
             self.db.execute("DELETE FROM sessions WHERE id=?", (sid,))
-            if self.fts:
-                self.db.execute("DELETE FROM sessions_fts WHERE id=?", (sid,))
+            self.db.execute("DELETE FROM texts WHERE id=?", (sid,))
 
     def list(self, q=""):
-        with self.lock:
-            if q.strip() and self.fts:
-                match = " ".join('"' + t.replace('"', '""') + '"' for t in q.split())
-                rows = self.db.execute(
-                    "SELECT s.*, snippet(sessions_fts, -1, '[', ']', '…', 12) AS snippet FROM sessions s "
-                    "JOIN sessions_fts f ON f.id = s.id WHERE sessions_fts MATCH ? "
-                    "ORDER BY s.started DESC LIMIT 500",
-                    (match,),
-                ).fetchall()
-            else:
+        """Newest first; with a query only the sessions that contain all of its words, with excerpts."""
+        words = search.terms(q)
+        if not words:
+            with self.lock:
                 rows = self.db.execute("SELECT * FROM sessions ORDER BY started DESC LIMIT 500").fetchall()
-        return [dict(r) for r in rows]
+            return [dict(r) for r in rows]
+        where = " AND ".join(["instr(t.folded, ?)"] * len(words))
+        with self.lock:
+            rows = self.db.execute(
+                f"SELECT s.*, t.fields FROM sessions s JOIN texts t ON t.id = s.id WHERE {where} "
+                "ORDER BY s.started DESC LIMIT 100",
+                words,
+            ).fetchall()
+        out = []
+        for row in map(dict, rows):
+            row["hits"], row["more_hits"] = search.find(json.loads(row.pop("fields")), words)
+            out.append(row)
+        return out
 
 
 class Reports:
@@ -105,10 +100,6 @@ class Reports:
         self.dir.mkdir(parents=True, exist_ok=True)
         self.index = SearchIndex(db_path)
         self._rebuild()
-
-    @property
-    def fts(self):
-        return self.index.fts
 
     def json_path(self, sid):
         return self.dir / f"{sid}.json"

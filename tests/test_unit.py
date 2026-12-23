@@ -2,10 +2,12 @@
 
 import asyncio
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
 from conftest import SR, services, settings
+from talkcheck import search
 from talkcheck.services import judge, summaries
 from talkcheck.sessions.audio import PcmBuffer
 from talkcheck.sessions.live import LiveSession, LiveSessions
@@ -545,12 +547,50 @@ def test_old_session_files_get_ids_and_are_found(tmp_path, monkeypatch):
     assert store.list("Kosten") == []
 
 
-def test_search_survives_query_syntax(tmp_path, monkeypatch):
-    sessions = tmp_path / "sessions"
-    sessions.mkdir()
-    store = Reports(sessions, tmp_path / "t.db")
-    for q in ['"', "AND", "a OR", "NEAR(", "*", 'x"y', "'"]:
-        assert store.list(q) == []
+SEARCH_CASES = json.loads((Path(__file__).parent / "search_cases.json").read_text())
+
+
+@pytest.mark.parametrize(("query", "expected"), SEARCH_CASES["terms"])
+def test_search_terms(query, expected):  # the browser's tests read the same cases
+    assert search.terms(query) == expected
+
+
+def searchable(sid="s1", texts=(), **kw):
+    segments = [{"start": 5.0 * i, "end": 5.0 * i + 5, "text": t} for i, t in enumerate(texts)]
+    return {"id": sid, "started": f"2026-01-01_00-00-0{sid[-1]}", "mode": "mic", "segments": segments, **kw}
+
+
+def test_search_finds_parts_of_words_in_every_text(tmp_path):
+    store = Reports(tmp_path / "sessions", tmp_path / "t.db")
+    store.write(searchable("s1", ["Die Personalkosten steigen."], bullets=["Größe"], answers={"b0": "Pilot"}))
+    store.write(searchable("s2", ["Etwas anderes."], summary="## Kosten\n**Hoch**", summary_state="done"))
+    found = lambda q: [r["id"] for r in store.list(q)]  # noqa: E731
+    assert found("kosten") == ["s2", "s1"]  # newest first
+    assert found("kosten steig") == ["s1"]  # every word must occur
+    assert found("grosse pilot") == ["s1"]
+    assert found('"kosten hoch"') == ["s2"]
+    assert found('"steigen kosten"') == []
+    assert found("100%") == found("AND NEAR(") == found("* OR") == []
+    assert len(found("k")) == 2  # one letter: still typing, the whole list
+    [hit] = store.list("pilot")[0]["hits"]
+    assert hit == {"where": "answer", "text": "Pilot", "at": None}
+    store.delete("s1")
+    assert found("personalkosten") == []
+
+
+def test_search_hits_know_their_time_even_after_letters_that_fold_to_two():
+    fields = search.fields(searchable(texts=["Straße " * 40, "Dann der Preis", "im Detail."]))
+    [hit], more = search.find(fields, search.terms("preis"))
+    assert hit["at"] == 5.0 and more == 0
+    assert hit["text"].endswith("Dann der Preis im Detail.") and hit["text"].startswith("… Straße")
+    [hit], _ = search.find(fields, search.terms('"preis im"'))  # a phrase across two segments
+    assert hit["at"] == 5.0
+
+
+def test_search_excerpts_show_every_word_and_count_the_rest():
+    fields = search.fields(searchable(texts=["Kosten " + "bla " * 50] * 5 + ["Termin im Mai"]))
+    hits, more = search.find(fields, ["kosten", "termin"])
+    assert [h["at"] for h in hits] == [0.0, 5.0, 25.0] and more == 3
 
 
 def test_running_summaries_are_marked_cancelled_after_a_restart(tmp_path, monkeypatch):
