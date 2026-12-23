@@ -54,8 +54,10 @@ x-ollama: &ollama
 services:
   talkcheck:
     container_name: talkcheck
+    # `up -d` takes the released image (and builds it if it cannot be downloaded);
+    # `up -d --build` builds this checkout.
     build: .
-    image: talkcheck:local
+    image: ghcr.io/aortmannm/talkcheck:${TALKCHECK_VERSION:-latest}
     ports:
       - "${PORT:-8443}:8443"
     volumes:
@@ -86,7 +88,7 @@ services:
     build:
       context: .
       dockerfile: stt/Dockerfile
-    image: talkcheck-stt:local
+    image: ghcr.io/aortmannm/talkcheck-stt:${TALKCHECK_VERSION:-latest}
     environment:
       - WHISPER_DEVICE=cpu
       - WHISPER_MODEL=${WHISPER_MODEL:-small}

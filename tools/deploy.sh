@@ -3,7 +3,7 @@
 #
 #   tools/deploy.sh [ref] [--no-regress]      ref defaults to origin/main
 #
-# 1. keeps the running images as talkcheck:previous / talkcheck-stt(-cuda):previous
+# 1. keeps the current images as :previous
 # 2. checks out <ref> (detached) in $TALKCHECK_DIR (default /opt/talkcheck)
 # 3. docker compose up -d --build, waits until Whisper is ready, warms the judge model
 # 4. replay regression at 1x (tests/regress/cases.json, plus cases.local.json if present)
@@ -35,8 +35,13 @@ git rev-parse --verify -q "$REF^{commit}" >/dev/null || { echo "unknown ref: $RE
 WAS=$(git rev-parse HEAD)
 WAS_NAME=$(git describe --tags --always "$WAS")
 
-for i in talkcheck talkcheck-stt talkcheck-stt-cuda; do
-  docker image inspect "$i:local" >/dev/null 2>&1 && docker tag "$i:local" "$i:previous"
+# The image names of compose.yaml. Always built here from <ref>, never downloaded. Up to 0.6.0
+# they were talkcheck:local and talkcheck-stt:local; those stay as they are, so the first
+# deploy after that can go back to them.
+unset TALKCHECK_VERSION
+IMAGES="ghcr.io/aortmannm/talkcheck:latest ghcr.io/aortmannm/talkcheck-stt:latest talkcheck-stt-cuda:local"
+for i in $IMAGES; do
+  if docker image inspect "$i" >/dev/null 2>&1; then docker tag "$i" "${i%:*}:previous"; fi
 done
 git checkout -q --detach "$REF"
 NOW=$(git describe --tags --always)
@@ -44,7 +49,7 @@ echo "deploying $NOW (was $WAS_NAME)"
 docker compose up -d --build --remove-orphans 2>&1 | tail -3
 
 ROLLBACK="cd $DIR && git checkout -q --detach $WAS && \
-for i in talkcheck talkcheck-stt talkcheck-stt-cuda; do if docker image inspect \$i:previous >/dev/null 2>&1; then docker tag \$i:previous \$i:local; fi; done && docker compose up -d --no-build"
+for i in $IMAGES; do if docker image inspect \${i%:*}:previous >/dev/null 2>&1; then docker tag \${i%:*}:previous \$i; fi; done && docker compose up -d --no-build"
 fail() {
   echo
   echo "DEPLOY CHECK FAILED: $1"

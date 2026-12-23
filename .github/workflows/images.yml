@@ -1,0 +1,71 @@
+# Prebuilt images on ghcr.io for every release: the app and the Whisper service on the CPU,
+# for amd64 and arm64, each built and started on its own kind of machine. The CUDA image
+# (stt/Dockerfile.cuda) is large and stays a local build.
+name: Images
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+        image: [talkcheck, talkcheck-stt]
+        include:
+          - { arch: amd64, runner: ubuntu-24.04 }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+          - { image: talkcheck, file: Dockerfile }
+          - { image: talkcheck-stt, file: stt/Dockerfile }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REF: ghcr.io/aortmannm/${{ matrix.image }}:${{ github.event.release.tag_name }}-${{ matrix.arch }}
+      FILE: ${{ matrix.file }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: build
+        run: >
+          docker build -f "$FILE" -t "$REF"
+          --label org.opencontainers.image.source=https://github.com/aortmannm/talkcheck
+          --label org.opencontainers.image.licenses=MIT .
+      - name: it starts and gets healthy
+        run: |
+          docker run -d --name smoke "$REF"
+          for _ in $(seq 60); do
+            s=$(docker inspect -f '{{.State.Health.Status}}' smoke)
+            [ "$s" = healthy ] && exit 0
+            sleep 3
+          done
+          docker logs smoke
+          exit 1
+      - name: push
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$REF"
+
+  # One name for both architectures; only after all four builds worked.
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      packages: write
+    strategy:
+      matrix:
+        image: [talkcheck, talkcheck-stt]
+    env:
+      IMG: ghcr.io/aortmannm/${{ matrix.image }}
+      TAG: ${{ github.event.release.tag_name }}
+      TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create -t "$IMG:$TAG" -t "$IMG:latest" "$IMG:$TAG-amd64" "$IMG:$TAG-arm64"
