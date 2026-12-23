@@ -9,7 +9,7 @@ from conftest import SR, services, settings
 from talkcheck.services import judge, summaries
 from talkcheck.sessions.audio import PcmBuffer
 from talkcheck.sessions.live import LiveSession, LiveSessions
-from talkcheck.sessions.model import SessionState, _new_status
+from talkcheck.sessions.model import SessionState, _new_status, answer_report
 from talkcheck.storage import Reports, transcript_text
 
 # ---------------------------------------------------------------- quotes
@@ -721,3 +721,40 @@ def test_saved_list_input_is_cleaned():
     for bad in ({"name": " ", "points": ["p"]}, {"name": "x", "points": [" "]}, {"name": "x", "points": []}):
         with pytest.raises(ValidationError):
             p.SavedListIn(**bad)
+
+
+# ---------------------------------------------------------------- typed answers
+
+
+def test_answers_follow_their_point_through_edits():
+    s = session()
+    assert s.answer("b0", "five days ") and s.answer("b1", "x") and not s.answer("b9", "y")
+    s.set_points([(None, "new"), ("b0", "a, reworded")])  # b1 removed, b0 reworded and moved
+    assert s.answers == {"b0": "five days "}
+    assert s.to_report()["answers"] == {"b1": "five days"}  # by its place in the final list
+    s.answer("b0", "  ")
+    assert s.to_report()["answers"] == {}
+
+
+def test_answers_from_the_browsers_copy_tick_their_points():
+    s = SessionState({"bullets": ["a", "b"], "answers": {"b1": "yes", "b0": " ", "b7": "?"}})
+    assert s.answers == {"b1": "yes"} and list(s.open_points()) == ["b0"]
+
+
+def test_an_answer_after_the_talk_ticks_the_point_once():
+    s = session()
+    r = s.to_report()
+    assert answer_report(r, "b0", " yes ") and r["answers"] == {"b0": "yes"}
+    assert r["status"]["b0"]["status"] == "explained" and r["status"]["b0"]["manual"]
+    r["status"]["b0"]["status"] = "mentioned"
+    answer_report(r, "b0", "yes, more")  # only a new answer ticks
+    assert r["status"]["b0"]["status"] == "mentioned"
+    answer_report(r, "b0", "")
+    assert r["answers"] == {} and not answer_report(r, "b9", "x")
+
+
+def test_summary_prompt_uses_typed_answers():
+    assert "typed" not in summaries.summary_prompt(report(), "m", False)
+    p = summaries.summary_prompt({**report(), "answers": {"b2": "six\npeople"}}, "m", False)
+    assert "- Point 2 (automatic check: not covered)\n  Answer typed by the speaker: six people\n" in p
+    assert "it is reliable" in p

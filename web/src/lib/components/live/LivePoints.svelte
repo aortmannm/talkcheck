@@ -1,19 +1,22 @@
 <script lang="ts">
 	// The live checklist. Tap a point to tick or untick it yourself (it then sticks: the judge
 	// leaves it alone); a long press (or right click) opens all states and "automatic".
+	// ✎ opens a field for the answer, during the talk and after it.
 	// "Edit points" turns the list into inputs: change, remove or add points while you talk.
+	import AnswerField from "#lib/components/AnswerField.svelte";
 	import { fmt, MARK, type StatusName } from "#lib/core/format.ts";
 	import { autoGrow } from "#lib/core/grow.ts";
 	import { type TalkView, tapped } from "#lib/core/talk.ts";
 	import { t } from "#lib/i18n/index.ts";
 	import { talk } from "#lib/state/talk.svelte.ts";
 
-	let { view }: { view: TalkView } = $props();
+	let { view, answerable = true }: { view: TalkView; answerable?: boolean } = $props();
 
 	const live = $derived(view.phase === "connecting" || view.phase === "live");
 	const STATES: StatusName[] = ["not_addressed", "announced_for_later", "mentioned", "explained"];
 
 	let menu = $state<string | null>(null); // key of the point whose menu is open
+	let answering = $state<string | null>(null); // key of the point whose empty answer field is open
 	let editing = $state<{ key: string | null; text: string }[] | null>(null);
 	let newText = $state("");
 
@@ -115,7 +118,9 @@
 	<ul id="points">
 		{#each view.points as p (p.key)}
 			{@const v = view.status[p.key]}
+			{@const answer = view.answers[p.key] ?? ""}
 			<li id={p.key} class={v?.status ?? "not_addressed"} class:manual={v?.manual}>
+				<div class="head">
 				<button
 					type="button"
 					class="pt"
@@ -136,11 +141,40 @@
 				>
 					<span class="mark">{MARK[v?.status ?? "not_addressed"]}</span>
 					<span class="txt"
-						>{p.text}<span class="q"
+						><span class="ask">{p.text}</span><span class="q" title={v?.manual ? undefined : v?.quote}
 							>{v?.manual ? v.at != null ? t.live.byHandAt({ at: fmt(v.at) }) : t.live.byHand : v?.quote ? `“${v.quote}”` : ""}</span
 						></span
 					>
 				</button>
+				<!-- a point just added gets its key from the server first -->
+				{#if answerable && !answer && !p.key.startsWith("new")}
+					<button
+						type="button"
+						class="icon ghost note"
+						title={t.points.answerPlaceholder}
+						aria-label={t.points.answerTo({ point: p.text })}
+						onclick={() => (answering = p.key)}>✎</button
+					>
+				{/if}
+				</div>
+				{#if answerable ? answer || answering === p.key : answer}
+					<div class="ans">
+						{#if answerable}
+							<AnswerField
+								point={p.text}
+								value={answer}
+								focus={answering === p.key}
+								onchange={(text) => {
+									answering = p.key; // stays open while it is emptied and typed anew
+									talk.answer(p.key, text);
+								}}
+								onleave={() => {
+									if (answering === p.key) answering = null;
+								}}
+							/>
+						{:else}{answer}{/if}
+					</div>
+				{/if}
 				{#if menu === p.key}
 					<div class="menu" role="menu">
 						{#each STATES as s (s)}
@@ -172,11 +206,12 @@
 		margin: 0;
 		display: flex;
 		flex-direction: column;
-		gap: var(--sp-3);
+		gap: var(--sp-2);
 	}
 	/* a card like every other, with the status as a coloured stripe inside its left edge */
 	#points li {
 		--stripe: var(--none);
+		--mark-w: 24px;
 		position: relative;
 		overflow: hidden;
 		border-radius: var(--radius);
@@ -195,19 +230,24 @@
 		background: var(--stripe);
 		transition: background 0.4s;
 	}
+	.head {
+		display: flex;
+		align-items: flex-start;
+	}
 	.pt {
 		display: flex;
-		gap: var(--sp-3);
+		gap: var(--sp-2);
 		align-items: flex-start;
-		width: 100%;
+		flex: 1;
+		min-width: 0;
 		text-align: left;
-		padding: var(--sp-4) var(--sp-4) var(--sp-4) var(--pt-pad-l, 20px);
+		padding: 10px var(--sp-3) 10px var(--pt-pad-l, 20px);
 		background: transparent;
 		border: 0;
 		color: inherit;
 		font: inherit;
-		font-size: clamp(20px, 5.5vw, 26px);
-		line-height: 1.25;
+		font-size: 17px;
+		line-height: 1.35;
 		min-height: var(--tap);
 		user-select: none;
 		-webkit-touch-callout: none;
@@ -224,7 +264,7 @@
 		overflow-wrap: anywhere;
 	}
 	.mark {
-		width: 28px;
+		width: var(--mark-w);
 		flex: none;
 		text-align: center;
 	}
@@ -232,8 +272,17 @@
 		display: block;
 		font-size: var(--fs-sm);
 		color: var(--mut);
-		margin-top: 6px;
 		line-height: 1.4;
+		/* one line here; the report has all of it */
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	/* under the question's text; the field's own padding and border reach out to the left */
+	.ans {
+		margin: -4px var(--sp-3) var(--sp-2) calc(var(--pt-pad-l, 20px) + var(--mark-w) + var(--sp-2) - 9px);
+		overflow-wrap: anywhere;
+		white-space: pre-wrap;
 	}
 	#points li.announced_for_later {
 		--stripe: var(--later);
@@ -244,6 +293,10 @@
 	#points li.explained {
 		--stripe: var(--done);
 		background: var(--done-bg);
+	}
+	/* done: steps back, so the open points stand out */
+	#points li.explained .ask {
+		color: var(--mut);
 	}
 	/* set by hand: dashed outline */
 	#points li.manual {
@@ -290,14 +343,9 @@
 	#editPoints .row {
 		margin-top: var(--sp-2);
 	}
-	@media (min-width: 640px) {
-		.pt {
-			font-size: 22px;
-		}
-	}
 	@media (min-width: 1024px) {
 		.pt {
-			font-size: 26px;
+			font-size: 18px;
 		}
 	}
 </style>

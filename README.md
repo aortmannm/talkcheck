@@ -58,7 +58,8 @@ over HTTP, so they can run on the same machine or on a separate GPU machine.
   listen to the recording, jump to a sentence.
 
 A point typically ticks 5–10 seconds after you finish it. You can also tick or
-untick a point yourself (tap it; hold for every state), add or change points
+untick a point yourself (tap it; hold for every state), type the answer to a
+question under it (✎, during the talk or later in the history), add or change points
 while you talk, see a timer against your planned length, and save point lists on the
 server (every device sees them), export or import them. The interface is in English or German.
 
@@ -282,7 +283,7 @@ Points and speech may be in different languages.
 talkcheck has no telemetry and makes no outside calls, except downloading the
 models, and the services you point it to.
 
-Sessions are stored in `data/sessions/` (JSON with transcript, points and summary,
+Sessions are stored in `data/sessions/` (JSON with transcript, points, typed answers and summary,
 plus a WAV of the recording if kept) and indexed in `data/talkcheck.db`. After each
 talk you choose: keep audio and text, text only, or delete everything. Each session
 can be deleted later on the history page. While recording, the browser keeps a copy

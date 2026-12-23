@@ -6,6 +6,7 @@
 	import { fmt, when } from "#lib/core/format.ts";
 	import { download } from "#lib/core/wav.ts";
 	import { errorText, t } from "#lib/i18n/index.ts";
+	import { answers } from "#lib/state/answers.svelte.ts";
 	import { history } from "#lib/state/history.svelte.ts";
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
@@ -67,7 +68,10 @@
 		{:else}
 			<p class="mut">{t.history.noAudio}</p>
 		{/if}
-		<div class="card"><PointsTable {report} /></div>
+		<div class="card">
+			<PointsTable {report} onanswer={(key, text) => report && answers.set(report, key, text)} />
+			{#if answers.error}<p class="mut" role="alert">{t.points.answerFailed({ why: answers.error })}</p>{/if}
+		</div>
 		{#key id}<SummaryBox sessionId={id} />{/key}
 		<div class="card">
 			<h2>{t.history.transcript}</h2>

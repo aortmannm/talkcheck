@@ -34,7 +34,10 @@ true), `mode`), then binary Int16 PCM at 16 kHz, then `{"type":"stop"}`. During 
 talk it may send `override` (a point set by hand; it sticks, the judge skips it; `status:
 null` hands it back; an untick, `not_addressed`, hands it back from scratch and the
 judge then sees only the speech after it for that point) and `points` (the whole list; points keep their key `bN`, new ones get
-a fresh key, an edited point starts over, also one set by hand, judged only on speech after the edit). Server
+a fresh key, an edited point starts over, also one set by hand, judged only on speech after the edit) and `answer`
+(what the speaker typed for a point so far, whole; the browser is the only writer, so the server
+does not reply, and the browser resends all of them after a reconnect; beginning one also sends
+an `override`). After the talk: `PUT /api/sessions/<id>/answers/<key>`. Server
 sends `session` (id), `ready` (at once; audio is welcome even before the
 models are loaded), `transcript`, `status`, `error`, `tick` (every 2 s, with
 samples received, `stt` state and backlog) and finally `done` with the report.

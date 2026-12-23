@@ -51,6 +51,9 @@ export const api = {
 	sessions: (q = "") => call<SessionList>(`/api/sessions?q=${encodeURIComponent(q)}`),
 	session: (id: string) => call<Report>(sid(id)),
 	audioUrl: (id: string) => `${sid(id)}/audio`,
+	// keepalive: also arrives when the page is being closed
+	answer: (id: string, key: string, text: string) =>
+		call<Report>(`${sid(id)}/answers/${encodeURIComponent(key)}`, { method: "PUT", keepalive: true }, { text }),
 	keep: (id: string, audio: boolean) => call<KeepResult>(`${sid(id)}/keep`, { method: "POST" }, { audio }),
 	remove: (id: string) => call<Ok>(sid(id), { method: "DELETE" }),
 	summary: (id: string) => call<SummaryStatus>(`${sid(id)}/summary`),

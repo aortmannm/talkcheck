@@ -1,6 +1,47 @@
 {
   "components": {
     "schemas": {
+      "Answer": {
+        "description": "The answer the speaker typed for a point so far, whole; empty removes it. The server does\nnot reply: the browser is the only one who writes answers. It ticks the point itself, with\nan `Override`, when an answer is begun.",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "text": {
+            "maxLength": 5000,
+            "title": "Text",
+            "type": "string"
+          },
+          "type": {
+            "const": "answer",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "key",
+          "text"
+        ],
+        "title": "Answer",
+        "type": "object"
+      },
+      "AnswerRequest": {
+        "properties": {
+          "text": {
+            "description": "the whole answer; empty removes it",
+            "maxLength": 5000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "AnswerRequest",
+        "type": "object"
+      },
       "ApiErrorBody": {
         "description": "What a REST route answers when it fails on purpose; the browser shows its own text for `code`.",
         "properties": {
@@ -433,6 +474,15 @@
       "Report": {
         "description": "A finished session: data/sessions/<id>.json, plus `has_audio`.",
         "properties": {
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "description": "typed by the speaker, by point key; only points with one",
+            "title": "Answers",
+            "type": "object"
+          },
           "audio_s": {
             "default": 0,
             "title": "Audio S",
@@ -567,6 +617,7 @@
           "language",
           "audio_s",
           "status",
+          "answers",
           "segments",
           "judge_runs",
           "reconnects",
@@ -985,6 +1036,16 @@
       "StartConfig": {
         "description": "First message of a new talk. Has no `type` field.",
         "properties": {
+          "answers": {
+            "additionalProperties": {
+              "maxLength": 5000,
+              "type": "string"
+            },
+            "default": {},
+            "description": "already typed (re-sent from the browser's copy): b0, b1, … in the order of `bullets`",
+            "title": "Answers",
+            "type": "object"
+          },
           "bullets": {
             "items": {
               "type": "string"
@@ -1637,6 +1698,68 @@
           }
         },
         "summary": "Get Session",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/answers/{key}": {
+      "put": {
+        "description": "An answer typed or changed after the talk.",
+        "operationId": "put_answer_api_sessions__sid__answers__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Answer",
         "tags": [
           "sessions"
         ]

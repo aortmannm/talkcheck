@@ -4,6 +4,7 @@ import type { PointEdit, StartConfig } from "#lib/api/types.gen.ts";
 import { captureMicrophone, feed } from "#lib/core/capture.ts";
 import type { StatusName } from "#lib/core/format.ts";
 import { initialView, Talk, type TalkView } from "#lib/core/talk.ts";
+import { answers } from "./answers.svelte.ts";
 
 class TalkController {
 	view = $state<TalkView | null>(null);
@@ -14,6 +15,7 @@ class TalkController {
 		const view = $state(initialView(cfg));
 		this.view = view;
 		const talk = new Talk(cfg, view, undefined, chunks);
+		talk.onLateAnswer = (key, text) => this.answer(key, text);
 		this.talk = talk;
 		return talk;
 	}
@@ -64,6 +66,16 @@ class TalkController {
 	/** The speaker ticks, unticks or sets a point by hand; `null` hands it back to the judge. */
 	override(key: string, status: StatusName | null) {
 		this.talk?.override(key, status);
+	}
+
+	/** The answer typed for a point, during the talk or after it. */
+	answer(key: string, text: string) {
+		const v = this.view;
+		if (!v?.report) return this.talk?.answer(key, text);
+		answers.set(v.report, key, text);
+		v.answers[key] = text;
+		const st = v.report.status[key];
+		if (st) v.status[key] = st;
 	}
 
 	/** Points added, changed or removed during the talk. */

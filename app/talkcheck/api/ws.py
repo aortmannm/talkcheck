@@ -84,6 +84,8 @@ async def ws_endpoint(ws: WebSocket):
                     s.stopped.set()
                     await s.done.wait()  # run() sends "done" on this connection
                     break
+                if isinstance(ctl, p.Answer) and not s.final:
+                    s.answer(ctl.key, ctl.text)
                 if isinstance(ctl, p.Override | p.SetPoints) and not s.final:
                     await s.control(ctl)
     except (WebSocketDisconnect, RuntimeError, ValueError):

@@ -19,6 +19,23 @@ def _new_status():
     return {"status": "not_addressed", "quote": "", "at": None, "lag": None, "manual": False}
 
 
+def answer_report(report: dict, key: str, text: str) -> bool:
+    """An answer typed or changed after the talk. Beginning one ticks the point, like during
+    the talk. Returns False if the report has no such point."""
+    status = report["status"].get(key)
+    if status is None:
+        return False
+    answers = report.setdefault("answers", {})
+    text = text.strip()
+    if text and not answers.get(key) and status["status"] != "explained":
+        status.update(status="explained", at=None, lag=None, manual=True)
+    if text:
+        answers[key] = text
+    else:
+        answers.pop(key, None)
+    return True
+
+
 class SessionState:
     def __init__(self, cfg: dict):
         # key -> text, in order. Keys stay with their point when the list is edited live.
@@ -31,6 +48,11 @@ class SessionState:
         self.committed = 0  # samples already transcribed
         self.segments: list[dict] = []  # start, end, text (seconds of audio)
         self.status = {k: _new_status() for k in self.points}
+        self.answers: dict[str, str] = {}  # key -> what the speaker typed
+        for k, text in (cfg.get("answers") or {}).items():  # from the browser's copy of a lost talk
+            if k in self.points and text.strip():
+                self.answers[k] = text
+                self.status[k].update(status="explained", manual=True)
         self.judged_upto = 0.0  # end of the newest segment the judge has seen
         # key -> audio time of a manual untick: the judge only uses speech after it for that point
         self.since: dict[str, float] = {}
@@ -71,6 +93,17 @@ class SessionState:
         cur.update(status=status, at=round(now, 1), lag=None, manual=True)
         return True
 
+    def answer(self, key, text):
+        """What the speaker typed for `key` so far; empty removes it. The answer stays when the
+        point is reworded and goes when it is removed. False for an unknown key."""
+        if key not in self.points:
+            return False
+        if text.strip():
+            self.answers[key] = text
+        else:
+            self.answers.pop(key, None)
+        return True
+
     def set_points(self, edits, now=0.0):
         """The whole list as the speaker now wants it: [(key or None, text)], in order. New
         points get a fresh key, points left out are removed. Empty texts are ignored. Returns
@@ -100,6 +133,7 @@ class SessionState:
             if k not in new:
                 del self.status[k]
                 self.since.pop(k, None)
+                self.answers.pop(k, None)
         self.points = new
         return True
 
@@ -221,6 +255,7 @@ class SessionState:
             "language": self.language,
             "audio_s": round(self.audio_s, 1),
             "status": {f"b{i}": self.status[k] for i, k in enumerate(self.points)},
+            "answers": {f"b{i}": self.answers[k].strip() for i, k in enumerate(self.points) if k in self.answers},
             "segments": self.segments,
             "judge_runs": self.judge_runs,
             "reconnects": self.reconnects,

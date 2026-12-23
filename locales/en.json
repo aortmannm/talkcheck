@@ -193,7 +193,10 @@
 		"result": "Result",
 		"at": " at {time}",
 		"lag": " (tick {s}s after the sentence)",
-		"byHand": " · set by hand"
+		"byHand": " · set by hand",
+		"answerTo": "Answer to: {point}",
+		"answerPlaceholder": "Type the answer",
+		"answerFailed": "⚠ The answer is not saved: {why}"
 	},
 	"summary": {
 		"title": "Summary",
@@ -259,7 +262,7 @@
 	},
 	"history": {
 		"title": "History",
-		"search": "Search transcripts, points and summaries",
+		"search": "Search transcripts, points, answers and summaries",
 		"noSearch": "Search is not available (SQLite without FTS5)",
 		"nothingFound": "Nothing found.",
 		"empty": "No sessions yet.",

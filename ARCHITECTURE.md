@@ -106,6 +106,7 @@ Rules:
 |---|---|
 | Tap a point to override it | `live/LivePoints.svelte` → `state/talk` → `Talk.override()` sends `Override`; the rule is `SessionState.override` (done) |
 | Edit points during a talk | `live/LivePoints.svelte` → `Talk.setPoints()` sends `SetPoints`; `SessionState.set_points` keeps keys stable (done) |
+| Answers typed per point | `AnswerField.svelte`; during a talk `Talk.answer()` sends `Answer` (`SessionState.answer`), afterwards `state/answers.svelte.ts` saves with `PUT /api/sessions/<id>/answers/<key>` (`answer_report`) (done) |
 | Timer | `live/Timer.svelte` reads `view.recorded_s` and `settings.targetMin`; levels in `core/lists.ts` (done) |
 | Point lists as files | `core/lists.ts` (parse/export, pure), `setup/SavedLists.svelte` (done) |
 | Saved point lists for every device | `api/lists.py` + `storage.SavedLists` (`data/lists.json`), `state/lists.svelte.ts`, `setup/SavedLists.svelte` (done) |
