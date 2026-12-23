@@ -23,6 +23,8 @@ no AI models itself; both services are reached over HTTP. See README.md for the 
 | `tools/judge_eval.py`, `tests/judge_cases/` | Text-only judge check against the real Ollama: short transcript windows with traps, small talk and real hits, a few seconds each; run it before and after any prompt change |
 | `tools/hourtest/` | 1-hour talk with 10 points on a known timeline (Piper, offline), run at 1x with load/RAM/GPU samples; `make_judge_cases.py` cuts eval cases from a run |
 | `tools/screenshots.py`, `docs/` | README screenshots from `tools/dev.py` (fake models, no real data) |
+| `tools/demo_gif.py` | `docs/demo.gif` for the README: an invented talk with the fake models, needs ffmpeg |
+| `.github/workflows/images.yml` | On every release: app and CPU Whisper images for amd64 + arm64 to ghcr.io (`compose.yaml` pulls them, `--build` builds the checkout) |
 | `tools/replay.py` | Stream a 16 kHz mono WAV into a running server, print ticks and delays |
 | `tools/make_test_talk.py` | Synthesise a test talk with Piper |
 | `examples/` | Sample German talk and its points |

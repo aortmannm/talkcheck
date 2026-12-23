@@ -20,7 +20,7 @@ uv run tools/dev.py --watch          # https://localhost:8444 with fake models, 
 
 ## Before a pull request
 
-- `tools/check.sh all` passes (lint, types, unit, server and browser tests, ~2 min;
+- `tools/check.sh all` passes (lint, types, unit, server and browser tests, ~5 min;
   no GPU needed). CI runs the same.
 - UI text goes into `locales/en.json` and every other `locales/*.json`, never inline;
   then `npm run gen:i18n` in `web/`.

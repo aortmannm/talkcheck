@@ -12,7 +12,60 @@ said a matching word.
 ✅  covered: you delivered the point, in whatever words or language
 ```
 
-Everything runs on your own hardware. No audio or text leaves your network.
+![Five talking points of an invented talk tick themselves while the transcript grows](docs/demo.gif)
+
+*Demo with an invented talk and fake models (`tools/demo_gif.py`), so the ticks come faster
+than in real use. How long real ticks take: [Speed](#speed).*
+
+It runs on your own hardware: Whisper for speech to text and a local language model in
+[Ollama](https://ollama.com). No audio or text leaves your network, unless you point it
+at a hosted speech service yourself.
+
+## Quick start
+
+You need `docker compose` ([which tool?](#step-1-install-a-container-tool)), git, and about
+16 GB of RAM (8 GB with a [smaller model](#which-model)). The first start downloads the
+released images; if that fails, it builds them.
+
+**Linux** (everything in containers):
+
+```sh
+git clone https://github.com/aortmannm/talkcheck.git
+cd talkcheck
+cp .env.example .env      # NVIDIA GPU: set COMPOSE_PROFILES=whisper,ollama-gpu in it
+docker compose up -d
+```
+
+**Mac and Windows:** install and start the [Ollama app](https://ollama.com/download), then do
+the same, but before the last command set these two lines in `.env`:
+
+```
+COMPOSE_PROFILES=whisper
+OLLAMA_URL=http://host.docker.internal:11434
+```
+
+Open <https://localhost:8443>, accept the [certificate warning](#the-certificate-warning) and
+allow the microphone. The first start downloads the models (about 6 GB); the light next to
+Start shows the progress. Then type your points, press Start and talk.
+
+Step by step: [Mac](#setup-on-a-mac-apple-silicon-or-intel) ·
+[Windows](#setup-on-windows-1011) · [Linux](#setup-on-linux). talkcheck has no login, so keep
+it on your own computer or a home network you trust ([Security](#security)).
+
+## Speed
+
+Seconds from the end of a sentence to its tick, measured with synthetic and test recordings
+on a 6-core desktop CPU:
+
+| Judge model runs on | |
+|---|---|
+| 8 GB NVIDIA card, `qwen3:8b` | 5-7 s with two points, 5-17 s with five to seven; more open points take longer |
+| CPU only, `qwen3:4b-instruct` | one check of up to five points took 12-72 s: in a one-minute talk every tick came after the end |
+
+So without a GPU, talkcheck can tell you afterwards what you missed, but it is too slow to
+follow live. On a Mac the Ollama app uses the Mac's GPU; that has not been measured yet.
+
+## Screenshots
 
 <p>
   <img src="docs/setup.png" alt="Start screen: talking points, status light, Start" width="230">
@@ -20,7 +73,7 @@ Everything runs on your own hardware. No audio or text leaves your network.
 </p>
 <img src="docs/history.png" alt="History: a talk with its checklist, quotes and summary" width="700">
 
-(Screenshots from `tools/screenshots.py` with the fake models of `tools/dev.py`.)
+(From `tools/screenshots.py`, also with fake models.)
 
 ## How it works
 
@@ -47,8 +100,9 @@ over HTTP, so they can run on the same machine or on a separate GPU machine.
   default). For every open point it quotes the best-matching words from the
   last 90 seconds and picks one of the four states above. Quotes that do not
   appear in the transcript are discarded, and a point never moves backwards.
-- **Page:** paste your points, press Start. Microphone works alongside Teams,
-  Zoom etc. You can also upload a recording to rehearse or test.
+- **Page:** paste your points, press Start. The microphone works alongside Teams,
+  Zoom etc. Only your microphone is recorded, not the call's audio, so with a headset
+  what the others say is missing. You can also play a recording to rehearse or test.
 - **Dropouts:** if WLAN or the server is gone for a moment, the browser keeps
   recording, reconnects and sends what the server missed; the checklist then
   catches up. If the server lost the session (restart), the recording is still
@@ -58,8 +112,7 @@ over HTTP, so they can run on the same machine or on a separate GPU machine.
   (parts of words, "exact phrases"), open a match right where it was said, listen to
   the recording, jump to a sentence.
 
-A point typically ticks 5–10 seconds after you finish it. You can also tick or
-untick a point yourself (tap it; hold for every state), type the answer to a
+You can also tick or untick a point yourself (tap it; hold for every state), type the answer to a
 question under it (✎, during the talk or later in the history), add or change points
 while you talk, see a timer against your planned length, and save point lists on the
 server (every device sees them), export or import them. The interface is in English or German.
@@ -77,15 +130,16 @@ You need:
 
 - a container tool, see [Step 1](#step-1-install-a-container-tool)
 - Ollama (Mac and Windows: the normal desktop app)
-- about 10 GB of free disk and 16 GB of RAM (8 GB works with a smaller model, see
-  [Which model?](#which-model))
+- free disk: about 10 GB, or 16 GB on Linux with Ollama in a container (its image alone
+  takes 7 GB)
+- 16 GB of RAM (8 GB with a smaller model, see [Which model?](#which-model))
 - a browser: Chrome, Edge or Firefox (Safari is not supported)
 
-A graphics card is optional. Without one everything works, with a few seconds more
-delay before a point ticks. Nothing you say leaves your computer.
+A graphics card is optional, but without one the ticks come too late to follow live, see
+[Speed](#speed).
 
-The Mac and Windows setups below are new and not yet tested on many machines;
-reports of what worked or did not are very welcome.
+The Mac and Windows setups below have **not been tested on a real Mac or Windows PC yet**,
+only the same configuration on Linux; reports of what worked or did not are very welcome.
 
 ## Step 1: Install a container tool
 
@@ -117,9 +171,9 @@ companies too:
 ## Setup on a Mac (Apple Silicon or Intel)
 
 1. Install a container tool ([step 1](#step-1-install-a-container-tool)) and start it.
-2. Install [Ollama](https://ollama.com/download) and start it, then in Terminal:
-   `ollama pull qwen3:8b`. (Ollama on the Mac itself uses the Mac's GPU, which Docker
-   on a Mac cannot.)
+2. Install [Ollama](https://ollama.com/download) and start it. (Ollama on the Mac itself
+   uses the Mac's GPU, which Docker on a Mac cannot.) talkcheck downloads the model into
+   it on the first start.
 3. Get talkcheck:
    ```sh
    git clone https://github.com/aortmannm/talkcheck.git
@@ -131,8 +185,8 @@ companies too:
    COMPOSE_PROFILES=whisper
    OLLAMA_URL=http://host.docker.internal:11434
    ```
-5. `docker compose up -d --build`. The first start builds the images and downloads
-   the speech model; this takes a few minutes.
+5. `docker compose up -d`. The first start downloads the images and the models; this
+   takes a few minutes.
 6. Open <https://localhost:8443>, accept the [certificate warning](#the-certificate-warning)
    once and allow the microphone.
 
@@ -141,8 +195,8 @@ companies too:
 1. Install a container tool ([step 1](#step-1-install-a-container-tool)) and start
    it. Both Rancher Desktop and Docker Desktop use WSL 2; if Windows asks for a
    restart to turn it on, restart.
-2. Install [Ollama for Windows](https://ollama.com/download) (it uses an NVIDIA or AMD
-   GPU by itself), then in PowerShell: `ollama pull qwen3:8b`
+2. Install [Ollama for Windows](https://ollama.com/download) and start it (it uses an
+   NVIDIA or AMD GPU by itself). talkcheck downloads the model into it on the first start.
 3. Install [Git for Windows](https://git-scm.com/download/win) (or download the
    repository as a ZIP and unpack it), then in PowerShell:
    ```powershell
@@ -152,7 +206,7 @@ companies too:
    ```
 4. Open `.env` in Notepad and set the same two lines as on the Mac:
    `COMPOSE_PROFILES=whisper` and `OLLAMA_URL=http://host.docker.internal:11434`.
-5. `docker compose up -d --build`
+5. `docker compose up -d`
 6. Open <https://localhost:8443>, accept the certificate warning once and allow the
    microphone.
 
@@ -165,7 +219,7 @@ cp .env.example .env
 ```
 
 Then set `COMPOSE_PROFILES` in `.env` to match your machine and run
-`docker compose up -d --build`:
+`docker compose up -d`:
 
 | Your machine | `.env` |
 |---|---|
@@ -188,10 +242,13 @@ certificate matches it.
 
 ```sh
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
-Your sessions in `data/` are kept.
+Your sessions in `data/` are kept. With the `whisper-gpu` profile, whose image is always built
+on your machine, or to run your own changes, use `docker compose up -d --build` instead of the
+last two lines. To stay on one version, set for example `TALKCHECK_VERSION=v0.6.1` in `.env`.
 
 ## The certificate warning
 
@@ -205,10 +262,14 @@ proxy, see [Certificates](#certificates).
 | Your computer | `JUDGE_MODEL` |
 |---|---|
 | 16 GB of RAM or more, or a GPU with 8 GB | `qwen3:8b` (default) |
-| 8 GB of RAM | `qwen3:4b`: faster, but takes points more literally and misses more |
+| 8 GB of RAM | `qwen3:4b-instruct`: smaller, but a 4B model takes points more literally and misses more |
 
-After changing it on Mac or Windows, run `ollama pull <model>` once (in Docker,
-talkcheck downloads it by itself).
+Do not use plain `qwen3:4b`: that name now stands for a model that always reasons first. In
+test runs on the CPU its summaries were not finished after several minutes and contained the
+reasoning.
+
+After a change run `docker compose up -d`. talkcheck downloads the new model by itself, also
+into the Ollama app on a Mac or Windows PC.
 
 ## Using models on another computer
 
@@ -285,7 +346,8 @@ talkcheck has no telemetry and makes no outside calls, except downloading the
 models, and the services you point it to.
 
 Sessions are stored in `data/sessions/` (JSON with name, transcript, points, typed answers and summary,
-plus a WAV of the recording if kept) and indexed in `data/talkcheck.db`. After each
+plus a WAV of the recording if kept) and indexed in `data/talkcheck.db`; saved point lists
+are in `data/lists.json`. After each
 talk you choose: keep audio and text, text only, or delete everything. Each session
 can be deleted later on the history page. While recording, the browser keeps a copy
 of the audio in its own storage until the server has the whole session.
@@ -327,8 +389,8 @@ WireGuard) or a reverse proxy with a login in front of it. See
   setups), let Ollama listen on more than 127.0.0.1: set the environment variable
   `OLLAMA_HOST=0.0.0.0` for it (Windows: in the system settings, then quit and restart
   the Ollama app) and allow it through the firewall for private networks only.
-- **Slow on first use:** the models load with the first talk; later talks are
-  faster.
+- **Slow on first use:** the judge model loads with the first talk and again after
+  30 minutes without one; talks in between start faster.
 
 ## Testing without speaking
 
@@ -348,7 +410,7 @@ uv sync                              # Python 3.13 and locked dependencies
 (cd web && npm ci)                   # the web app: Node 26, see .nvmrc
 git config core.hooksPath .githooks  # privacy guard, lint, types, unit tests before each commit
 uv run playwright install chromium-headless-shell   # add `--with-deps webkit` for the WebKit test
-tools/check.sh all                   # everything that runs without a GPU (~2 min)
+tools/check.sh all                   # everything that runs without a GPU (~5 min)
 ```
 
 To try the app without a GPU, `uv run tools/dev.py` starts it with fake models
@@ -392,7 +454,7 @@ delays.
 | `WHISPER_PORT` | `8001` | port of the bundled Whisper service for other machines |
 | `WHISPER_BIND` | `127.0.0.1` | `0.0.0.0` makes the Whisper port reachable from other machines |
 | `OLLAMA_URL` | `http://ollama:11434` | Ollama API |
-| `JUDGE_MODEL` | `qwen3:8b` | `qwen3:4b` is faster but more literal |
+| `JUDGE_MODEL` | `qwen3:8b` | see [Which model?](#which-model) |
 | `JUDGE_AUTO_PULL` | `1` | download the judge model at start if Ollama does not have it |
 | `WHISPER_MODEL` | `small` (`large-v3-turbo` with `whisper-gpu`) | any faster-whisper model; on the CPU `medium` and `large-v3-turbo` are too slow for live use (3-4 s per 5 s) |
 | `WHISPER_CPU_THREADS` | `4` | Whisper service on the CPU: threads (6 were no faster than 4) |
@@ -403,11 +465,13 @@ delays.
 | `VERIFY` | `0` | experimental second check before ✅ (too strict so far) |
 | `RESUME_GRACE_S` | `600` | how long a session waits for a dropped browser to come back |
 | `SUMMARY_CHUNK_CHARS` | `6000` | longer transcripts are summarised in parts first |
+| `TALKCHECK_VERSION` | `latest` | version of the released images, for example `v0.6.1` |
 | `PORT` | `8443` | |
+| `HOST_IP` | empty | IP of this computer, added to the self-signed certificate; set it before the first start |
 
 ## Status
 
-Early prototype. Works well in real calls with a handful of points; delay
+Early prototype. Works well in real calls with a handful of points and a GPU; delay
 grows with the number of open points. Ideas and pull requests welcome.
 
 ## Licence
