@@ -59,7 +59,8 @@ id: `error` with `code: unknown_session`; the browser then offers to evaluate
 its own copy as a new session with `mode: "upload"`.
 
 Storage: `data/sessions/<id>.json` (+ `.wav`) is the source of truth;
-`data/talkcheck.db` (SQLite + FTS5) is only an index, rebuilt on every start.
+`data/talkcheck.db` (SQLite) is only an index, rebuilt on every start; the search
+(`search.py`) is a plain substring search (300 one-hour talks: 14-275 ms), no FTS5.
 Saved point lists are global, in `data/lists.json` (`/api/lists`); the browser keeps none.
 During a talk the audio goes to `data/sessions/.<id>.pcm.part` (only when kept;
 leftovers are removed at start); RAM holds just the untranscribed tail, and the browser

@@ -17,7 +17,7 @@
 			{#if v}
 				<tr class={v.status} class:asked={onanswer}>
 					<td>{MARK[v.status]}</td>
-					<td>
+					<td data-find="point">
 						{bullet}
 						{#if answer && !onanswer}<div class="typed">{answer}</div>{/if}
 					</td>
@@ -31,7 +31,7 @@
 				{#if onanswer}
 					<!-- its own row: the field gets the whole width, also on a phone -->
 					<tr>
-						<td class="field" colspan="3"
+						<td class="field" colspan="3" data-find="answer"
 							><AnswerField point={bullet} value={answer} onchange={(text) => onanswer(`b${i}`, text)} /></td
 						>
 					</tr>

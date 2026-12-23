@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import FileResponse
 
 from .. import protocol as p
@@ -15,8 +15,8 @@ Svc = Annotated[Services, Depends(get_services)]
 
 
 @router.get("", response_model=p.SessionList)
-def list_sessions(svc: Svc, q: str = ""):
-    return {"sessions": svc.reports.list(q), "search": svc.reports.fts}
+def list_sessions(svc: Svc, q: Annotated[str, Query(max_length=200)] = ""):
+    return {"sessions": svc.reports.list(q)}
 
 
 @router.get("/{sid}", response_model=p.Report)

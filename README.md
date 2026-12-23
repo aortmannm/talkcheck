@@ -54,8 +54,9 @@ over HTTP, so they can run on the same machine or on a separate GPU machine.
   catches up. If the server lost the session (restart), the recording is still
   in the browser and can be evaluated afterwards or downloaded as WAV.
 - **History:** every session is kept with its transcript, the checklist result
-  and a summary written by the same local model. Search across all sessions,
-  listen to the recording, jump to a sentence.
+  and a summary written by the same local model. Search across all sessions
+  (parts of words, "exact phrases"), open a match right where it was said, listen to
+  the recording, jump to a sentence.
 
 A point typically ticks 5–10 seconds after you finish it. You can also tick or
 untick a point yourself (tap it; hold for every state), type the answer to a

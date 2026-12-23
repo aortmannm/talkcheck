@@ -48,8 +48,8 @@
 </script>
 
 {#if s}
-	<div class="card summary" id="summary" data-testid="summary">
-		{#if !ownHeadings}<h3>{t.summary.title}</h3>{/if}
+	<div class="card summary" id="summary" data-testid="summary" data-find={s.state === "done" ? "summary" : undefined}>
+		{#if !ownHeadings}<h3 data-nofind>{t.summary.title}</h3>{/if}
 		{#if running}
 			<p class="mut">⏳ {stepText(s.step, s.part, s.parts)}{s.partial ? t.summary.chars({ count: s.partial.length }) : ""}</p>
 			{#if s.partial}<div class="partial">{s.partial}</div>{/if}

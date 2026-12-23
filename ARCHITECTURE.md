@@ -15,7 +15,8 @@ talkcheck is one small web app plus two model services it reaches over HTTP.
 |---|---|---|
 | `config.py` | Every setting (`settings`, from the environment) and fixed constants | – |
 | `protocol.py` | **The contract**: every REST response and every WebSocket message as a Pydantic model | – |
-| `storage.py` | `Reports`: JSON + WAV per session (the truth), `SearchIndex` (SQLite FTS5, rebuilt on start); `SavedLists`: the saved point lists in `data/lists.json` | config |
+| `storage.py` | `Reports`: JSON + WAV per session (the truth), `SearchIndex` (SQLite, rebuilt on start); `SavedLists`: the saved point lists in `data/lists.json` | config, search |
+| `search.py` | How a query is read, what matches, the excerpts per session. **Pure**, no I/O | – |
 | `services/stt.py` | `SttClient`: transcription API, follows the service's `/status` | config |
 | `services/ollama.py` | `Ollama`: JSON-constrained chat, streaming, warm-up, model state, pulling a missing judge model at start | config |
 | `services/judge.py` | `Judge` interface, `OllamaJudge` (quote, then classify), pure helpers (`judge_candidates`, `quote_is_real`) | ollama |
@@ -107,6 +108,7 @@ Rules:
 | Tap a point to override it | `live/LivePoints.svelte` → `state/talk` → `Talk.override()` sends `Override`; the rule is `SessionState.override` (done) |
 | Edit points during a talk | `live/LivePoints.svelte` → `Talk.setPoints()` sends `SetPoints`; `SessionState.set_points` keeps keys stable (done) |
 | Answers typed per point | `AnswerField.svelte`; during a talk `Talk.answer()` sends `Answer` (`SessionState.answer`), afterwards `state/answers.svelte.ts` saves with `PUT /api/sessions/<id>/answers/<key>` (`answer_report`) (done) |
+| Search in the history | `search.py` finds and cuts excerpts; `core/search.ts` reads the query the same way and marks (`tests/search_cases.json` checks both), `core/find.ts` + `history/FindBar.svelte` highlight and step through an open session (done) |
 | Timer | `live/Timer.svelte` reads `view.recorded_s` and `settings.targetMin`; levels in `core/lists.ts` (done) |
 | Point lists as files | `core/lists.ts` (parse/export, pure), `setup/SavedLists.svelte` (done) |
 | Saved point lists for every device | `api/lists.py` + `storage.SavedLists` (`data/lists.json`), `state/lists.svelte.ts`, `setup/SavedLists.svelte` (done) |

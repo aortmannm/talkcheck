@@ -245,6 +245,14 @@ class ServerStatus(Model):
     talks_running: int
 
 
+class SearchHit(Model):
+    """An excerpt around a match; the browser marks the words itself."""
+
+    where: Literal["point", "answer", "transcript", "summary"]
+    text: str
+    at: float | None = Field(None, description="transcript: start of the segment, in seconds")
+
+
 class SessionRow(Model):
     id: str
     started: str = Field(description="UTC, YYYY-MM-DD_HH-MM-SS")
@@ -256,12 +264,12 @@ class SessionRow(Model):
     n_explained: int
     has_audio: bool
     summary_state: str
-    snippet: str | None = Field(None, description="search hit with matches in [brackets]")
+    hits: list[SearchHit] = Field([], description="with a query: the best excerpts")
+    more_hits: int = Field(0, description="matches beyond the excerpts")
 
 
 class SessionList(Model):
     sessions: list[SessionRow]
-    search: bool = Field(description="false if SQLite has no FTS5")
 
 
 class KeepRequest(Model):

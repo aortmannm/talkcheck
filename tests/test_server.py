@@ -372,8 +372,10 @@ def test_search_finds_transcript_words(ws_url, base):
     t.until("ready")
     t.send_pcm(speech(10))
     sid = t.stop()["report"]["id"]
-    hits = get(base, "/api/sessions?q=Kollegin").json()["sessions"]
-    assert sid in [h["id"] for h in hits] and "[" in hits[0]["snippet"]
+    [row] = [s for s in get(base, "/api/sessions?q=ollegin").json()["sessions"] if s["id"] == sid]
+    assert row["hits"][0]["where"] == "transcript" and row["hits"][0]["at"] >= 0
+    assert "Kollegin" in row["hits"][0]["text"]
+    assert get(base, "/api/sessions?q=" + "x" * 201).status_code == 422
 
 
 @pytest.mark.parametrize(
