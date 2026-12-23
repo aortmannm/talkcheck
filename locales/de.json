@@ -181,6 +181,8 @@
 		"timingJudge": "Spracherkennung: {stt} s für {chunk} s Audio · Rückstand {backlog} s · Prüfung: {judge} s",
 		"keepTitle": "Diesen Vortrag behalten?",
 		"keepText": "Die Aufnahme ({len}) und ihr Transkript liegen vorerst auf dem Server.",
+		"keepName": "Name (freiwillig)",
+		"keepNameExample": "z. B. Gespräch bei Muster AG",
 		"keepAll": "Audio und Text behalten",
 		"keepText_": "Nur Text",
 		"keepNone": "Verwerfen",
@@ -274,6 +276,9 @@
 	"history": {
 		"title": "Verlauf",
 		"search": "Alle Sitzungen durchsuchen",
+		"name": "Name dieser Sitzung",
+		"namePlaceholder": "Sitzung benennen",
+		"nameFailed": "⚠ Der Name ist nicht gespeichert: {why}",
 		"nothingFound": "Nichts gefunden. Alle Wörter müssen in derselben Sitzung vorkommen; ein Teil eines Worts genügt.",
 		"found": { "one": "{count} Sitzung", "other": "{count} Sitzungen" },
 		"moreMatches": { "one": "+{count} weiterer Treffer", "other": "+{count} weitere Treffer" },

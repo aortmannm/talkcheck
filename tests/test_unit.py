@@ -574,6 +574,10 @@ def test_search_finds_parts_of_words_in_every_text(tmp_path):
     assert len(found("k")) == 2  # one letter: still typing, the whole list
     [hit] = store.list("pilot")[0]["hits"]
     assert hit == {"where": "answer", "text": "Pilot", "at": None}
+    store.write(searchable("s3", ["Hallo"], name="Gespräch Muster AG"))
+    [row] = store.list("muster")  # the list marks the name in the title, no excerpt needed
+    assert (row["name"], row["hits"], row["more_hits"]) == ("Gespräch Muster AG", [], 0)
+    assert found("muster hallo") == ["s3"]
     store.delete("s1")
     assert found("personalkosten") == []
 

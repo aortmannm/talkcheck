@@ -58,6 +58,7 @@ def main():
         p.screenshot(path=OUT / "live.png")
         p.click("#stop")
         p.wait_for_selector("#keepDlg[open]", timeout=60000)
+        p.fill("#keepName", "Report project, kickoff")
         p.click('button[data-keep="text"]')
         sid = p.evaluate("talkcheck.rec.id")
         desk = b.new_context(viewport={"width": 1280, "height": 800}, color_scheme="light", locale="en-US")

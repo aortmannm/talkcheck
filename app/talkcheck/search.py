@@ -33,7 +33,8 @@ def terms(query: str) -> list[str]:
 
 def fields(r: dict) -> list[dict]:
     """The searchable texts of a report. `starts`: [offset in text, seconds] of each transcript segment."""
-    out = [{"where": "point", "text": b} for b in r.get("bullets", [])]
+    out = [{"where": "name", "text": r.get("name", "")}]
+    out += [{"where": "point", "text": b} for b in r.get("bullets", [])]
     out += [{"where": "answer", "text": a} for a in r.get("answers", {}).values()]
     pieces, starts, n = [], [], 0
     for s in r.get("segments", []):
@@ -79,6 +80,8 @@ def find(fields_: list[dict], words: list[str], limit: int = MAX_HITS) -> tuple[
     query is seen if possible, then those with most of the words, then the earliest."""
     groups, total = [], 0
     for f in fields_:
+        if f["where"] == "name":  # the list shows it whole, as the session's title
+            continue
         found = sorted((m.start(), w) for w in words for m in re.finditer(re.escape(w), f["folded"]))
         total += len(found)
         own: list[tuple[int, set, int]] = []

@@ -347,6 +347,7 @@ describe("Talk", () => {
 			language: "de",
 			audio_s: 5,
 			status: { b0: { status: "explained" as const, quote: "kostet", at: 3, lag: 1, manual: false } },
+			name: "",
 			answers: {},
 			segments: [{ start: 0, end: 2, text: "Hallo" }],
 			judge_runs: [],

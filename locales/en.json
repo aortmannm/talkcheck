@@ -170,6 +170,8 @@
 		"timingJudge": "speech-to-text: {stt}s for {chunk}s of audio · backlog {backlog}s · judge: {judge}s",
 		"keepTitle": "Keep this talk?",
 		"keepText": "The recording ({len}) and its transcript are stored on the server for now.",
+		"keepName": "Name (optional)",
+		"keepNameExample": "e.g. Interview at Example Ltd",
 		"keepAll": "Keep audio and text",
 		"keepText_": "Text only",
 		"keepNone": "Discard",
@@ -263,6 +265,9 @@
 	"history": {
 		"title": "History",
 		"search": "Search all sessions",
+		"name": "Name of this session",
+		"namePlaceholder": "Name this session",
+		"nameFailed": "⚠ The name is not saved: {why}",
 		"nothingFound": "Nothing found. All words must occur in the same session; part of a word is enough.",
 		"found": { "one": "{count} session", "other": "{count} sessions" },
 		"moreMatches": { "one": "+{count} more match", "other": "+{count} more matches" },

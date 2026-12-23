@@ -50,6 +50,10 @@
 	$effect(() => () => clearTimeout(typing));
 </script>
 
+{#snippet marked(text: string)}
+	{#each parts(text, words) as p, k (k)}{#if p.hit}<mark>{p.text}</mark>{:else}{p.text}{/if}{/each}
+{/snippet}
+
 <input
 	type="search"
 	id="q"
@@ -71,11 +75,11 @@
 			<div class="item" class:on={s.id === current}>
 				<a class="open" href={history.href(s.id)} onclick={() => clearTimeout(typing)}>
 					<div class="top">
-						<span>{when(s.started)} · {fmt(s.audio_s)}</span>
+						<span class="name">{#if s.name}{@render marked(s.name)}{:else}{when(s.started)} · {fmt(s.audio_s)}{/if}</span>
 						<span class="score">{s.n_explained}/{s.n_points} ✅</span>
 					</div>
 					<div class="meta">
-						{s.mode}{s.language ? ` · ${s.language}` : ""}{s.has_audio ? ` · ${t.history.audio}` : ""}{s.summary_state ===
+						{s.name ? `${when(s.started)} · ${fmt(s.audio_s)} · ` : ""}{s.mode}{s.language ? ` · ${s.language}` : ""}{s.has_audio ? ` · ${t.history.audio}` : ""}{s.summary_state ===
 						"done"
 							? ` · ${t.history.withSummary}`
 							: ""}
@@ -84,7 +88,7 @@
 				{#each s.hits ?? [] as h, i (i)}
 					<a class="hit" href={history.href(s.id, { where: h.where, at: h.at ?? null })} onclick={() => clearTimeout(typing)}>
 						<span class="where">{h.where === "transcript" ? fmt(h.at) : t.history.where[h.where]}</span>
-						{#each parts(h.text, words) as p, k (k)}{#if p.hit}<mark>{p.text}</mark>{:else}{p.text}{/if}{/each}
+						{@render marked(h.text)}
 					</a>
 				{/each}
 				{#if s.more_hits}<div class="more">{t.history.moreMatches({ count: s.more_hits })}</div>{/if}
@@ -151,6 +155,10 @@
 		justify-content: space-between;
 		gap: 10px;
 		font-weight: 600;
+	}
+	.name {
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	.score {
 		color: var(--done);

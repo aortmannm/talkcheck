@@ -43,6 +43,14 @@ async def keep_session(svc: Svc, sid: str, body: p.KeepRequest):  # on the loop:
     return {"ok": True, "has_audio": svc.reports.wav_path(sid).exists()}
 
 
+@router.put("/{sid}/name", response_model=p.Report)
+async def put_name(svc: Svc, sid: str, body: p.NameRequest):  # on the loop, like keep
+    r = report_or_404(svc, sid)
+    r["name"] = " ".join(body.name.split())
+    svc.reports.write(r)
+    return r
+
+
 @router.put("/{sid}/answers/{key}", response_model=p.Report)
 async def put_answer(svc: Svc, sid: str, key: str, body: p.AnswerRequest):  # on the loop, like keep
     """An answer typed or changed after the talk."""

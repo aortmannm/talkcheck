@@ -44,7 +44,7 @@ class SearchIndex:
             DROP TABLE IF EXISTS sessions;
             DROP TABLE IF EXISTS texts;
             CREATE TABLE sessions(id TEXT PRIMARY KEY, started TEXT, mode TEXT, language TEXT,
-                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT);
+                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT, name TEXT);
             CREATE TABLE texts(id TEXT PRIMARY KEY, folded TEXT, fields TEXT);""")
 
     def upsert(self, r):
@@ -59,11 +59,12 @@ class SearchIndex:
             sum(v["status"] == "explained" for v in st),
             int(r.get("has_audio", False)),
             r.get("summary_state", "none"),
+            r.get("name", ""),
         )
         fields = search.fields(r)
         texts = (r["id"], "\n".join(f["folded"] for f in fields), json.dumps(fields, ensure_ascii=False))
         with self.lock:
-            self.db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?,?,?,?,?)", row)
+            self.db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?,?,?,?,?,?)", row)
             self.db.execute("INSERT OR REPLACE INTO texts VALUES (?,?,?)", texts)
 
     def delete(self, sid):
@@ -133,6 +134,7 @@ class Reports:
         r.setdefault("started", sid[:19])
         r.setdefault("mode", sid[20:] or "mic")
         r.setdefault("answers", {})  # since 0.4.0
+        r.setdefault("name", "")  # since 0.5.0
         r.setdefault("summary", None)
         r.setdefault("summary_state", "none")
         r["has_audio"] = self.wav_path(sid).exists()

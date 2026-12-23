@@ -7,14 +7,27 @@
 - Better search in the history. It finds parts of words ("kosten" finds
   "Personalkosten"), "exact phrases" in quotes, and ignores case, accents and umlaut
   dots. Each session shows up to three excerpts with the time in the talk, or whether it
-  is a point, an answer or the summary. Click one to open the session right there: all
-  matches are highlighted, ↑ ↓ go through them, and the recording waits at that place.
-  The search stays in the address, so a reload and the back button keep it.
+  is a point, an answer or the summary; matches in its name are marked there. Click an
+  excerpt to open the session right there: all matches are highlighted, ↑ ↓ go through
+  them, and the recording waits at that place. The search stays in the address, so a
+  reload and the back button keep it.
 
 **Changed**
 
 - `GET /api/sessions?q=` returns `hits` and `more_hits` per session instead of `snippet`,
   and no `search` flag: the search no longer needs SQLite's FTS5.
+
+## 0.5.0 – 2026-12-23
+
+**Added**
+
+- Sessions can have a name: in the dialog after a talk or on the session's page in the
+  history. The list shows it, the search finds it.
+
+**Changed**
+
+- History: the answer to a point has a visible field across the whole table, so it is
+  plain that answers can be typed there afterwards.
 
 ## 0.4.0 – 2026-12-23
 
