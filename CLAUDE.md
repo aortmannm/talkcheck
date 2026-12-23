@@ -81,6 +81,11 @@ text only, or nothing.
 - **Public repository.** Never commit recordings, transcripts, `.env`, IPs,
   hostnames or anything personal. Machine-specific notes go in
   `CLAUDE.local.md` and `*.local.*` (git-ignored).
+- **Only the user's own microphone is recorded** (owner's decision 2026-12-23, privacy):
+  no tab, system or call audio, and keep echo cancellation on. In a video call the other
+  person's answers are therefore missing from the transcript; the user types them. Do not
+  suggest answers from the transcript: tried, the model passed off the user's own words as
+  the other person's.
 - **Measure, don't guess.** Every judge or STT change gets a replay of the
   example talk at real speed (`tools/replay.py ... 1`) before and after, and
   the result (ticks, delays, wrong calls) goes in the commit message.
