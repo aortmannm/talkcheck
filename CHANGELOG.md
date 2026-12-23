@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.1 – 2026-12-23
+
+**Added**
+
+- Prebuilt images on ghcr.io for every release: the app and the Whisper service on the CPU,
+  for amd64 and arm64. `docker compose up -d` downloads them, or builds them if that fails;
+  `docker compose up -d --build` builds your own checkout. `TALKCHECK_VERSION` picks a version.
+
+**Fixed**
+
+- Two talks in a row: if the first one's summary was not finished, it went on as soon as you
+  pressed Stop in the second and got ahead of that talk's last check. The check came late or
+  failed after two minutes, and points stayed open. Summaries now wait for the last check.
+
+**Changed**
+
+- README: a demo GIF (`tools/demo_gif.py`), a quick start at the top, measured speeds with and
+  without a GPU, and what has not been tested (real Mac and Windows PCs).
+- For computers with 8 GB of RAM the README and `.env.example` now recommend
+  `qwen3:4b-instruct`. The name `qwen3:4b` has moved to a model that always reasons first: its
+  summaries took many minutes on the CPU and contained the reasoning.
+
 ## 0.6.0 – 2026-12-23
 
 **Added**
