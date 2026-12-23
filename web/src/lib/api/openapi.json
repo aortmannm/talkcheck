@@ -267,6 +267,21 @@
         "title": "ListsImported",
         "type": "object"
       },
+      "NameRequest": {
+        "properties": {
+          "name": {
+            "description": "empty removes it",
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "NameRequest",
+        "type": "object"
+      },
       "Ok": {
         "properties": {
           "ok": {
@@ -542,6 +557,12 @@
             "title": "Mode",
             "type": "string"
           },
+          "name": {
+            "default": "",
+            "description": "given by the user after the talk; empty: none",
+            "title": "Name",
+            "type": "string"
+          },
           "reconnects": {
             "default": [],
             "items": {
@@ -612,6 +633,7 @@
         "required": [
           "id",
           "started",
+          "name",
           "mode",
           "bullets",
           "language",
@@ -973,6 +995,10 @@
             "title": "N Points",
             "type": "integer"
           },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
           "snippet": {
             "anyOf": [
               {
@@ -998,6 +1024,7 @@
         "required": [
           "id",
           "started",
+          "name",
           "mode",
           "language",
           "audio_s",
@@ -1851,6 +1878,58 @@
           }
         },
         "summary": "Keep Session",
+        "tags": [
+          "sessions"
+        ]
+      }
+    },
+    "/api/sessions/{sid}/name": {
+      "put": {
+        "operationId": "put_name_api_sessions__sid__name_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "sid",
+            "required": true,
+            "schema": {
+              "title": "Sid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Put Name",
         "tags": [
           "sessions"
         ]

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { api } from "#lib/api/client.ts";
 	import type { Report } from "#lib/api/types.gen.ts";
+	import NameField from "#lib/components/history/NameField.svelte";
 	import PointsTable from "#lib/components/PointsTable.svelte";
 	import SummaryBox from "#lib/components/SummaryBox.svelte";
 	import { fmt, when } from "#lib/core/format.ts";
@@ -54,14 +55,15 @@
 	}
 </script>
 
-<svelte:head><title>talkcheck · {when(report?.started)}</title></svelte:head>
+<svelte:head><title>talkcheck · {report?.name || when(report?.started)}</title></svelte:head>
 
 <div id="detail">
 	<div class="back"><a href="/history">{t.history.all}</a></div>
 	{#if error}
 		<h2 id="title">⚠ {error}</h2>
 	{:else if report}
-		<h2 id="title">{when(report.started)} · {fmt(report.audio_s)}</h2>
+		<NameField {report} />
+		<h2 id="title" class:named={report.name}>{when(report.started)} · {fmt(report.audio_s)}</h2>
 		{#if report.has_audio}
 			<audio id="player" bind:this={player} controls preload="metadata" src={api.audioUrl(id)}></audio>
 			<div class="row"><button type="button" id="delAudio" onclick={deleteAudio}>{t.history.deleteAudio}</button></div>
@@ -97,6 +99,12 @@
 	#title {
 		margin: 0 0 var(--sp-3);
 		line-height: var(--tap);
+	}
+	#title.named {
+		font-size: var(--fs-sm);
+		font-weight: 400;
+		line-height: 1.45;
+		color: var(--mut);
 	}
 	.back a {
 		display: inline-flex;

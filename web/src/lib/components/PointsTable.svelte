@@ -15,13 +15,11 @@
 			{@const v = report.status[`b${i}`]}
 			{@const answer = report.answers?.[`b${i}`] ?? ""}
 			{#if v}
-				<tr class={v.status}>
+				<tr class={v.status} class:asked={onanswer}>
 					<td>{MARK[v.status]}</td>
 					<td>
 						{bullet}
-						{#if onanswer}
-							<div class="field"><AnswerField point={bullet} value={answer} onchange={(text) => onanswer(`b${i}`, text)} /></div>
-						{:else if answer}<div class="typed">{answer}</div>{/if}
+						{#if answer && !onanswer}<div class="typed">{answer}</div>{/if}
 					</td>
 					<td>
 						{t.status[v.status]}{v.at != null ? t.points.at({ time: fmt(v.at) }) : ""}{v.lag != null ? t.points.lag({ s: v.lag }) : ""}{v.manual
@@ -30,6 +28,14 @@
 						{#if v.quote}<br /><i>{v.quote}</i>{/if}
 					</td>
 				</tr>
+				{#if onanswer}
+					<!-- its own row: the field gets the whole width, also on a phone -->
+					<tr>
+						<td class="field" colspan="3"
+							><AnswerField point={bullet} value={answer} onchange={(text) => onanswer(`b${i}`, text)} /></td
+						>
+					</tr>
+				{/if}
 			{/if}
 		{/each}
 	</tbody>
@@ -40,8 +46,12 @@
 	td {
 		overflow-wrap: anywhere;
 	}
+	.asked td {
+		border-bottom: 0;
+		padding-bottom: 2px;
+	}
 	.field {
-		margin: 2px 0 0 -9px; /* the text inside the field lines up with the point */
+		padding-top: 0;
 	}
 	.typed {
 		margin-top: var(--sp-1);

@@ -39,11 +39,12 @@ class SearchIndex:
         self.db.executescript("""
             DROP TABLE IF EXISTS sessions;
             CREATE TABLE sessions(id TEXT PRIMARY KEY, started TEXT, mode TEXT, language TEXT,
-                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT);""")
+                audio_s REAL, n_points INT, n_explained INT, has_audio INT, summary_state TEXT, name TEXT);""")
         try:
             self.db.executescript("""
                 DROP TABLE IF EXISTS sessions_fts;
-                CREATE VIRTUAL TABLE sessions_fts USING fts5(id UNINDEXED, bullets, answers, transcript, summary);""")
+                CREATE VIRTUAL TABLE sessions_fts
+                    USING fts5(id UNINDEXED, name, bullets, answers, transcript, summary);""")
             self.fts = True
         except sqlite3.OperationalError:
             self.fts = False
@@ -60,15 +61,17 @@ class SearchIndex:
             sum(v["status"] == "explained" for v in st),
             int(r.get("has_audio", False)),
             r.get("summary_state", "none"),
+            r.get("name", ""),
         )
         with self.lock:
-            self.db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?,?,?,?,?)", row)
+            self.db.execute("INSERT OR REPLACE INTO sessions VALUES (?,?,?,?,?,?,?,?,?,?)", row)
             if self.fts:
                 self.db.execute("DELETE FROM sessions_fts WHERE id=?", (r["id"],))
                 self.db.execute(
-                    "INSERT INTO sessions_fts VALUES (?,?,?,?,?)",
+                    "INSERT INTO sessions_fts VALUES (?,?,?,?,?,?)",
                     (
                         r["id"],
+                        r.get("name", ""),
                         "\n".join(r.get("bullets", [])),
                         "\n".join(r.get("answers", {}).values()),
                         transcript_text(r),
@@ -142,6 +145,7 @@ class Reports:
         r.setdefault("started", sid[:19])
         r.setdefault("mode", sid[20:] or "mic")
         r.setdefault("answers", {})  # since 0.4.0
+        r.setdefault("name", "")  # since 0.5.0
         r.setdefault("summary", None)
         r.setdefault("summary_state", "none")
         r["has_audio"] = self.wav_path(sid).exists()

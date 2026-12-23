@@ -158,6 +158,8 @@ export interface Messages {
 		timingJudge: (p: { stt: string | number; chunk: string | number; backlog: string | number; judge: string | number }) => string;
 		keepTitle: string;
 		keepText: (p: { len: string | number }) => string;
+		keepName: string;
+		keepNameExample: string;
 		keepAll: string;
 		keepText_: string;
 		keepNone: string;
@@ -248,6 +250,9 @@ export interface Messages {
 	history: {
 		title: string;
 		search: string;
+		name: string;
+		namePlaceholder: string;
+		nameFailed: (p: { why: string | number }) => string;
 		noSearch: string;
 		nothingFound: string;
 		empty: string;

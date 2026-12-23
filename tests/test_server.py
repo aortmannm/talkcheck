@@ -533,3 +533,22 @@ def test_answers_during_and_after_a_talk(ws_url, base):
     assert httpx.put(f"{url}/answers/b7", json={"text": "x"}).status_code == 404
     wait_for(lambda: get(base, f"/api/sessions/{r['id']}/summary").json()["state"] == "done")
     assert get(base, f"/api/sessions/{r['id']}").json()["answers"] == {"b1": "Sieben Leute"}  # the summary kept it
+
+
+def test_a_session_gets_a_name(ws_url, base):
+    t = Talk(ws_url, config([EARLY]))
+    t.until("ready")
+    t.send_pcm(speech(5))
+    sid = t.stop()["report"]["id"]
+    t.close()
+    url = f"{base}/api/sessions/{sid}"
+    assert (
+        httpx.put(f"{url}/name", json={"name": "  Gespräch \n Zebrafink AG "}).json()["name"] == "Gespräch Zebrafink AG"
+    )
+    [row] = get(base, "/api/sessions?q=Zebrafink").json()["sessions"]
+    assert (row["id"], row["name"]) == (sid, "Gespräch Zebrafink AG")
+    wait_for(lambda: get(base, f"/api/sessions/{sid}/summary").json()["state"] == "done")
+    assert get(base, f"/api/sessions/{sid}").json()["name"] == "Gespräch Zebrafink AG"  # the summary kept it
+    assert httpx.put(f"{url}/name", json={"name": "x" * 101}).status_code == 422
+    assert httpx.put(f"{url}/name", json={"name": ""}).json()["name"] == ""
+    assert httpx.put(f"{base}/api/sessions/nope/name", json={"name": "x"}).status_code == 404

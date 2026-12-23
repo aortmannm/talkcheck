@@ -23,6 +23,12 @@ No open bugs.
       never starts an AudioContext (no audio device), so the capture context is created
       inside the Start click. Safari is not a goal (owner's decision 2026-12-03); the
       WebKit test stays as a smoke test.
+- [ ] **The other side of a video call** – the microphone hears only the user when the
+      other person is in a headset (and echo cancellation removes them from speakers):
+      a 90 min interview had digital silence where the answers were. Suggesting answers
+      from the transcript needs that audio first; tried without it, the model filled
+      several with the user's own words. Idea: also capture the call's
+      tab or system audio (`getDisplayMedia`, desktop Chrome/Edge only).
 - [ ] **PWA: installable app** (manifest, icons, app-shell service worker) – needs a
       trusted certificate first (own domain + Let's Encrypt DNS challenge, or a
       local CA); with the self-signed one Android will not install it and iOS
