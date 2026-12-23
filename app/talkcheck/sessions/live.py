@@ -283,8 +283,10 @@ class LiveSessions(dict[str, LiveSession]):
     def talk_running(self) -> bool:
         """A talk someone is watching: summaries wait for it. One whose browser left (a
         reload, a closed tab) waits up to `resume_grace_s` for a resume that may never come;
-        it must not hold every summary that long. If it resumes, the summary yields again."""
-        return any(not s.final and s.ws is not None for s in self.values())
+        it must not hold every summary that long. If it resumes, the summary yields again.
+        After Stop a talk still counts until its last check is done: Ollama answers one request
+        at a time, and an earlier talk's summary would get in before that check."""
+        return any(not s.done.is_set() and (s.final or s.ws is not None) for s in self.values())
 
     def talks_running(self) -> int:
         return sum(not s.final for s in self.values())

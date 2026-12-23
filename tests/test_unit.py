@@ -3,6 +3,7 @@
 import asyncio
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -474,6 +475,26 @@ def test_a_crashing_loop_leaves_no_task_and_no_session_behind(tmp_path):
         assert s.id not in live and s.done.is_set()
         assert asyncio.all_tasks() <= before  # keepalive, warm-up, judge loop: all gone
         assert not (tmp_path / "s.pcm.part").exists()
+
+    asyncio.run(main())
+
+
+@pytest.mark.parametrize(
+    "stopped,browser,done,runs",
+    [
+        (False, True, False, True),
+        (False, False, False, False),  # the browser left: it may never come back
+        (True, True, False, True),  # after Stop: the last check still needs Ollama
+        (True, False, False, True),
+        (True, True, True, False),  # saved: its own summary may start
+    ],
+)
+def test_summaries_wait_for_a_talk_until_its_last_check_is_done(stopped, browser, done, runs):
+    async def main():
+        s = SimpleNamespace(final=stopped, ws=object() if browser else None, done=asyncio.Event())
+        if done:
+            s.done.set()
+        assert LiveSessions({"a": s}).talk_running() is runs
 
     asyncio.run(main())
 
