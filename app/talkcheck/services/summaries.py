@@ -24,8 +24,19 @@ def summary_prompt(r, material, from_notes):
         "mentioned": "only mentioned",
         "explained": "covered",
     }
-    points = "\n".join(
-        f"- {b} (automatic check: {label[r['status'][f'b{i}']['status']]})" for i, b in enumerate(r.get("bullets", []))
+    answers = r.get("answers") or {}
+
+    def line(i, bullet):
+        typed = " ".join(answers.get(f"b{i}", "").split())
+        noted = f"\n  Answer typed by the speaker: {typed}" if typed else ""
+        return f"- {bullet} (automatic check: {label[r['status'][f'b{i}']['status']]}){noted}"
+
+    points = "\n".join(line(i, b) for i, b in enumerate(r.get("bullets", [])))
+    use_answers = (
+        "Some points have an answer the speaker typed by hand: it is reliable, also where the text below "
+        "differs or does not have it. Such a point is covered; give its answer in its line.\n"
+        if answers
+        else ""
     )
     what = (
         "notes taken while listening to a talk"
@@ -39,6 +50,7 @@ def summary_prompt(r, material, from_notes):
         "## Talking points\nExactly one line per listed point, in the given order, and no other points: "
         "covered well, only touched, or missing, with a short reason.\n"
         "## Suggestions\nUp to 3 concrete suggestions for the next time.\n"
+        f"{use_answers}"
         "Only use what is in the text; do not invent content.\n\n"
         f"Talking points:\n{points}\n\n{'Notes' if from_notes else 'Transcript'}:\n{material}"
     )
@@ -125,6 +137,7 @@ class Summaries:
             else:
                 material = parts[0]
             info.update(stage=i18n.text("summary.step.writing"), step="writing", part=None, parts=None)
+            r = self.reports.load(sid) or r  # answers may have been typed since
             text = await self._yielding(summary_prompt(r, material, len(parts) > 1), info)
             self._set(sid, "done", text)
         except asyncio.CancelledError:

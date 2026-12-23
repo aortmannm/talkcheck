@@ -204,7 +204,10 @@
 		"result": "Ergebnis",
 		"at": " bei {time}",
 		"lag": " (Haken {s} s nach dem Satz)",
-		"byHand": " · von Hand gesetzt"
+		"byHand": " · von Hand gesetzt",
+		"answerTo": "Antwort auf: {point}",
+		"answerPlaceholder": "Antwort eintippen",
+		"answerFailed": "⚠ Die Antwort ist nicht gespeichert: {why}"
 	},
 	"summary": {
 		"title": "Zusammenfassung",
@@ -270,7 +273,7 @@
 	},
 	"history": {
 		"title": "Verlauf",
-		"search": "Transkripte, Punkte und Zusammenfassungen durchsuchen",
+		"search": "Transkripte, Punkte, Antworten und Zusammenfassungen durchsuchen",
 		"noSearch": "Suche nicht verfügbar (SQLite ohne FTS5)",
 		"nothingFound": "Nichts gefunden.",
 		"empty": "Noch keine Sitzungen.",

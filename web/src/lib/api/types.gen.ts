@@ -9,6 +9,29 @@
 export type ServerMessage = SessionMsg | Ready | Resumed | Transcript | StatusMsg | Tick | ErrorMsg | Done;
 
 /**
+ * The answer the speaker typed for a point so far, whole; empty removes it. The server does
+ * not reply: the browser is the only one who writes answers. It ticks the point itself, with
+ * an `Override`, when an answer is begun.
+ *
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "Answer".
+ */
+export interface Answer {
+	key: string;
+	text: string;
+	type: "answer";
+}
+/**
+ * This interface was referenced by `Api`'s JSON-Schema
+ * via the `definition` "AnswerRequest".
+ */
+export interface AnswerRequest {
+	/**
+	 * the whole answer; empty removes it
+	 */
+	text: string;
+}
+/**
  * What a REST route answers when it fails on purpose; the browser shows its own text for `code`.
  *
  * This interface was referenced by `Api`'s JSON-Schema
@@ -38,6 +61,12 @@ export interface Done {
  * via the `definition` "Report".
  */
 export interface Report {
+	/**
+	 * typed by the speaker, by point key; only points with one
+	 */
+	answers: {
+		[k: string]: string | undefined;
+	};
 	audio_s: number;
 	bullets: string[];
 	has_audio: boolean;
@@ -431,6 +460,12 @@ export interface SetPoints {
  * via the `definition` "StartConfig".
  */
 export interface StartConfig {
+	/**
+	 * already typed (re-sent from the browser's copy): b0, b1, … in the order of `bullets`
+	 */
+	answers?: {
+		[k: string]: string | undefined;
+	};
 	bullets: string[];
 	keep_audio?: boolean;
 	/**

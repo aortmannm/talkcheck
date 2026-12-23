@@ -511,3 +511,25 @@ def test_saved_lists_api(base):
     assert httpx.delete(f"{url}/{a['id']}").json() == {"ok": True}
     assert httpx.delete(f"{url}/{a['id']}").json()["code"] == "list_not_found"
     assert [x["name"] for x in get(base, "/api/lists").json()["lists"]] == ["B (2)", "B"]
+
+
+def test_answers_during_and_after_a_talk(ws_url, base):
+    t = Talk(ws_url, config([EARLY, NEVER]))
+    t.until("ready")
+    t.ws.send(json.dumps({"type": "answer", "key": "b1", "text": "Sechs"}))
+    t.ws.send(json.dumps({"type": "answer", "key": "b1", "text": "Sechs Leute, Quokkateam"}))
+    t.ws.send(json.dumps({"type": "answer", "key": "b1", "text": "x" * 5001}))
+    assert t.until("error")["code"] == "invalid_message"
+    t.send_pcm(speech(5))
+    r = t.stop()["report"]
+    t.close()
+    assert r["answers"] == {"b1": "Sechs Leute, Quokkateam"}
+    url = f"{base}/api/sessions/{r['id']}"
+    assert [s["id"] for s in get(base, "/api/sessions?q=Quokkateam").json()["sessions"]] == [r["id"]]
+    assert httpx.put(f"{url}/answers/b1", json={"text": ""}).json()["answers"] == {}
+    changed = httpx.put(f"{url}/answers/b1", json={"text": "Sieben Leute"}).json()  # a new answer ticks
+    assert changed["answers"] == {"b1": "Sieben Leute"} and changed["status"]["b1"]["status"] == "explained"
+    assert get(base, f"/api/sessions/{r['id']}").json()["answers"] == {"b1": "Sieben Leute"}
+    assert httpx.put(f"{url}/answers/b7", json={"text": "x"}).status_code == 404
+    wait_for(lambda: get(base, f"/api/sessions/{r['id']}/summary").json()["state"] == "done")
+    assert get(base, f"/api/sessions/{r['id']}").json()["answers"] == {"b1": "Sieben Leute"}  # the summary kept it

@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+**Added**
+
+- Type the answer to a point: ✎ opens a field under it, during the talk and
+  afterwards on the same page or in the history. Meant for interviews, where the
+  answer comes from the other person. Beginning an answer ticks the point. Answers
+  are saved while you type and survive a dropped connection; the search finds them,
+  the JSON download contains them and the summary uses them ("Write again" after a
+  later change).
+
+**Changed**
+
+- The points during a talk are smaller (17-18 px instead of 20-26 px) and closer
+  together, the quote takes one line, and covered points are dimmed, so more of the
+  list fits on the screen and the open points stand out.
+
 ## 0.3.0 – 2026-12-14
 
 **Added**

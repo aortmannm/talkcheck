@@ -51,6 +51,9 @@ def main():
         p.click("#start")
         # the fake Whisper hands out examples/talk.txt; wait until the first points are ticked
         p.wait_for_function("document.querySelectorAll('#points li.explained').length >= 3", timeout=120000)
+        p.click("#b4 .note")
+        p.keyboard.type("Pilot in January, Anna decides")
+        p.keyboard.press("Escape")
         time.sleep(1)
         p.screenshot(path=OUT / "live.png")
         p.click("#stop")

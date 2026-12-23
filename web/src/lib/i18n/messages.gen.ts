@@ -182,6 +182,9 @@ export interface Messages {
 		at: (p: { time: string | number }) => string;
 		lag: (p: { s: string | number }) => string;
 		byHand: string;
+		answerTo: (p: { point: string | number }) => string;
+		answerPlaceholder: string;
+		answerFailed: (p: { why: string | number }) => string;
 	};
 	summary: {
 		title: string;

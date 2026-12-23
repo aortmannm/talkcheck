@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { ServerMessage, StartConfig } from "#lib/api/types.gen.ts";
+import type { Report, ServerMessage, StartConfig } from "#lib/api/types.gen.ts";
 import type { AudioStore } from "./audio-store.ts";
-import { freshStatus, Talk, type TalkDeps } from "./talk.ts";
+import { freshStatus, initialView, Talk, type TalkDeps } from "./talk.ts";
 
 /** A WebSocket we drive by hand: what the page sent, and server messages on demand. */
 class FakeSocket {
@@ -347,6 +347,7 @@ describe("Talk", () => {
 			language: "de",
 			audio_s: 5,
 			status: { b0: { status: "explained" as const, quote: "kostet", at: 3, lag: 1, manual: false } },
+			answers: {},
 			segments: [{ start: 0, end: 2, text: "Hallo" }],
 			judge_runs: [],
 			reconnects: [],
@@ -540,5 +541,66 @@ describe("Talk", () => {
 		expect(talk.view.points.map((p) => p.key)).toEqual(["b0", "b1", "b2"]);
 		talk.setPoints([]);
 		expect(talk.view.points).toHaveLength(3); // an empty list is never sent
+	});
+});
+
+describe("typed answers", () => {
+	const typing = async () => {
+		const talk = new Talk({ ...cfg }, undefined, deps);
+		talks.push(talk);
+		const p = talk.start();
+		const ws = FakeSocket.all[0] as FakeSocket;
+		ws.open();
+		ws.server({ type: "session", session_id: "s1" });
+		ws.server(ready());
+		await p;
+		return { talk, ws };
+	};
+	const report = (answers: Record<string, string>) =>
+		({ id: "s1", bullets: cfg.bullets, answers, status: {}, segments: [], audio_s: 9 }) as unknown as Report;
+
+	it("tick the point when begun, not again after an untick", async () => {
+		const { talk, ws } = await typing();
+		talk.answer("b1", "S");
+		expect(talk.view.status.b1).toMatchObject({ status: "explained", manual: true });
+		talk.override("b1", "not_addressed");
+		talk.answer("b1", "Se");
+		expect(talk.view.status.b1?.status).toBe("not_addressed");
+		expect(ws.texts.slice(1)).toEqual([
+			{ type: "override", key: "b1", status: "explained" },
+			{ type: "answer", key: "b1", text: "S" },
+			{ type: "override", key: "b1", status: "not_addressed" },
+			{ type: "answer", key: "b1", text: "Se" },
+		]);
+		expect(talk.cfg.answers).toEqual({ b1: "Se" }); // for evaluating the browser's copy
+	});
+
+	it("are all sent again after a reconnect", async () => {
+		const { talk, ws } = await typing();
+		talk.answer("b0", "one");
+		ws.drop();
+		talk.answer("b0", "one two");
+		await vi.advanceTimersByTimeAsync(1100);
+		const ws2 = FakeSocket.all[1] as FakeSocket;
+		ws2.open();
+		ws2.server({ type: "resumed", session_id: "s1", received: 0, ready: true });
+		expect(ws2.texts.filter((m) => m.type === "answer")).toEqual([{ type: "answer", key: "b0", text: "one two" }]);
+	});
+
+	it("typed while the talk finishes are handed over once it is saved", async () => {
+		const { talk, ws } = await typing();
+		const late = vi.fn();
+		talk.onLateAnswer = late;
+		talk.answer("b0", "kept");
+		talk.stop();
+		talk.answer("b1", "typed late");
+		ws.server({ type: "done", report: report({ b0: "kept" }) });
+		expect(late.mock.calls).toEqual([["b1", "typed late"]]);
+	});
+
+	it("from the browser's copy are shown, with their points ticked", () => {
+		const v = initialView({ ...cfg, answers: { b1: "yes" } });
+		expect(v.answers).toEqual({ b1: "yes" });
+		expect([v.status.b0?.status, v.status.b1?.status]).toEqual(["not_addressed", "explained"]);
 	});
 });

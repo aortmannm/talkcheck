@@ -4,6 +4,7 @@
 // Protocol: app/talkcheck/protocol.py, types in #lib/api/types.gen.
 
 import type {
+	Answer,
 	ErrorMsg,
 	Override,
 	Point,
@@ -44,6 +45,8 @@ export interface TalkView {
 	ready: boolean;
 	line: Line;
 	status: Record<string, PointStatus>;
+	/** What the speaker typed, by point key. Only this page writes answers: the server never overrides them. */
+	answers: Record<string, string>;
 	segments: Segment[];
 	timing: { stt_s: number; chunk_s: number; backlog_s: number; judge_s: number | null } | null;
 	stt: { state: string; message: string; backlog_s: number };
@@ -65,6 +68,10 @@ export const freshStatus = (): PointStatus => ({
 /** A tap on a point: unticked ↔ ticked, set by hand. */
 export const tapped = (s: StatusName): StatusName => (s === "explained" ? "not_addressed" : "explained");
 
+/** An answer typed into an empty field ticks its point: the question was clearly asked. */
+export const beginsAnswer = (before: string | undefined, after: string, status: StatusName): boolean =>
+	!before?.trim() && !!after.trim() && status !== "explained";
+
 /** The server sends only its newest segments (a few); the view keeps the whole talk. Incoming
  *  segments replace what the view has from their first start on, so a corrected one is not doubled. */
 export function mergeSegments(have: Segment[], incoming: Segment[]): Segment[] {
@@ -76,7 +83,12 @@ export function mergeSegments(have: Segment[], incoming: Segment[]): Segment[] {
 export function initialView(cfg: StartConfig): TalkView {
 	const status: Record<string, PointStatus> = {};
 	const points = cfg.bullets.map((text, i) => ({ key: `b${i}`, text }));
-	for (const p of points) status[p.key] = freshStatus();
+	const answers: Record<string, string> = {};
+	for (const p of points) {
+		const text = cfg.answers?.[p.key]; // re-sent from the browser's copy
+		status[p.key] = text ? { ...freshStatus(), status: "explained", manual: true } : freshStatus();
+		if (text) answers[p.key] = text;
+	}
 	return {
 		phase: "connecting",
 		mode: cfg.mode ?? "mic",
@@ -85,6 +97,7 @@ export function initialView(cfg: StartConfig): TalkView {
 		ready: false,
 		line: { kind: "connecting" },
 		status,
+		answers,
 		segments: [],
 		timing: null,
 		stt: { state: "ready", message: "", backlog_s: 0 },
@@ -144,11 +157,13 @@ export class Talk {
 	private retryTimer: ReturnType<typeof setTimeout> | undefined;
 	private ws: WebSocket | null = null;
 	/** The speaker's own changes, waiting for a connection (sent after `ready`/`resumed`). */
-	private control: (Override | SetPoints)[] = [];
+	private control: (Override | SetPoints | Answer)[] = [];
 	private resolveReady: (() => void) | null = null;
 	private watchdog: ReturnType<typeof setInterval> | undefined;
 	/** Called when the microphone or file feed has to stop (done, lost, unreachable). */
 	onStopCapture: () => void = () => {};
+	/** Called after `done` for an answer (by its key in the report) the saved report does not have yet. */
+	onLateAnswer: (key: string, text: string) => void = () => {};
 
 	constructor(
 		readonly cfg: StartConfig,
@@ -253,13 +268,35 @@ export class Talk {
 		v.status = status;
 		// an evaluation of the browser's copy after a lost session uses the current list
 		this.cfg.bullets = clean.map((p) => p.text);
-		this.deps.store.putRec({ key: this.key, cfg: this.cfg, at: new Date().toISOString(), id: this.id });
+		this.remember();
 		// replaces an earlier, unsent list
 		this.control = this.control.filter((m) => m.type !== "points");
 		this.queue({ type: "points", points: clean });
 	}
 
-	private queue(m: Override | SetPoints): void {
+	/** The speaker types an answer: `text` is all of it so far. Sent at every change, so nothing
+	 * typed is lost; what is typed while the talk finishes is saved after `done`. */
+	answer(key: string, text: string): void {
+		const v = this.view;
+		const cur = v.status[key];
+		if (!cur || v.phase === "done") return;
+		if (beginsAnswer(v.answers[key], text, cur.status)) this.override(key, "explained");
+		v.answers[key] = text;
+		this.remember();
+		if (this.finished || this.stopping) return;
+		this.control = this.control.filter((m) => m.type !== "answer" || m.key !== key);
+		this.queue({ type: "answer", key, text });
+	}
+
+	/** Keep points and answers in IndexedDB, for evaluating the browser's copy later. */
+	private remember(): void {
+		const { points, answers } = this.view;
+		const typed = points.flatMap((p, i) => (answers[p.key]?.trim() ? [[`b${i}`, answers[p.key]]] : []));
+		if (typed.length || this.cfg.answers) this.cfg.answers = Object.fromEntries(typed);
+		this.deps.store.putRec({ key: this.key, cfg: this.cfg, at: new Date().toISOString(), id: this.id });
+	}
+
+	private queue(m: Override | SetPoints | Answer): void {
 		this.control.push(m);
 		this.sendControl();
 	}
@@ -448,6 +485,9 @@ export class Talk {
 				this.ack(m.received);
 				this.stopSent = false;
 				this.online(m.ready);
+				// what went into the dying socket may be lost: every answer again (the server keeps the last)
+				this.control = this.control.filter((c) => c.type !== "answer");
+				for (const [key, text] of Object.entries(v.answers)) this.control.push({ type: "answer", key, text });
 				this.sendControl();
 				this.flush();
 				break;
@@ -518,9 +558,16 @@ export class Talk {
 			this.view.line = { kind: "nothing_recorded" };
 			return;
 		}
+		const typed = this.view.points.map((p) => ({ text: p.text, answer: this.view.answers[p.key]?.trim() ?? "" }));
 		this.view.points = report.bullets.map((text, i) => ({ key: `b${i}`, text }));
 		this.view.status = report.status as Record<string, PointStatus>;
+		this.view.answers = { ...report.answers } as Record<string, string>;
 		this.view.segments = report.segments;
 		this.view.line = { kind: "done", audio_s: report.audio_s };
+		report.bullets.forEach((text, i) => {
+			const mine = typed[i];
+			if (mine?.text === text && mine.answer !== (report.answers[`b${i}`] ?? ""))
+				this.onLateAnswer(`b${i}`, mine.answer);
+		});
 	}
 }

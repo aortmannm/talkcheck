@@ -10,6 +10,7 @@
 	import type { TalkView } from "#lib/core/talk.ts";
 	import { download, wavBlob } from "#lib/core/wav.ts";
 	import { lineText, offlineText, sttText, t, timingText } from "#lib/i18n/index.ts";
+	import { answers } from "#lib/state/answers.svelte.ts";
 	import { settings } from "#lib/state/settings.svelte.ts";
 	import { talk } from "#lib/state/talk.svelte.ts";
 	import LivePoints from "./LivePoints.svelte";
@@ -107,7 +108,11 @@
 
 	<div class="cols">
 		<div class="main">
-			<LivePoints {view} />
+			<LivePoints
+				{view}
+				answerable={!discarded && view.phase !== "unreachable" && !(view.phase === "done" && !view.report)}
+			/>
+			{#if answers.error && view.report}<p class="mut" role="alert">{t.points.answerFailed({ why: answers.error })}</p>{/if}
 			<div class="legend">
 				{#each Object.entries(t.legend) as [k, label] (k)}
 					<span>{MARK[k as keyof typeof MARK]} {label}</span>

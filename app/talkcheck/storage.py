@@ -43,7 +43,7 @@ class SearchIndex:
         try:
             self.db.executescript("""
                 DROP TABLE IF EXISTS sessions_fts;
-                CREATE VIRTUAL TABLE sessions_fts USING fts5(id UNINDEXED, bullets, transcript, summary);""")
+                CREATE VIRTUAL TABLE sessions_fts USING fts5(id UNINDEXED, bullets, answers, transcript, summary);""")
             self.fts = True
         except sqlite3.OperationalError:
             self.fts = False
@@ -66,8 +66,14 @@ class SearchIndex:
             if self.fts:
                 self.db.execute("DELETE FROM sessions_fts WHERE id=?", (r["id"],))
                 self.db.execute(
-                    "INSERT INTO sessions_fts VALUES (?,?,?,?)",
-                    (r["id"], "\n".join(r.get("bullets", [])), transcript_text(r), r.get("summary") or ""),
+                    "INSERT INTO sessions_fts VALUES (?,?,?,?,?)",
+                    (
+                        r["id"],
+                        "\n".join(r.get("bullets", [])),
+                        "\n".join(r.get("answers", {}).values()),
+                        transcript_text(r),
+                        r.get("summary") or "",
+                    ),
                 )
 
     def delete(self, sid):
@@ -135,6 +141,7 @@ class Reports:
         r.setdefault("id", sid)
         r.setdefault("started", sid[:19])
         r.setdefault("mode", sid[20:] or "mic")
+        r.setdefault("answers", {})  # since 0.4.0
         r.setdefault("summary", None)
         r.setdefault("summary_state", "none")
         r["has_audio"] = self.wav_path(sid).exists()

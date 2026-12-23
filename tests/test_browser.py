@@ -633,6 +633,40 @@ def test_tick_by_hand_long_press_and_edit_points_live(browser, base):
     assert not page.errors
 
 
+@pytest.mark.parametrize("name", ["small_phone", "desktop"])
+def test_answers_are_typed_during_and_after_a_talk(browser, base, name):
+    page = open_page(browser, base + "/", device_name=name)
+    start_talk(page, [*POINTS[:2], "Wie gross ist das Team?"])
+    page.click("#b2 .note")
+    assert page.evaluate("document.activeElement.matches('#b2 textarea')")
+    page.keyboard.type("Sechs Leute\nzwei remote", delay=60)  # status updates arrive meanwhile
+    assert page.input_value("#b2 textarea") == "Sechs Leute\nzwei remote"
+    page.wait_for_selector("#b2.explained.manual")
+    page.click("#b1 .note")
+    page.keyboard.press("Escape")  # nothing typed: the field goes away, the point stays open
+    page.wait_for_selector("#b1 textarea", state="detached")
+    assert page.locator("#b1.manual").count() == 0
+    assert page.locator("#b2 textarea").evaluate("e => e.scrollHeight <= e.clientHeight + 1")  # grew with it
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    time.sleep(3)
+    stop_and_get_dialog(page)
+    sid = page.evaluate("talkcheck.rec.id")
+    assert services.reports.load(sid)["answers"] == {"b2": "Sechs Leute\nzwei remote"}
+    page.click('button[data-keep="text"]')
+    page.fill("#b2 textarea", "Sieben Leute")  # still on the talk's page
+    wait_for(lambda: services.reports.load(sid)["answers"] == {"b2": "Sieben Leute"})
+    assert "Sieben Leute" in page.inner_text("[data-testid=points-table]")
+    page.goto(f"{base}/history/{sid}")
+    wait_ready(page)
+    page.locator("[data-testid=points-table] textarea").nth(1).fill("Ja, nachts")
+    wait_for(lambda: services.reports.load(sid)["answers"] == {"b1": "Ja, nachts", "b2": "Sieben Leute"})
+    reload(page)
+    page.wait_for_selector("[data-testid=points-table] textarea")
+    assert page.locator("[data-testid=points-table] textarea").nth(1).input_value() == "Ja, nachts"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert not page.errors
+
+
 def forget(sid):
     """Like a server restart: the server no longer knows the talk. Its loops keep running
     until the test ends (the `app` fixture stops them), so they cannot take the fake

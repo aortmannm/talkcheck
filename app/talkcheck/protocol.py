@@ -19,6 +19,8 @@ from .i18n import text
 
 PointStatusName = Literal["not_addressed", "announced_for_later", "mentioned", "explained"]
 SummaryState = Literal["none", "pending", "running", "done", "cancelled", "error"]
+MAX_ANSWER_CHARS = 5000
+AnswerText = Annotated[str, Field(max_length=MAX_ANSWER_CHARS)]
 
 
 class Model(BaseModel):
@@ -65,6 +67,7 @@ class Report(Model):
     language: str | None = None
     audio_s: float = 0
     status: dict[str, PointStatus] = {}
+    answers: dict[str, str] = Field({}, description="typed by the speaker, by point key; only points with one")
     segments: list[Segment] = []
     judge_runs: list[JudgeRun] = []
     reconnects: list[float] = []
@@ -83,6 +86,9 @@ class StartConfig(Model):
     language: str | None = Field(None, description="de, en, … ; auto or empty = detect")
     keep_audio: bool = True
     mode: str = Field("mic", description="mic, file, upload (re-sent from the browser's copy), replay")
+    answers: dict[str, AnswerText] = Field(
+        {}, description="already typed (re-sent from the browser's copy): b0, b1, … in the order of `bullets`"
+    )
 
 
 class Resume(Model):
@@ -117,6 +123,16 @@ class SetPoints(Model):
 
     type: Literal["points"]
     points: list[PointEdit]
+
+
+class Answer(Model):
+    """The answer the speaker typed for a point so far, whole; empty removes it. The server does
+    not reply: the browser is the only one who writes answers. It ticks the point itself, with
+    an `Override`, when an answer is begun."""
+
+    type: Literal["answer"]
+    key: str
+    text: AnswerText
 
 
 # ---------------------------------------------------------------- server → browser
@@ -198,7 +214,7 @@ ServerMessage = Annotated[
     SessionMsg | Ready | Resumed | Transcript | StatusMsg | Tick | ErrorMsg | Done,
     Field(discriminator="type"),
 ]
-ClientControl = Annotated[Resume | Stop | Override | SetPoints, Field(discriminator="type")]
+ClientControl = Annotated[Resume | Stop | Override | SetPoints | Answer, Field(discriminator="type")]
 CLIENT_CONTROL = TypeAdapter(ClientControl)
 SERVER_MESSAGE = TypeAdapter(ServerMessage)
 
@@ -247,6 +263,10 @@ class SessionList(Model):
 
 class KeepRequest(Model):
     audio: bool = True
+
+
+class AnswerRequest(Model):
+    text: AnswerText = Field(description="the whole answer; empty removes it")
 
 
 class KeepResult(Model):
@@ -335,5 +355,12 @@ class ListsImported(SavedLists):
 
 
 # Everything that is not a REST route but belongs in the generated types.
-CLIENT_MODELS = [StartConfig, Resume, Stop, Override, SetPoints]  # what the browser sends: defaults may be left out
+CLIENT_MODELS = [
+    StartConfig,
+    Resume,
+    Stop,
+    Override,
+    SetPoints,
+    Answer,
+]  # what the browser sends: defaults may be left out
 SERVER_MODELS = [SessionMsg, Ready, Resumed, Transcript, StatusMsg, Tick, ErrorMsg, Done, ApiErrorBody]

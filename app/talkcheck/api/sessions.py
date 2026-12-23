@@ -7,6 +7,7 @@ from fastapi.responses import FileResponse
 
 from .. import protocol as p
 from ..services import Services
+from ..sessions.model import answer_report
 from . import ApiProblem, get_services, report_or_404
 
 router = APIRouter(prefix="/api/sessions", tags=["sessions"])
@@ -40,6 +41,16 @@ async def keep_session(svc: Svc, sid: str, body: p.KeepRequest):  # on the loop:
         svc.reports.delete_audio(sid)
     svc.reports.write(r)
     return {"ok": True, "has_audio": svc.reports.wav_path(sid).exists()}
+
+
+@router.put("/{sid}/answers/{key}", response_model=p.Report)
+async def put_answer(svc: Svc, sid: str, key: str, body: p.AnswerRequest):  # on the loop, like keep
+    """An answer typed or changed after the talk."""
+    r = report_or_404(svc, sid)
+    if not answer_report(r, key, body.text):
+        raise ApiProblem(404, "not_found")
+    svc.reports.write(r)
+    return r
 
 
 @router.delete("/{sid}", response_model=p.Ok)
