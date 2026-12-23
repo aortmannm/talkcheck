@@ -122,6 +122,17 @@ Measured on an entry-level 8 GB NVIDIA card and a 6-core desktop CPU.
   `small` hears some words differently from `large-v3-turbo` (11 % on the
   example talk) but got the user's own test more completely.
 
+- **Judge on the CPU (2026-12-23, 6 cores, example talk at 1x):** one check of up to five
+  points takes 12-72 s with `qwen3:4b-instruct` and 16-73 s with `qwen3:4b`, so every tick came
+  after the 68 s talk. Use `qwen3:4b-instruct` for 8 GB of RAM: 3 of 3 runs right, summary in about
+  a minute. `qwen3:4b` is now a model that always reasons first: its summaries were unfinished
+  after minutes and contained the reasoning, and it wrongly ticked "Next step" ✅ in 2 of 5 runs.
+  `qwen3:8b` on the CPU was not measured (too little RAM next to the live installation).
+- **A failed last check after Stop** came from an earlier talk's unfinished summary that got into
+  Ollama first (one request at a time), not from the judge; fixed in 0.6.1
+  (`LiveSessions.talk_running`). To reproduce, replay two talks in a row and leave the first
+  one's summary running.
+
 - **STT:** `large-v3-turbo` with `int8_float16` handles 5 s of audio in 1.8 s
   with the GPU to itself. `float16` is 4× slower on this card, `medium` is
   slower, and `small` makes German mistakes. VAD costs nothing measurable.
