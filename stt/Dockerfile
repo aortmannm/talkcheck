@@ -2,7 +2,7 @@
 # No CUDA, so it is small and builds for linux/amd64 and linux/arm64 (Apple Silicon, Raspberry Pi 5).
 # The GPU variant is stt/Dockerfile.cuda (compose profile `whisper-gpu`).
 # Build from the repository root: docker build -f stt/Dockerfile .
-FROM ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 
 FROM python:3.13-slim-trixie@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 RUN apt-get update && apt-get install -y --no-install-recommends curl \
